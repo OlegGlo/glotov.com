@@ -143,6 +143,7 @@ export const IntroSection = () => {
             <div style={splineBlockStyle}>
                 {/* <Spline style={splineStyle} scene="https://prod.spline.design/6Wq1Q7YGyM-iab9i/scene.splinecode" /> */}
                 <iframe title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' frameborder='0' width='100%' height='100%'></iframe>
+                {/* <iframe title = 'title' src='https://my.spline.design/untitledcopy-ec9741d08be388c6527332893bf6cc44/' frameborder='0' width='100%' height='100%'></iframe> */}
             </div>
 
         </main>
