@@ -1,15 +1,14 @@
 
 import React from 'react';
 import me from '../content/me.png';
-import styles from './AboutSection.module.css'
+import './AboutSection.css';
 
 export const AboutSection = () => {
 
-
     return (
-        <main className={styles.background}>
-            <div className={styles.sectionText}>
-                <div className={styles.sectionTitle}>
+        <section className='aboutBackground'>
+            <div className='aboutSectionText'>
+                <div className='aboutSectionTitle'>
                     <h1>01. About me</h1>
                 </div>
                 <div>
@@ -30,9 +29,9 @@ export const AboutSection = () => {
                     </ul>
                 </div>
             </div>
-            <div className={styles.sectionImage}>
+            <div className='aboutSectionImage'>
                 <img src = {me} alt = 'myself'/>
             </div>
-        </main>
+        </section>
     )
 }

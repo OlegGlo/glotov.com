@@ -1,0 +1,37 @@
+
+import React from 'react';
+import './SidebarNav.css';
+
+import GitHubIcon from '@mui/icons-material/GitHub';
+import LinkedInIcon from '@mui/icons-material/LinkedIn';
+import InstagramIcon from '@mui/icons-material/Instagram';
+
+export const SidebarNav = () => {
+
+    return (
+        <div className='navAreaNav'>
+            <div className='navElements'>
+                {/* <a href="#" class="w-nav-link">github</a>
+                <a href="#" class="w-nav-link">linkedin</a>
+                <a href="#" class="w-nav-link">instagram</a> */}
+
+
+                <div className='github linkSocial'>
+                    <a href="https://github.com/OlegGlo">
+                        <GitHubIcon sx={{ fontSize: 35, color: 'white' }} />
+                    </a>
+                </div>
+                <div className='linkedin linkSocial'>
+                    <a href="www.linkedin.com/in/olegglotov">
+                        <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} />
+                    </a>
+                </div>
+                <div className='instagram linkSocial'>
+                    <a href="https://www.instagram.com/oleg.gl/">
+                        <InstagramIcon sx={{ fontSize: 35, color: 'white' }} />
+                    </a>
+                </div>
+            </div>
+        </div>
+    )
+}

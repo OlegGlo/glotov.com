@@ -1,0 +1,16 @@
+.aboutBackground {
+    /* border: 1px solid red; */
+
+    height: 100vh;
+
+    display: grid;
+    grid-template-columns: 50% 50%;
+
+    scroll-snap-align: start;
+}
+
+.aboutSectionImage img{
+    max-width: 100%;
+    display: block;
+    height: auto;
+}

@@ -1,5 +1,16 @@
+
+
+
 .App {
   text-align: center;
+  display: inline-flex;
+  width: 100%;
+}
+
+.Content {
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  height: 100vh;
 }
 
 .App-logo {

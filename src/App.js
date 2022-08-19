@@ -4,15 +4,21 @@ import { AboutSection } from './sections/AboutSection';
 import { IntroSection } from './sections/IntroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
 import { WorkExperienceSection } from './sections/WorkExperienceSection';
+import { SidebarNav } from './sections/sidebars/SidebarNav';
+import { SidebarMail } from './sections/sidebars/SidebarMail';
 
 function App() {
   return (
-    <main style = {{background: '#0E0E0E'}}>
-      <IntroSection />
-      <AboutSection />
-      <ProjectsSection />
-      <WorkExperienceSection />
-    </main>
+    <div className='App'>
+      <SidebarNav />
+      <div className='Content'>
+        <IntroSection />
+        <AboutSection />
+        <ProjectsSection />
+        <WorkExperienceSection />
+      </div>
+      <SidebarMail />
+    </div>
   );
 }
 
