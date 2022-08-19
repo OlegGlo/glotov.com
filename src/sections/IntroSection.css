@@ -1,10 +1,40 @@
+
 .introBackground {
-    /* border: 1px solid red; */
+
+    background: black;
 
     height: 100vh;
-
     display: grid;
-    grid-template-columns: 50% 50%;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: 1fr;
 
     scroll-snap-align: start;
+}
+
+.introContentSection {
+    color: white;
+
+    grid-area: 1 / 1 / 1 / 4;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: start;
+}
+
+/* could make this section blury in the background (not clear) */
+
+.introSplineSection {
+    grid-area: 1 / 2 / 1 / 5;
+    z-index: 1;
+
+}
+
+.introSpline {
+    margin: 0;
+
+    width: 100%;
+    height: 100%;
+    display: block;
 }

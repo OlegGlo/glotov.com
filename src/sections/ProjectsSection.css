@@ -1,0 +1,90 @@
+.projectsBackground {
+
+    background: black;
+
+    height: 100%;
+    /* display: grid; */
+    /* grid-template-columns: repeat(4, 1fr); */
+    /* grid-template-rows: 1fr; */
+
+    scroll-snap-align: center;
+    overflow-y: scroll;
+    /* scroll-snap-type: proximity y; */
+}
+
+.projectsFocus {
+    color: white;
+    
+}
+
+.projectsFocusGrid {
+
+
+    display: flex;
+    /* flex-direction: row; */
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: column;
+    gap: 10px;
+
+    height: auto;
+    width: 100%;
+    /* align-items: center; */
+
+
+}
+.projectsBigBlock {
+    background: grey;
+
+    /* width: 60%; */
+    /* height: 40vh; */
+
+    height: 380px;
+    width: 90vh;
+}
+
+.projectsOther {
+    color: white;
+    
+}
+
+.projectsOtherGrid {
+
+    display: flex;
+    flex-wrap: wrap;
+    /* align-items: center; */
+    justify-content: center;
+    gap: 100px;
+
+    width: 70%;
+    position: relative;
+
+    
+    margin-right: auto;
+    margin-left: auto;
+    
+
+    
+}
+
+
+.projectsSmallBlock {
+    background: grey;
+
+    width: 100px;
+    height: 100px;
+}
+
+/* 
+#project1 {
+    width: 80%;
+    height: 100px;
+}
+#project2 {
+    width: 80%;
+    height: 100px;
+}
+#project3 {
+    width: 80%;
+    height: 100px;
+} */

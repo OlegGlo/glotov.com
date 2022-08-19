@@ -1,16 +1,36 @@
 .aboutBackground {
-    /* border: 1px solid red; */
+
+    background: black;
 
     height: 100vh;
-
     display: grid;
     grid-template-columns: 50% 50%;
 
     scroll-snap-align: start;
 }
 
+.aboutSectionText {
+    color: white;
+
+    /* text-align: start; */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+
+
+
 .aboutSectionImage img{
-    max-width: 100%;
-    display: block;
+    max-width: 70%;
+
+    top: 25%;
+    position: relative;
+
+    /* display: flex; */
+    /* flex-direction: column; */
+    /* justify-content: center; */    
+
     height: auto;
 }

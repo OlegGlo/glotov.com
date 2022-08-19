@@ -1,0 +1,33 @@
+.workBackground {
+
+    background: greenyellow;
+
+    
+    height: 100vh;
+    
+    
+    scroll-snap-align: start;
+}
+
+.workContent {
+    color: black;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    height: 100%;
+}
+
+.workTitle {
+    width: 400px;
+}
+
+.workSelector {
+    background: grey;
+
+    width: 700px;
+    height: 500px;
+    /* margin: auto; */
+}

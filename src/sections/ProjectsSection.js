@@ -1,21 +1,57 @@
 
 import React from 'react';
-import './ProjectSection.css';
 
-import sash from '../content/sash.jpeg';
+import './ProjectsSection.css'
 
 export const ProjectsSection = () => {
 
     return (
-        <section className='projectBackground'>
-            <div className='projectSectionContent'>
-                <div className='projectSectionText'>
-                    <h1>projects</h1>
+        <section className='projectsBackground'>
+            <div className='projectsFocus'>
+                <div>
+                    <h1> 03.</h1>
+                    <h2> Projects</h2>
                 </div>
-                <div className='projectSectionImage'>
-                    <img src = {sash} alt = 'myself'/>
+                <div className='projectsFocusGrid'>
+                    <div className='projectsBigBlock' id='project1'>
+                        <p>example</p>
+                    </div>
+                    <div className='projectsBigBlock' id='project2'>
+                        <p>example</p>
+                    </div>
+                    <div className='projectsBigBlock' id='project3'>
+                        <p>example</p>
+                    </div>
                 </div>
             </div>
+            <div className='projectsOther'>
+                <div>
+                    <h2> Other noteworthy projects </h2>
+                </div>
+                <div className='projectsOtherGrid'>
+                    <div className = 'projectsSmallBlock'>
+                        <p>example</p>
+                    </div>
+                    <div className = 'projectsSmallBlock' >
+                        <p>example</p>
+                    </div>
+                    <div className = 'projectsSmallBlock' >
+                        <p>example</p>
+                    </div>
+                    <div className = 'projectsSmallBlock' >
+                        <p>example</p>
+                    </div>
+                    <div className = 'projectsSmallBlock' >
+                        <p>example</p>
+                    </div>
+                    <div className = 'projectsSmallBlock' >
+                        <p>example</p>
+                    </div>
+                </div>
+            </div>
+
+
+
         </section>
     )
 }

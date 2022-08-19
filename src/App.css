@@ -1,5 +1,7 @@
 
-
+/* * {
+  border: 1px solid red;
+} */
 
 .App {
   text-align: center;
@@ -8,8 +10,11 @@
 }
 
 .Content {
+  /* issues with this? */
   overflow-y: scroll;
-  scroll-snap-type: y mandatory;
+
+
+  scroll-snap-type: y proximity;
   height: 100vh;
 }
 

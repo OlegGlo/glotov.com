@@ -6,6 +6,7 @@ import { ProjectsSection } from './sections/ProjectsSection';
 import { WorkExperienceSection } from './sections/WorkExperienceSection';
 import { SidebarNav } from './sections/sidebars/SidebarNav';
 import { SidebarMail } from './sections/sidebars/SidebarMail';
+import { Footer } from './sections/Footer';
 
 function App() {
   return (
@@ -14,8 +15,9 @@ function App() {
       <div className='Content'>
         <IntroSection />
         <AboutSection />
-        <ProjectsSection />
         <WorkExperienceSection />
+        <ProjectsSection />
+        <Footer />
       </div>
       <SidebarMail />
     </div>
