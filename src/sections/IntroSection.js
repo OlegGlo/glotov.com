@@ -4,12 +4,12 @@ import React from 'react';
 import './IntroSection.css'
 
 //experimental
-import useMediaQuery from '@mui/material/useMediaQuery';
+// import useMediaQuery from '@mui/material/useMediaQuery';
 
 export const IntroSection = () => {
 
     //for size checking
-    const matches = useMediaQuery('(min-width:600px)');
+    // const matches = useMediaQuery('(min-width:600px)');
 
     return (
         <section className='introBackground'>
