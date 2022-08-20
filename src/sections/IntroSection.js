@@ -1,10 +1,15 @@
 
 // import Spline from '@splinetool/react-spline';
 import React from 'react';
-// import './AboutSection.module.css'
 import './IntroSection.css'
 
+//experimental
+import useMediaQuery from '@mui/material/useMediaQuery';
+
 export const IntroSection = () => {
+
+    //for size checking
+    const matches = useMediaQuery('(min-width:600px)');
 
     return (
         <section className='introBackground'>
@@ -16,6 +21,7 @@ export const IntroSection = () => {
                 <button> resume </button>
             </div>
             <div className='introSplineSection'>
+                {/* {matches && (<iframe title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' frameBorder='0' width='100%' height='100%'></iframe>)} */}
                 <iframe title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' frameBorder='0' width='100%' height='100%'></iframe>
                 {/* <iframe className='introSpline' title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' ></iframe> */}
             </div>

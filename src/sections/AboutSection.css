@@ -5,6 +5,7 @@
     height: 100vh;
     display: grid;
     grid-template-columns: 50% 50%;
+    grid-template-rows: 1fr;
 
     scroll-snap-align: start;
 }
@@ -17,10 +18,9 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+
+    grid-area: 1 / 1 / 1 / 1;
 }
-
-
-
 
 .aboutSectionImage img{
     max-width: 70%;
@@ -33,4 +33,15 @@
     /* justify-content: center; */    
 
     height: auto;
+
+    grid-area: 1 / 2 / 1 / 2;
+}
+
+@media only screen and (max-width: 600px){
+    .aboutSectionImage {
+        display: none;
+    }
+    .aboutSectionText {
+        grid-area: 1/1/1/3;
+    }
 }
