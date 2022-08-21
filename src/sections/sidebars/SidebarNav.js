@@ -16,14 +16,14 @@ export const SidebarNav = () => {
                 <a href="#" class="w-nav-link">instagram</a> */}
 
 
-                <div className='github linkSocial'>
-                    <a href="https://github.com/OlegGlo">
-                        <GitHubIcon sx={{ fontSize: 35, color: 'white' }} />
-                    </a>
-                </div>
                 <div className='linkedin linkSocial'>
                     <a href="www.linkedin.com/in/olegglotov">
                         <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} />
+                    </a>
+                </div>
+                <div className='github linkSocial'>
+                    <a href="https://github.com/OlegGlo">
+                        <GitHubIcon sx={{ fontSize: 35, color: 'white' }} />
                     </a>
                 </div>
                 <div className='instagram linkSocial'>

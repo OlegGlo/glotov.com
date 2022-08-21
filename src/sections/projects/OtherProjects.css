@@ -6,3 +6,44 @@
 
     scroll-snap-align: start;
 }
+
+.otherProjects {
+    background: lightgreen;
+
+    height: 100%;
+    gap: 20px;
+
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+}
+
+.projectsOtherGrid {
+
+    background: pink;
+
+    display: flex;
+    flex-wrap: wrap;
+    /* align-items: center; */
+    justify-content: center;
+    gap: 40px;
+
+    width: 90%;
+    position: relative;
+
+    
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.projectsSmallBlock {
+
+    background: orange;
+    width: 12vh;
+    height: 12vh;
+
+    /* padding: 10px; */
+
+}

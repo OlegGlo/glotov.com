@@ -10,10 +10,22 @@
     align-items: center;
     
     position: sticky;
-    top: 72%; 
+    /* top: 72%;  */
     /* why cant i do bottom */
-    
+
+    top: 60%
 }
+
+.navElements::after {
+    content: '';
+    display: inline-block;
+    width: 1px;
+    height: 140px;
+    margin: 20px auto 0px auto;
+    /* padding: ; */
+    background-color: white;
+}
+
 
 .linkSocial {
     color: greenyellow;

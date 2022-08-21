@@ -12,7 +12,7 @@
 .Content {
   /* issues with this? */
   overflow-y: scroll;
-
+  /* overflow-x: hidden; */
 
   scroll-snap-type: y proximity;
   height: 100vh;
