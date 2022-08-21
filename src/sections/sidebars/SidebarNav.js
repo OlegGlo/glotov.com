@@ -28,7 +28,7 @@ export const SidebarNav = () => {
                 </div>
                 <div className='github linkSocial'>
                     <a href="https://github.com/OlegGlo">
-                        <GitHubIcon sx={{ fontSize: 35, color: 'white' }} />
+                        <GitHubIcon sx={{ fontSize: 32, color: 'white' }} />
                     </a>
                 </div>
                 <div className='instagram linkSocial'>
