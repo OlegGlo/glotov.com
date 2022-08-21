@@ -88,3 +88,12 @@
     width: 80%;
     height: 100px;
 } */
+
+@media only screen and (max-width: 600px){
+    .introSplineSection {
+        display: none;
+    }
+    .introContentSection {
+        grid-area: 1 / 1 / 1 / 5;
+    }
+}

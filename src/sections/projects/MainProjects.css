@@ -81,8 +81,8 @@
     /* background: teal; */
 
     overflow: hidden;
-
 }
+
 .mainProjectsBigBlockText2 {
     grid-area: 1/7/1/11;
 }
@@ -134,4 +134,17 @@
 }
 .techBubble {
     margin: auto;
+}
+
+
+@media only screen and (max-width: 600px){
+    .mainProjectsBigBlock {
+        width: 80%;
+    }
+    /* .introSplineSection {
+        display: none;
+    }
+    .introContentSection {
+        grid-area: 1 / 1 / 1 / 5;
+    } */
 }
