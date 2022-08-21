@@ -37,3 +37,13 @@
     height: 40px;
     margin: 10px;
 }
+
+.email {
+    display: none;
+}
+
+@media only screen and (max-width: 600px){
+    .email {
+        display: initial;
+    }
+}
