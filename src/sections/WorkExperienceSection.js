@@ -8,8 +8,8 @@ export const WorkExperienceSection = () => {
         <section className='workBackground'>
             <div className='workContent'>
                 <div className='workTitle'>
-                    <h2>02.</h2>
-                    <h1>Work Experience</h1>
+                    <h2 className='sectionNumber'>02.</h2>
+                    <h1 className='sectionTitle'>Work Experience</h1>
                 </div>
                 <div className='workSelector'>
 

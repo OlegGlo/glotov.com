@@ -30,6 +30,10 @@ export const OtherProjects = () => {
                         <p>example</p>
                         <button>link</button>
                     </div>
+                    <div className = 'projectsSmallBlock' >
+                        <p>example</p>
+                        <button>link</button>
+                    </div>
                 </div>
             </div>
         </section>

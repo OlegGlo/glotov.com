@@ -96,6 +96,7 @@
 .mainProjectsImage1 {
 
     width: 100%;
+    /* height: 100%; */
     object-fit: contain;
 }
 
@@ -138,9 +139,57 @@
 
 
 @media only screen and (max-width: 600px){
-    .mainProjectsBigBlock {
-        width: 80%;
+
+    .mainProjectsFocus {
+        gap: 10px;
+        /* align-items: center; */
+        justify-content: start;
     }
+
+    .mainProjectsFocusGrid {
+        height: 500px;
+        gap: 5px;
+    }
+
+    .mainProjectsBigBlock {
+        width: 90%;
+        height: 200px;
+    }
+    .mainProjectsBigBlockText1 {
+        grid-area: 1/1/1/11;
+        z-index: 2;
+    }
+    .mainProjectsBigBlockImageBlock1 {
+        grid-area: 1/1/1/11;
+        overflow: hidden;
+
+        background:url('../../content/sas.jpeg') no-repeat;
+        background-size: cover;
+        background-position: center;
+        /* background-blend-mode: hue; */
+    }
+    .mainProjectsImage1 {
+        display: none;
+    }
+
+    .mainProjectsBigBlockText2 {
+        grid-area: 1/1/1/11;
+        z-index: 2;
+    }
+    .mainProjectsBigBlockImageBlock2 {
+        grid-area: 1/1/1/11;
+        overflow: hidden;
+
+        background:url('../../content/gf.jpeg') no-repeat;
+        background-size: cover;
+        background-position: center;
+        /* background-blend-mode: hue; */
+    }
+    .mainProjectsImage2 {
+        display: none;
+    }
+
+
     /* .introSplineSection {
         display: none;
     }
