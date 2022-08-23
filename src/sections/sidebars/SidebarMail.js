@@ -7,7 +7,7 @@ export const SidebarMail = () => {
     return (
         <div className='navAreaMail'>
             <div className='mail'>
-               <p className='linkMail'> olegglotov99@gmail.com</p>
+               <p className='linkMail'> oleg@glotov.com</p>
             </div>
         </div>
     )
