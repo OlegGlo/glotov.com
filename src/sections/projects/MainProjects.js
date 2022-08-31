@@ -3,8 +3,6 @@ import React from 'react';
 
 import './MainProjects.css'
 
-import proj1 from '../../content/sas.jpeg';
-import proj2 from '../../content/gf.jpeg';
 
 import GitHubIcon from '@mui/icons-material/GitHub';
 import Button from '@mui/material/Button';
@@ -21,7 +19,7 @@ export const MainProjects = () => {
                 <div className='mainProjectsFocusGrid'>
                     <div className='mainProjectsBigBlock' id='project1'>
                         <div className='mainProjectsBigBlockImageBlock1'>
-                            <img className='mainProjectsImage1' src={proj1} alt='preview1' />
+                            <img className='mainProjectsImage1' alt='preview1' />
                         </div>
                         <div className='mainProjectsBigBlockText1'>
                             <p className='mainProjectsBigBlockTextOrgName'>McMaster U</p>
@@ -55,7 +53,7 @@ export const MainProjects = () => {
                     </div>
                     <div className='mainProjectsBigBlock' id='project2'>
                         <div className='mainProjectsBigBlockImageBlock2'>
-                            <img className='mainProjectsImage2' src={proj2} alt='preview2' />
+                            <img className='mainProjectsImage2' alt='preview2' />
                         </div>
                         <div className='mainProjectsBigBlockText2'>
                             <p className='mainProjectsBigBlockTextOrgName'>glotov.com</p>

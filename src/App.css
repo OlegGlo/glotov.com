@@ -1,4 +1,3 @@
-
 /* * {
   border: 1px solid red;
 } */
@@ -13,13 +12,23 @@
 .sectionNumber {
   margin: 0;
   display: inline;
-  
-  color: greenyellow;
+
+
+
+  /* font-family: 'Space Mono'; fix this */
+
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+
+
+  color: #B5DC2A;
 }
 
 .sectionTitle {
   color: white;
-  
+
   margin: 0;
   display: inline;
 }
@@ -28,10 +37,11 @@
   /* issues with this? */
   overflow-y: scroll;
   /* overflow-x: hidden; */
-  
+
   scroll-snap-type: y proximity;
   height: 100vh;
 }
+
 .Content::-webkit-scrollbar {
   display: none;
 }
@@ -66,6 +76,7 @@
   from {
     transform: rotate(0deg);
   }
+
   to {
     transform: rotate(360deg);
   }

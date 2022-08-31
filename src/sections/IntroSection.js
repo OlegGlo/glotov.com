@@ -1,12 +1,19 @@
 
 // import Spline from '@splinetool/react-spline';
 import React from 'react';
+import Button from '@mui/material/Button';
+import DownloadIcon from '@mui/icons-material/Download';
 import './IntroSection.css'
+import resume from '../content/Oleg Glotov - Resume.pdf';
 
 //experimental
 // import useMediaQuery from '@mui/material/useMediaQuery';
 
 export const IntroSection = () => {
+
+    const writeup = {
+        intro : "I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis."
+    }
 
     //for size checking
     // const matches = useMediaQuery('(min-width:600px)');
@@ -16,9 +23,25 @@ export const IntroSection = () => {
             <div className='introContentSection'>
                 <div className='sectionNumber'> Hi, my name is</div>
                 <h1> Oleg Glotov </h1>
-                <h2> Software Engineer </h2>
-                <p> I am a software engineering student at mcmaster U, currently looking for interesting projects to work on. This website is still in development, and everything is subject to change. Nam eu felis sed dolor suscipit interdum eget quis purus. </p>
-                <button> resume </button>
+                <h2> I build stuff sometimes </h2>
+                <p> {writeup["intro"]} </p>
+                <Button
+                    href={resume} download
+                    variant="contained" 
+                    endIcon={<DownloadIcon />} 
+                    sx={{
+                        color:"black", 
+                        backgroundColor:"yellowgreen",
+                        height: "70px", 
+                        width: "200px", 
+                        borderRadius: "35px",
+                        fontSize: "16px",
+                        letterSpacing: "3px",
+                        '&:hover':{backgroundColor:"white"}
+                        }}
+                    >
+                    Resume
+                </Button>
             </div>
             <div className='introSplineSection'>
                 {/* {matches && (<iframe title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' frameBorder='0' width='100%' height='100%'></iframe>)} */}
