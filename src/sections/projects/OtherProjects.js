@@ -2,7 +2,7 @@
 import React from 'react';
 
 import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
-
+import GitHubIcon from '@mui/icons-material/GitHub';
 import './OtherProjects.css'
 
 export const OtherProjects = () => {
@@ -32,7 +32,7 @@ export const OtherProjects = () => {
         "Odin Bot": {
             desc:
                 "A Telegram bot that helps you excel on your daily tasks through Node NLP.",
-            techStack: "Javascript, Node.js, Natural NLP, Telegram API",
+            techStack: "Javascript, Node.js, Natural NLP",
             link: "https://github.com/gazijarin/OdinBot",
             open: ""
         },
@@ -62,7 +62,7 @@ export const OtherProjects = () => {
                     <h1 className='sectionNumber'> 04.</h1>
                     <h2 className=' sectionTitle'> Other noteworthy projects</h2>
                 </div>
-                <div className="project-container">
+                {/* <div className="project-container"> */}
                     <ul className="projects-grid">
                         {Object.keys(projects).map((key, i) => (
                             <li className="projects-card">
@@ -72,6 +72,12 @@ export const OtherProjects = () => {
                                             style={{ fontSize: 35 }}
                                         ></FolderOpenRoundedIcon>
                                     </div>
+                                    <a className='github-icon' href='google.com'>
+                                        <GitHubIcon 
+                                            style={{ fontSize: 35}}
+                                        ></GitHubIcon>
+                                    </a>
+
                                     {/* <ExternalLinks
                                             githubLink={projects[key]["link"]}
                                             openLink={projects[key]["open"]}
@@ -85,7 +91,7 @@ export const OtherProjects = () => {
 
                         ))}
                     </ul>
-                </div>
+                {/* </div> */}
             </div>
         </section>
     )

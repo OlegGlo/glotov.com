@@ -7,7 +7,7 @@ export const Footer = () => {
     return (
         <section className="footer">
             <div className="footerContent">
-                <div>Built and designed by Oleg Glotov. </div>
+                <div>Built and designed by Oleg Glotov and Alexander Mukhin. </div>
                 <div>All rights reserved. ©</div>
             </div>
         </section>
