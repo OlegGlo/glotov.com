@@ -16,7 +16,7 @@ export const MainProjects = () => {
             <div className='mainProjectsFocus'>
                 <div className='mainProjectsFocusTitle'>
                     <h1 className='sectionNumber'> 03.</h1>
-                    <h2 className=' sectionTitle'> Projects</h2>
+                    <h2 className='sectionTitle'> Projects</h2>
                 </div>
                 <div className='mainProjectsFocusGrid'>
                     <div className='mainProjectsBigBlock' id='project1'>

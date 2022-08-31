@@ -72,7 +72,7 @@ export const OtherProjects = () => {
                                             style={{ fontSize: 35 }}
                                         ></FolderOpenRoundedIcon>
                                     </div>
-                                    <a className='github-icon' href='google.com'>
+                                    <a className='github-icon' href={projects[key]["link"]}>
                                         <GitHubIcon 
                                             style={{ fontSize: 35}}
                                         ></GitHubIcon>

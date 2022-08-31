@@ -10,8 +10,8 @@ export const AboutSection = () => {
         <section className='aboutBackground'>
             <div className='aboutSectionText'>
                 <div className='aboutSectionTitle'>
-                    <h1> 01.</h1>
-                    <h2> About me</h2>
+                    <h1 className='sectionNumber'> 01.</h1>
+                    <h2 className='sectionTitle'> About me</h2>
                 </div>
                 <div>
                     <p>

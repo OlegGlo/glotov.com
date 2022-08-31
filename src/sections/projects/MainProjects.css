@@ -1,7 +1,4 @@
 
-/* * {
-    border: 1px solid red;
-} */
 
 .mainProjectsBackground {
 
@@ -30,21 +27,6 @@
 .mainProjectsFocusTitle {
     padding: 10px;
 }
-
-.sectionNumber {
-    margin: 0;
-    display: inline;
-
-    color: greenyellow;
-}
-
-.sectionTitle {
-    color: white;
-
-    margin: 0;
-    display: inline;
-}
-
 
 .mainProjectsFocusGrid {
 
@@ -188,17 +170,18 @@
     .mainProjectsFocus {
         gap: 10px;
         /* align-items: center; */
-        justify-content: start;
+        /* justify-content: start; */
     }
 
     .mainProjectsFocusGrid {
         height: 500px;
-        gap: 5px;
+        gap: 45px;
     }
 
     .mainProjectsBigBlock {
         width: 90%;
-        height: 200px;
+        height: 250px;
+
     }
     .mainProjectsBigBlockText1 {
         grid-area: 1/1/1/11;

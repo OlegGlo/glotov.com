@@ -1,6 +1,6 @@
 .workBackground {
 
-    background: greenyellow;
+    background: rgb(144, 211, 44);
 
     
     height: 100vh;
@@ -20,7 +20,7 @@
     height: 100%;
 }
 
-.workTitle {
+.workSectionTitle {
     width: auto;
 }
 

@@ -21,19 +21,20 @@ export const SidebarNav = () => {
                         <EmailIcon sx={{ fontSize: 32, color: 'white' }} />
                     </a>
                 </div>
-                <div className='linkedin linkSocial'>
-                    <a href="https://www.linkedin.com/in/olegglotov/">
-                        <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} />
+                <div className='linkSocial'>
+                    <a className='linkedin' href="https://www.linkedin.com/in/olegglotov/">
+                        {/* <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} /> */}
+                        <LinkedInIcon sx={{ fontSize: 35}} />
                     </a>
                 </div>
-                <div className='github linkSocial'>
-                    <a href="https://github.com/OlegGlo">
-                        <GitHubIcon sx={{ fontSize: 32, color: 'white' }} />
+                <div className='linkSocial'>
+                    <a className='github' href="https://github.com/OlegGlo">
+                        <GitHubIcon sx={{ fontSize: 32}} />
                     </a>
                 </div>
-                <div className='instagram linkSocial'>
-                    <a href="https://www.instagram.com/oleg.gl/">
-                        <InstagramIcon sx={{ fontSize: 35, color: 'white' }} />
+                <div className='linkSocial'>
+                    <a className='instagram' href="https://www.instagram.com/oleg.gl/">
+                        <InstagramIcon sx={{ fontSize: 35 }}  />
                     </a>
                 </div>
             </div>

@@ -15,7 +15,7 @@
     color: white;
 
     grid-area: 1 / 1 / 1 / 4;
-    z-index: 2;
+    z-index: 1;
 
     display: flex;
     flex-direction: column;
@@ -28,9 +28,9 @@
 
 .introSplineSection {
     grid-area: 1 / 2 / 1 / 5;
-    z-index: 1;
-    /* display: none; */
+    z-index: 0;
 
+    /* display: none; */
 }
 
 .introSpline {

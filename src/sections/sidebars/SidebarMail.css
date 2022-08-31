@@ -11,17 +11,25 @@
     
     position: sticky;
     top: 75%;
+
+}
+
+.snackbar {
+    z-index: 2;
 }
 
 .linkMail {
     color: white;
     writing-mode: vertical-lr;
-    /* margin: 10px; */
-    /* padding: 10px; */
-
-    letter-spacing: 0.3em;
-    /* transform: rotate(90deg); */
     
+    transition: 0.3s;
+    letter-spacing: 0.3em;
+}
+.linkMail:hover {
+    color: greenyellow;
+    transform: translateY(-7px);
+    transition: 0.3s;
+    cursor: pointer;
 }
 
 .linkMail::after {
@@ -30,7 +38,6 @@
     width: 1px;
     height: 90px;
     margin: 20px auto 0px auto;
-    /* padding: ; */
     background-color: white;
 }
 

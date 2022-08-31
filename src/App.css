@@ -9,13 +9,31 @@
   width: 100%;
 }
 
+
+.sectionNumber {
+  margin: 0;
+  display: inline;
+  
+  color: greenyellow;
+}
+
+.sectionTitle {
+  color: white;
+  
+  margin: 0;
+  display: inline;
+}
+
 .Content {
   /* issues with this? */
   overflow-y: scroll;
   /* overflow-x: hidden; */
-
+  
   scroll-snap-type: y proximity;
   height: 100vh;
+}
+.Content::-webkit-scrollbar {
+  display: none;
 }
 
 .App-logo {

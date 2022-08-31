@@ -14,7 +14,7 @@ export const IntroSection = () => {
     return (
         <section className='introBackground'>
             <div className='introContentSection'>
-                <div className='Intro'> Hi, my name is</div>
+                <div className='sectionNumber'> Hi, my name is</div>
                 <h1> Oleg Glotov </h1>
                 <h2> Software Engineer </h2>
                 <p> I am a software engineering student at mcmaster U, currently looking for interesting projects to work on. This website is still in development, and everything is subject to change. Nam eu felis sed dolor suscipit interdum eget quis purus. </p>
