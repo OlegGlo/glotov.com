@@ -1,4 +1,7 @@
 
+* {
+    border: 1px solid red;
+}
 
 .mainProjectsBackground {
 
@@ -72,7 +75,12 @@
 }
 .mainProjectsBigBlockText1 {
     grid-area: 1/1/1/5;
+    position: relative;
     /* background: brown; */
+
+    text-align: left;
+    margin-left: 8%;
+    margin-right: 8%;
 }
 .mainProjectsBigBlockImageBlock1 {
     grid-area: 1/5/1/11;
@@ -104,6 +112,11 @@
 
 .mainProjectsBigBlockText2 {
     grid-area: 1/7/1/11;
+    position: relative;
+
+    text-align: left;
+    margin-left: 8%;
+    margin-right: 8%;
 }
 .mainProjectsBigBlockImageBlock2 {
     grid-area: 1/1/1/7;
@@ -137,23 +150,30 @@
 .mainProjectsBigBlockTextOrgName {
     margin: auto;
     color: greenyellow;
+
+    margin-top: 7%;
+    margin-bottom: 2%;
 }
 .mainProjectsBigBlockTextProjName {
     margin: auto;
     color: white;
+    margin-bottom: 3%;
 }
 .mainProjectsBigBlockTextProjDecrib {
     margin: auto;
     color: white;
+    margin-bottom: 12%;
 }
 .mainProjectsBigBlockTextProjButton {
-
-    margin: 6px;
+    /* margin-bottom: 6%; */
 
 }
 .mainProjectsBigBlockTextTechBubblesSection{
     display: flex;
     flex-direction: row;
+
+    position: absolute;
+    bottom: 6%;
 
     /* background-color: white; */
     
@@ -163,8 +183,10 @@
 .techBubble {
     color: black;
     background-color: white;
-    padding: 4px;
-    border-radius: 8px;
+    padding: 5px;
+    height: 20px;
+    border-radius: 22px;
+    /* border-radius: 12px; */
 
     margin: auto;
 }

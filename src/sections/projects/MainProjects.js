@@ -25,16 +25,15 @@ export const MainProjects = () => {
                             <p className='mainProjectsBigBlockTextOrgName'>McMaster U</p>
                             <h1 className='mainProjectsBigBlockTextProjName'>DFIC quant fund work</h1>
                             <p className='mainProjectsBigBlockTextProjDecrib'>did some work, here is what i built. Have a look and maybe you will be interested. </p>
-
                             <Button
+                                className='mainProjectsBigBlockTextProjButton'
                                 variant="outlined"
                                 endIcon={<GitHubIcon />}
                                 size="large"
                                 color="secondary"
-                                sx={{ color: 'greenyellow', borderColor: 'yellowgreen', ':hover':{borderColor:'white', bgcolor:'#2e3e0f'}}}
+                                sx={{ color: 'greenyellow', borderColor: 'yellowgreen', ':hover':{borderColor:'white', bgcolor:'#2e3e0f'}, height:"44px", borderRadius:"22px"}}
                                 href="https://github.com/OlegGlo/DFICalgorithms"
                                 target="_blank"
-                                
                             >
                                 VIEW
                             </Button>
@@ -64,7 +63,7 @@ export const MainProjects = () => {
                                 endIcon={<GitHubIcon />}
                                 size="large"
                                 color="secondary"
-                                sx={{ color: 'greenyellow', borderColor: 'yellowgreen', ':hover':{borderColor:'white', bgcolor:'#2e3e0f'}}}
+                                sx={{ color: 'greenyellow', borderColor: 'yellowgreen', ':hover':{borderColor:'white', bgcolor:'#2e3e0f'}, height:"44px", borderRadius:"22px"}}
                                 href="https://github.com/OlegGlo/glotov.com"
                                 target="_blank"
                             >
