@@ -57,12 +57,18 @@ ul {
 .tech-stack {
     list-style-type: none;
     display: grid;
-    column-gap: 10px;
+    /* column-gap: 10px; */
 
     
-    grid-template-columns: repeat(2, minmax(150px, 10px));
+    /* grid-template-columns: repeat(2, minmax(150px, 100px)); */
+    grid-template-columns: repeat(2, 1fr);
     
-    justify-content: center;
+    /* justify-content: center; */
+    padding-left: 10px;
+    padding-right: 10px;
+    /* align-items: center; */
+    /* justify-items: center; */
+    /* align-content: center; */
 }
 
 .tech-stack li {
@@ -83,9 +89,9 @@ ul {
     /* content: "a    "; */
     color: white;
     position: relative;
-    right: 10px;
+    /* right: 10px; */
     /* margin-left: 10px; */
-    padding-left: 10px;
+    /* padding-left: 10px; */
 }
 
 @media only screen and (max-width: 600px){

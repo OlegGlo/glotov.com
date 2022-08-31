@@ -8,41 +8,41 @@ import './OtherProjects.css'
 export const OtherProjects = () => {
 
     const projects = {
-        "TDSB Homework Management Interface": {
+        "Web Scraper Tool": {
             desc:
-                "An application created for Toronto District School Board, with a Flask back-end and a Vue front-end.",
-            techStack: "Python (Flask), Vue.js, Bootstrap, SQL",
-            link: "https://github.com/gazijarin/TDSBHomeworkManagement",
-            open: "https://tdsb-app.herokuapp.com/"
+                "An application created for personal use to check an online store for product restocks",
+            techStack: "Python, Selenium, Bash/UNIX",
+            link: "https://github.com/OlegGlo/ikea-web-scraper",
+            // open: "https://tdsb-app.herokuapp.com/"
         },
-        "Adam A.I.": {
+        "Telegram Message Bot": {
             desc:
-                "A self-learning A.I. that learns to traverse through a complex maze using the genetic algorithm.",
-            techStack: "Javascript, HTML / CSS",
-            link: "https://github.com/gazijarin/adamai",
-            open: "https://gazijarin.github.io/AdamAI/"
+                "An interactive bot created as a learning project to explore AWS and Telegram API infrastructure",
+            techStack: "Python, Telegram API, SQL",
+            link: "https://github.com/OlegGlo/telegram-message-bot",
+            open: "https://gazijarin.github.io/AdamAI/",
         },
-        "Distributed Logging and Monitoring System": {
+        "Discord Server Management System ": {
             desc:
-                "A system that establishes an ORM connection to a Prisma client in order to communicate logs from microservices.",
-            techStack: "Node.js (Express.js), React.js, PostgreSQL",
+                "A system that assists server owners in managing and processing users support tickets and other interactivity.",
+            techStack: "Python, Discord API, Bash/UNIX",
             link:
-                "https://github.com/gazijarin/Distributed-Logging-and-Monitoring-System"
+                "https://github.com/404",
         },
-        "Odin Bot": {
+        "Phone Number Bomber": {
             desc:
-                "A Telegram bot that helps you excel on your daily tasks through Node NLP.",
-            techStack: "Javascript, Node.js, Natural NLP",
-            link: "https://github.com/gazijarin/OdinBot",
+                "A Python script that automates the sign up process for a wide variety of third party services.",
+            techStack: "Python, PySocks",
+            link: "https://github.com/404",
             open: ""
         },
-        "Game Centre": {
-            desc:
-                "An Android app consisting of three board games, including multiplayer, autosave, user authentication, etc.",
-            techStack: "Java, Android Studio",
-            link: "https://github.com/gazijarin/gamecentre",
-            open: ""
-        },
+        // "Game Centre": {
+        //     desc:
+        //         "An Android app consisting of three board games, including multiplayer, autosave, user authentication, etc.",
+        //     techStack: "Java, Android Studio",
+        //     link: "https://github.com/gazijarin/gamecentre",
+        //     open: ""
+        // },
         // "Minimax Stonehenge": {
         //     desc:
         //         "Two-player, zero-sum game with a strategic Minimax artificial intelligence.",
@@ -56,7 +56,6 @@ export const OtherProjects = () => {
 
     return (
         <section className='otherProjectsBackground'>
-
             <div className='otherProjects'>
                 <div className='mainProjectsFocusTitle'>
                     <h1 className='sectionNumber'> 04.</h1>

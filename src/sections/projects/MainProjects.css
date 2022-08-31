@@ -1,11 +1,11 @@
 
 * {
-    border: 1px solid red;
+    /* border: 1px solid red; */
 }
 
 .mainProjectsBackground {
 
-    /* background: yellow; */
+    background: black;
 
     /* height: 100vh; */
     /* height: 100%; */
@@ -19,7 +19,7 @@
     background: black;
 
     height: 100%;
-    gap: 20px;
+    /* gap: 10px; */
 
 
     display: flex;
@@ -30,7 +30,8 @@
 }
 
 .mainProjectsFocusTitle {
-    padding: 10px;
+    padding: 20px;
+    /* height: 1vh; */
 }
 
 .mainProjectsFocusGrid {
@@ -47,7 +48,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
 
-    height: 700px;
+    height: 690px;
 
     gap: 10px;
 }
@@ -201,8 +202,9 @@
     }
 
     .mainProjectsFocusGrid {
-        height: 500px;
-        gap: 45px;
+        /* height: 500px; */
+        /* gap: 25px; */
+        padding-bottom: 50px;
     }
 
     .mainProjectsBigBlock {
@@ -248,6 +250,12 @@
     }
     .mainProjectsImage2 {
         display: none;
+    }
+
+    .mainProjectsBigBlockTextProjDecrib {
+        /* margin: auto; */
+        /* color: white; */
+        margin-bottom: 6%;
     }
 
 
