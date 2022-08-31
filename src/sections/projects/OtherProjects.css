@@ -1,12 +1,12 @@
 * {
-    border: 1px solid red;
+    /* border: 1px solid red; */
 }
 
 .otherProjectsBackground {
 
     background: pink;
 
-    height: 100vh;
+    height: 100%;
 
     scroll-snap-align: start;
 }
@@ -60,9 +60,11 @@
 }
 
 .projects-grid {
+    /* box-sizing: border-box; */
+
     background: blue;
     margin: auto;
-    height: 650px;
+    height: 100%;
 
     display: grid;
     /* grid-template-columns: repeat(3, minmax(300px, 1fr)); */
@@ -83,7 +85,7 @@
 }
 
 .projects-card {
-    background-color: aqua;
+    background-color: grey;
 
     display: flex;
     flex-direction: column;
@@ -91,10 +93,12 @@
     position: relative;
     /* height: 90%; */
 
-    /* padding: 1rem 1rem; */
-    background-color: grey;
-    /* border-radius: 16px; */
+    /* padding for content within */
+    padding: 1rem 1rem; 
 
+    border-radius: 16px;
+
+    transition: 0.3s;
 }
 
 .projects-card:hover {
@@ -132,19 +136,28 @@
 .card-title {
     font-family: "NTR", sans-serif;
     color: white;
-    /* font-size: 24px; */
+    font-size: 24px;
     font-weight: bold;
 }
 
 .card-desc {
     font-family: "NTR", sans-serif;
-    color: var(--slate);
-    /* font-size: 18px; */
+    color: white;
+    font-size: 18px;
     /* padding-bottom: 40px; */
 }
 
 .card-tech {
-    /* font-family: "NTR", sans-serif;
-    color: var(--slate);
-    font-size: 16px; */
+    position: absolute;
+    bottom: 5%;
+    /* display: inline-block; */
+    /* align-self: flex-end; */
+    
+    /* position: relative; */
+    /* bottom: 5%; */
+    /* padding-top: 5%; */
+    /* margin-top: 5%; */
+    font-family: "NTR", sans-serif;
+    color: white;
+    font-size: 16px;
 }
