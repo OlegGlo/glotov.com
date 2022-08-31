@@ -14,7 +14,7 @@
 
 .mainProjectsFocus {
 
-    background: green;
+    background: black;
 
     height: 100%;
     gap: 20px;
@@ -34,9 +34,13 @@
 .sectionNumber {
     margin: 0;
     display: inline;
+
+    color: greenyellow;
 }
 
 .sectionTitle {
+    color: white;
+
     margin: 0;
     display: inline;
 }
@@ -44,7 +48,7 @@
 
 .mainProjectsFocusGrid {
 
-    background: pink;
+    /* background: pink; */
 
     display: grid;
 
@@ -62,25 +66,53 @@
 }
 
 .mainProjectsBigBlock {
-    background: grey;
-
+    /* background: grey; */
+    
     height: 300px;
     width: 800px;
-
+    
     display: grid;
     grid-template-columns: repeat(10,1fr);
     grid-template-rows: 1fr;
+
+    border: 1px white solid;
+    border-radius: 25px;
 }
 
+#project1 {
+    grid-area: 1/1/1/1;
+
+}
 .mainProjectsBigBlockText1 {
     grid-area: 1/1/1/5;
     /* background: brown; */
 }
 .mainProjectsBigBlockImageBlock1 {
     grid-area: 1/5/1/11;
-    /* background: teal; */
 
     overflow: hidden;
+
+    background:url('../../content/project1prev.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 25px;
+
+    filter: blur(1px);
+    transition: 0.3s;
+}
+.mainProjectsBigBlockImageBlock1:hover{
+    filter: blur(0px);
+}
+
+.mainProjectsImage1 {
+
+    height: 20%;
+    /* height: 100%; */
+    object-fit: contain;
+
+    display: none;
+
+    /* border-radius: 25px; */
 }
 
 .mainProjectsBigBlockText2 {
@@ -90,25 +122,26 @@
     grid-area: 1/1/1/7;
     /* background: teal; */
     overflow: hidden;
+
+    background:url('../../content/project2prev.png') no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 25px;
+
+    filter: blur(1px);
+    transition: 0.3s;
 }
-
-
-.mainProjectsImage1 {
-
-    width: 100%;
-    /* height: 100%; */
-    object-fit: contain;
+.mainProjectsBigBlockImageBlock2:hover{
+    filter: blur(0px);
 }
-
 .mainProjectsImage2 {
-
     width: 100%;
     object-fit: contain;
+
+    display: none;
 }
 
-#project1 {
-    grid-area: 1/1/1/1;
-}
+
 
 #project2 {
     grid-area: 2/1/2/1;
@@ -116,14 +149,18 @@
 
 .mainProjectsBigBlockTextOrgName {
     margin: auto;
+    color: greenyellow;
 }
 .mainProjectsBigBlockTextProjName {
     margin: auto;
+    color: white;
 }
 .mainProjectsBigBlockTextProjDecrib {
     margin: auto;
+    color: white;
 }
 .mainProjectsBigBlockTextProjButton {
+
     margin: 6px;
 
 }
@@ -131,9 +168,17 @@
     display: flex;
     flex-direction: row;
 
+    /* background-color: white; */
+    
+
     gap: 10px;
 }
 .techBubble {
+    color: black;
+    background-color: white;
+    padding: 4px;
+    border-radius: 8px;
+
     margin: auto;
 }
 
@@ -163,10 +208,14 @@
         grid-area: 1/1/1/11;
         overflow: hidden;
 
-        background:url('../../content/sas.jpeg') no-repeat;
+        background:url('../../content/project1prev.png') no-repeat;
+        /* background: darkgray; */
+
         background-size: cover;
         background-position: center;
-        /* background-blend-mode: hue; */
+
+        filter: blur(1px) brightness(0.2);
+        border-radius: 25px;
     }
     .mainProjectsImage1 {
         display: none;
@@ -180,10 +229,12 @@
         grid-area: 1/1/1/11;
         overflow: hidden;
 
-        background:url('../../content/gf.jpeg') no-repeat;
+        background:url('../../content/project2prev.png') no-repeat;
+
         background-size: cover;
         background-position: center;
-        /* background-blend-mode: hue; */
+
+        filter: blur(1px) brightness(0.2);
     }
     .mainProjectsImage2 {
         display: none;
