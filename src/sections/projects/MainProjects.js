@@ -8,9 +8,6 @@ import proj2 from '../../content/gf.jpeg';
 
 import GitHubIcon from '@mui/icons-material/GitHub';
 import Button from '@mui/material/Button';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
-
-
 
 export const MainProjects = () => {
 
