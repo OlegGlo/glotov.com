@@ -32,11 +32,11 @@
     cursor: pointer;
 }
 
-.linkMail::after {
+.mail::after {
     content: '';
     display: inline-block;
     width: 1px;
-    height: 90px;
+    height: 110px;
     margin: 20px auto 0px auto;
     background-color: white;
 }

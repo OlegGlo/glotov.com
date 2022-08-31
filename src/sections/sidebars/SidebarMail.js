@@ -2,7 +2,6 @@
 import React from 'react';
 import './SidebarMail.css';
 
-import Button from '@mui/material/Button';
 import Snackbar from '@mui/material/Snackbar';
 import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
@@ -47,7 +46,7 @@ export const SidebarMail = () => {
 
     return (
         <div className='navAreaMail'>
-            <a className='mail'>
+            <div className='mail'>
                 {/* <p className='linkMail' onClick={() => { navigator.clipboard.writeText("oleg@glotov.com"); }}> oleg@glotov.com</p> */}
                 <p className='linkMail' onClick={handleClick}> oleg@glotov.com</p>
                 {/* <button className='linkMail' href="google.com">click</button> */}
@@ -62,10 +61,10 @@ export const SidebarMail = () => {
                     severity="warning"
                 >
                     <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color:"black" ,backgroundColor: "white" }}>
-                        This is a success message!
+                        Email copied to clipboard!
                     </Alert>
                 </Snackbar>
-            </a>
+            </div>
         </div>
     )
 }
