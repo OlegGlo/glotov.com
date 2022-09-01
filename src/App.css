@@ -8,20 +8,25 @@
   width: 100%;
 }
 
+.fontHelveticaNeue {
+  font-family: "Helvetica Neue", "HelveticaNeue-Light", "Helvetica Neue Light", Helvetica, Arial, "Lucida Grande", sans-serif;
+}
+
+.fontSpaceMono {
+  font-family: 'Space Mono';
+}
+
 
 .sectionNumber {
   margin: 0;
   display: inline;
 
-
-
-  /* font-family: 'Space Mono'; fix this */
+  font-family: 'Space Mono';
 
   font-style: normal;
   font-weight: 400;
   font-size: 16px;
   line-height: 24px;
-
 
   color: #B5DC2A;
 }
@@ -80,4 +85,14 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+/* space-mono-regular - latin */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: local(''),
+       url('../public/fonts/space-mono-v12-latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
+       url('../public/fonts/space-mono-v12-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }

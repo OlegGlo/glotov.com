@@ -21,9 +21,9 @@ export const IntroSection = () => {
     return (
         <section className='introBackground'>
             <div className='introContentSection'>
-                <div className='sectionNumber'> Hi, my name is</div>
-                <h1 className='introName'> Oleg Glotov </h1>
-                <h2 className='introQuote'> I build stuff sometimes </h2>
+                <div className='sectionNumber fontSpaceMono' id = 'myName'> Hi, my name is</div>
+                <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
+                <h2 className='introQuote fontHelveticaNeue'> I build stuff sometimes </h2>
                 <p className='introWriteup'> {writeup["intro"]} </p>
                 <Button
                     href={resume} download
