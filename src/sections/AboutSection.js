@@ -27,21 +27,18 @@ export const AboutSection = () => {
                 </div>
                 <div>
                     <p>{writeup["first"]}</p>
-                    <br></br>
                     <p>{writeup["second"]}</p>
-                </div>
-                <div className='aboutSectionSkills'>
-                    <ul className="tech-stack">
-                        {writeup["stack"].map(function (tech, i) {
-                            return (
-                                // <FadeInSection delay={`${i + 1}00ms`}>
-                                <li>{tech}</li>     
-                                // </FadeInSection>
-                            );
-                        })}
-                    </ul>
-                </div>
-                <div>
+                    <div className='aboutSectionSkills'>
+                        <ul className="tech-stack">
+                            {writeup["stack"].map(function (tech, i) {
+                                return (
+                                    // <FadeInSection delay={`${i + 1}00ms`}>
+                                    <li>{tech}</li>
+                                    // </FadeInSection>
+                                );
+                            })}
+                        </ul>
+                    </div>
                     <p>{writeup["third"]}</p>
                 </div>
             </div>

@@ -26,7 +26,8 @@ export const IntroSection = () => {
                 <h2 className='introQuote fontHelveticaNeue'> I build stuff sometimes </h2>
                 <p className='introWriteup'> {writeup["intro"]} </p>
                 <Button
-                    href={resume} download
+                    href={resume}
+                    target ="_blank"
                     variant="contained" 
                     endIcon={<DownloadIcon />} 
                     sx={{
@@ -37,7 +38,9 @@ export const IntroSection = () => {
                         borderRadius: "35px",
                         fontSize: "16px",
                         letterSpacing: "3px",
-                        '&:hover':{backgroundColor:"white"}
+                        '&:hover':{backgroundColor:"white"},
+                        // position: 'absolute',
+                        // bottom:'20%',
                         }}
                     >
                     Resume

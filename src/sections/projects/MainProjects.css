@@ -7,9 +7,10 @@
 
     background: black;
 
-    /* height: 100vh; */
-    /* height: 100%; */
-    overflow: auto;
+    min-height: 100vh;
+    height: 100%;
+
+    /* overflow: auto; */
     
     scroll-snap-align: start;
 }
@@ -19,19 +20,22 @@
     background: black;
 
     height: 100%;
-    /* gap: 10px; */
+
 
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
+
+    justify-content: space-evenly;
 
 
 }
 
 .mainProjectsFocusTitle {
-    padding: 20px;
-    /* height: 1vh; */
+    /* padding: 10px; */
+    margin-left: 8%;
+    margin-top: 3%;
+    text-align: left;
 }
 
 .mainProjectsFocusGrid {
@@ -48,6 +52,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
 
+    min-height: 490px;
     height: 690px;
 
     gap: 10px;
@@ -192,6 +197,12 @@
     margin: auto;
 }
 
+@media only screen and (max-height: 700px) {
+    .mainProjectsBigBlockTextTechBubblesSection{
+        display: none;
+    }
+}
+
 
 @media only screen and (max-width: 600px){
 
@@ -205,6 +216,14 @@
         /* height: 500px; */
         /* gap: 25px; */
         padding-bottom: 50px;
+    }
+
+    .mainProjectsFocusTitle {
+        /* margin-bottom: 20px; */
+        /* margin-top: 30px; */
+
+        padding-top: 20px;
+        padding-bottom: 20px;
     }
 
     .mainProjectsBigBlock {
@@ -246,6 +265,13 @@
         background-size: cover;
         background-position: center;
 
+        filter: blur(1px) brightness(0.2);
+    }
+    
+    .mainProjectsBigBlockImageBlock1:hover{
+        filter: blur(1px) brightness(0.2);
+    }
+    .mainProjectsBigBlockImageBlock2:hover{
         filter: blur(1px) brightness(0.2);
     }
     .mainProjectsImage2 {

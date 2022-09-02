@@ -5,7 +5,7 @@
 
 .aboutBackground {
 
-    background: black;
+    background: #080015;
 
     height: 100vh;
     display: grid;
@@ -23,14 +23,23 @@
     display: flex;
     flex-direction: column;
     justify-content: center;
+    /* align-items: center; */
 
     grid-area: 1 / 1 / 1 / 1;
+}
+
+.aboutSectionTitle {
+    text-align: left;
+    margin-left: 8%;
+    margin-right: 8%;
 }
 
 .aboutSectionText p {
     text-align: left;
     margin-left: 20px;
     margin-right: 20px;
+
+    line-height: 1.5;
 }
 
 .aboutSectionImage {
@@ -81,16 +90,16 @@ ul {
     /* width: 160px; */
     margin-top: 1%;
     margin-bottom: 1%;
+    margin-left: 14px;
 }
 
 .tech-stack li::before {
 
     content: "▹ ";
     /* content: "a    "; */
-    color: white;
+    color: yellowgreen;
     position: relative;
     /* right: 10px; */
-    /* margin-left: 10px; */
     /* padding-left: 10px; */
 }
 

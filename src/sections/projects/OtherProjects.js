@@ -57,11 +57,11 @@ export const OtherProjects = () => {
     return (
         <section className='otherProjectsBackground'>
             <div className='otherProjects'>
-                <div className='mainProjectsFocusTitle'>
+                <div className='otherProjectsFocusTitle'>
                     <h1 className='sectionNumber'> 04.</h1>
                     <h2 className=' sectionTitle'> Other noteworthy projects</h2>
                 </div>
-                {/* <div className="project-container"> */}
+                <div className="project-container">
                     <ul className="projects-grid">
                         {Object.keys(projects).map((key, i) => (
                             <li className="projects-card">
@@ -72,8 +72,8 @@ export const OtherProjects = () => {
                                         ></FolderOpenRoundedIcon>
                                     </div>
                                     <a className='github-icon' href={projects[key]["link"]}>
-                                        <GitHubIcon 
-                                            style={{ fontSize: 35}}
+                                        <GitHubIcon
+                                            style={{ fontSize: 35 }}
                                         ></GitHubIcon>
                                     </a>
 
@@ -82,7 +82,6 @@ export const OtherProjects = () => {
                                             openLink={projects[key]["open"]}
                                         ></ExternalLinks> */}
                                 </div>
-
                                 <div className="card-title">{key}</div>
                                 <div className="card-desc">{projects[key]["desc"]}</div>
                                 <div className="card-tech">{projects[key]["techStack"]}</div>
@@ -90,7 +89,7 @@ export const OtherProjects = () => {
 
                         ))}
                     </ul>
-                {/* </div> */}
+                </div>
             </div>
         </section>
     )
