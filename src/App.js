@@ -18,7 +18,6 @@ function App() {
         <IntroSection />
         <AboutSection />
         <WorkExperienceSection />
-            {/* <ProjectsSection />  old stuff */} 
         <MainProjects />
         <OtherProjects />
         <Footer />

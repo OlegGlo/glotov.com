@@ -1,6 +1,8 @@
 .navAreaNav {
     background: black;
-    width: 14%;
+
+    width: 6%;
+    min-width: 50px;
     /* height: -webkit-fill-available; can be used to fill according to ui elements */
     height: 100vh;
 
