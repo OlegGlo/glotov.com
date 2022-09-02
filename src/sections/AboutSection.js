@@ -33,7 +33,7 @@ export const AboutSection = () => {
                             {writeup["stack"].map(function (tech, i) {
                                 return (
                                     // <FadeInSection delay={`${i + 1}00ms`}>
-                                    <li>{tech}</li>
+                                    <li key = {i}>{tech}</li>
                                     // </FadeInSection>
                                 );
                             })}

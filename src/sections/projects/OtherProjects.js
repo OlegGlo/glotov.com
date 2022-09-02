@@ -64,7 +64,7 @@ export const OtherProjects = () => {
                 <div className="project-container">
                     <ul className="projects-grid">
                         {Object.keys(projects).map((key, i) => (
-                            <li className="projects-card">
+                            <li className="projects-card" key = {i}>
                                 <div className="card-header">
                                     <div className="folder-icon">
                                         <FolderOpenRoundedIcon

@@ -50,6 +50,10 @@
 @media only screen and (max-width: 600px) {
   .Content {
     scroll-snap-type: none;
+
+    /* testing */
+    height: -webkit-fill-available;
+    height: 100vh;
   }
 }
 
