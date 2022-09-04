@@ -1,33 +1,46 @@
+* {
+    /* border: 1px red solid; */
+}
+
 .workBackground {
 
-    background: rgb(144, 211, 44);
-
+    background: yellowgreen;
     
     height: 100vh;
     
-    
     scroll-snap-align: start;
 }
+
+.workSectionTitle {
+    /* width: auto; */
+
+    margin-left: 8%;
+    margin-top: 3%;
+    text-align: left;
+}
+.sectionNumber {
+    color: black;
+}
+.sectionTitle {
+    color: black;
+}
+
 
 .workContent {
     color: black;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    align-items: center;
+    justify-content: space-evenly;
 
     height: 100%;
 }
 
-.workSectionTitle {
-    width: auto;
-}
-
 .workSelector {
-    background: grey;
+    /* background: white; */
 
-    width: 60%;
-    height: 500px;
+    align-self: center;
+    width: 80%;
+    height: 80%;
     /* margin: auto; */
 }
