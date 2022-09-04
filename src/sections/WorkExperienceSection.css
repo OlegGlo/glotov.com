@@ -18,10 +18,10 @@
     margin-top: 3%;
     text-align: left;
 }
-.sectionNumber {
+.workSectionTitle .sectionNumber {
     color: black;
 }
-.sectionTitle {
+.workSectionTitle .sectionTitle {
     color: black;
 }
 
