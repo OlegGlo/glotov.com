@@ -48,7 +48,7 @@ export const IntroSection = () => {
             </div>
             <div className='introSplineSection'>
                 {/* {matches && (<iframe title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' frameBorder='0' width='100%' height='100%'></iframe>)} */}
-                <iframe title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' frameBorder='0' width='100%' height='100%'></iframe>
+                <iframe title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' frameborder='0' width='100%' height='100%'></iframe>
                 {/* <iframe className='introSpline' title = 'title' src='https://my.spline.design/untitled-a0b69fa2c0061c28134dbb27a24ecb3a/' ></iframe> */}
             </div>
         </section>
