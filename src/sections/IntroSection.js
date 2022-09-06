@@ -11,9 +11,9 @@ import resume from '../content/Oleg Glotov - Resume.pdf';
 
 export const IntroSection = () => {
 
-    const writeup = {
-        intro : "I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis."
-    }
+    // const writeup = {
+    //     intro : "I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis."
+    // }
 
     //for size checking
     // const matches = useMediaQuery('(min-width:600px)');
