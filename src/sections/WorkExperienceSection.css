@@ -25,6 +25,55 @@
     color: black;
 }
 
+.workSectionJobTitle {
+    /* padding-top: 5px; */
+    font-size: 1.4rem;
+}
+.workSectionJobTime {
+    font-size: 1.2rem;
+    padding-top: 10px;
+}
+
+.workSectionJobBlock {
+    display: flex !important;
+    flex-direction: column-reverse !important;
+
+    text-align: left;
+    /* margin-bottom: 50px; */
+
+    /* background: yellow; */
+    /* align-items: flex-start; */
+    /* justify-content: flex-start; */
+    /* justify-items: flex-start; */
+}
+
+.workSectionJobBlock ul {
+    list-style: none;
+    text-align: left;
+}
+.workSectionJobBlock li {
+    font-size: 1.15rem;
+    /* color: white; */
+}
+
+.workSectionJobBlock li::before {
+    content: "▹    ";
+    color: black;
+    position: relative;
+    /* position: absolute; */
+    /* left: 0; */
+}
+
+.workSectionJobTitle {
+    background: black;
+    color:yellowgreen;
+
+    padding:6px;
+    display: inline;
+    /* text-align: left; */
+    /* align-self: flex-start; */
+}
+
 
 .workContent {
     color: black;

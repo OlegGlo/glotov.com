@@ -66,7 +66,7 @@ export const WorkExperienceSection = () => {
 
     const jobs = {
         "SB Development": {
-            role: "SWE",
+            role: "Software Engineering Intern",
             time: "2020 Summer",
             workdone: [
                 "Summer Intern at SB Development Engineering Team for Summer 2020",
@@ -97,7 +97,7 @@ export const WorkExperienceSection = () => {
             <div className='workContent'>
                 <div className='workSectionTitle'>
                     <h2 className='sectionNumber'>02.</h2>
-                    <h1 className='sectionTitle'>Work Experience (WIP) </h1>
+                    <h1 className='sectionTitle'>Work Experience</h1>
                 </div>
                 <div className='workSelector'>
                     <Box
@@ -156,9 +156,10 @@ export const WorkExperienceSection = () => {
                         </Tabs>
                         {Object.keys(jobs).map((key, i) => (
                             //outputs the panel
-                            <TabPanel value={value} index={i}>
-                                <span> {jobs[key]["role"] + " @ "}</span><span>{key}</span>
-                                <div>
+                            <TabPanel className="workSectionJobBlock" value={value} index={i} sx={{fontSize:"left"}}>
+                                {/* <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ "}</span> <span className="workSectionJobTitle" >{key}</span> */}
+                                <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ " + key}</span>
+                                <div className="workSectionJobTime">
                                     {jobs[key]["time"]}
                                 </div>
                                 <ul>
