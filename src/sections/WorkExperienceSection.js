@@ -11,8 +11,8 @@ import Box from '@mui/material/Box';
 //styling
 // import { makeStyles } from '@mui/styles/makeStyles';
 
-// const isMobile = window.innerWidth < 600;
-const isMobile = true;
+const isMobile = window.innerWidth < 600;
+// const isMobile = true;
 
 //Controls the appearance - link: https://mui.com/material-ui/react-tabs/#main-content
 function TabPanel(props) {
@@ -82,16 +82,36 @@ export const WorkExperienceSection = () => {
     const jobs = {
         "SB Development": {
             role: "Software Engineering Intern",
-            time: "2020 Summer",
+            time: "2019 Summer",
             workdone: [
-                "Summer Intern at SB Development Engineering Team for Summer 2020",
                 "Developed critical project metrics used by the electrical engineering team.",
                 "Was introduced to common project pipeline management strategies. Analyzed and then effectively strategized in regard to current goals, deadlines and schedules.",
                 "Gathered project requirements to facilitate an accurate project documentation.",
             ],
         },
         "TMK Group": {
-            role: "SWE",
+            role: "Software Engineering Intern",
+            time: "2020 Summer",
+            workdone: [
+                "Summer Intern at TMK Software and Testing Team for Summer 2020",
+                "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations.",
+                "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing.",
+            ],
+        }
+    }
+
+    const jobsMobile = {
+        "SB Development": {
+            role: "SWE Intern",
+            time: "2019 Summer",
+            workdone: [
+                "Developed critical project metrics used by the electrical engineering team.",
+                "Was introduced to common project pipeline management strategies. Analyzed and then effectively strategized in regard to current goals, deadlines and schedules.",
+                "Gathered project requirements to facilitate an accurate project documentation.",
+            ],
+        },
+        "TMK Group": {
+            role: "SWE Intern",
             time: "2020 Summer",
             workdone: [
                 "Summer Intern at TMK Software and Testing Team for Summer 2020",
@@ -164,7 +184,7 @@ export const WorkExperienceSection = () => {
                                 }}
                             >
                                 {/* loops through the possible tabs */}
-                                {Object.keys(jobs).map((key, i) => (
+                                {Object.keys(jobsMobile).map((key, i) => (
                                     <Tab label={key} {...a11yProps(i)}></Tab>
                                 ))}
     
@@ -172,16 +192,16 @@ export const WorkExperienceSection = () => {
                                 {/* <Tab label="Item One" {...a11yProps(0)} /> */}
                                 {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
                             </Tabs>
-                            {Object.keys(jobs).map((key, i) => (
+                            {Object.keys(jobsMobile).map((key, i) => (
                                 //outputs the panel
                                 <TabPanel className="workSectionJobBlock" value={value} index={i} sx={{ fontSize: "left" }}>
                                     {/* <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ "}</span> <span className="workSectionJobTitle" >{key}</span> */}
-                                    <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ " + key}</span>
+                                    <span className="workSectionJobTitle"> {jobsMobile[key]["role"] + " @ " + key}</span>
                                     <div className="workSectionJobTime">
-                                        {jobs[key]["time"]}
+                                        {jobsMobile[key]["time"]}
                                     </div>
                                     <ul>
-                                        {jobs[key]["workdone"].map((key, i) => (
+                                        {jobsMobile[key]["workdone"].map((key, i) => (
                                             <li key={i}>{key}</li>
                                         ))}
                                     </ul>

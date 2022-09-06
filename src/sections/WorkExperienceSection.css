@@ -50,6 +50,7 @@
 .workSectionJobBlock ul {
     list-style: none;
     text-align: left;
+    padding: 0;
 }
 .workSectionJobBlock li {
     font-size: 1.15rem;
@@ -92,4 +93,11 @@
     width: 80%;
     height: 80%;
     /* margin: auto; */
+}
+
+@media only screen and (max-width: 600px) {
+    
+    .workSectionJobBlock ul {
+        padding: 0;
+    }
 }
