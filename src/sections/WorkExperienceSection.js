@@ -69,7 +69,7 @@ export const WorkExperienceSection = () => {
             role: "SWE",
             time: "2020 Summer",
             workdone: [
-                "Summer Intern at SB Development Engineering Team for Summer 2019",
+                "Summer Intern at SB Development Engineering Team for Summer 2020",
                 "Developed critical project metrics used by the electrical engineering team.",
                 "Was introduced to common project pipeline management strategies. Analyzed and then effectively strategized in regard to current goals, deadlines and schedules.",
                 "Gathered project requirements to facilitate an accurate project documentation.",
@@ -97,7 +97,7 @@ export const WorkExperienceSection = () => {
             <div className='workContent'>
                 <div className='workSectionTitle'>
                     <h2 className='sectionNumber'>02.</h2>
-                    <h1 className='sectionTitle'>Work Experience</h1>
+                    <h1 className='sectionTitle'>Work Experience (WIP) </h1>
                 </div>
                 <div className='workSelector'>
                     <Box
