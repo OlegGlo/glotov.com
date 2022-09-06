@@ -11,6 +11,8 @@ import Box from '@mui/material/Box';
 //styling
 // import { makeStyles } from '@mui/styles/makeStyles';
 
+// const isMobile = window.innerWidth < 600;
+const isMobile = true;
 
 //Controls the appearance - link: https://mui.com/material-ui/react-tabs/#main-content
 function TabPanel(props) {
@@ -39,11 +41,24 @@ TabPanel.propTypes = {
     value: PropTypes.number.isRequired,
 };
 //another pre-made helper
+// function a11yProps(index) {
+//     return {
+//         id: `vertical-tab-${index}`,
+//         'aria-controls': `vertical-tabpanel-${index}`,
+//     };
+// }
+
 function a11yProps(index) {
-    return {
-        id: `vertical-tab-${index}`,
-        'aria-controls': `vertical-tabpanel-${index}`,
-    };
+    if (isMobile) {
+      return {
+        id: `full-width-tab-${index}`,
+        "aria-controls": `full-width-tabpanel-${index}`
+      };
+    } else {
+      return {
+        id: `vertical-tab-${index}`
+      };
+    }
 }
 
 //styling guide
@@ -92,86 +107,175 @@ export const WorkExperienceSection = () => {
         setValue(newValue);
     };
 
-    return (
-        <section className='workBackground'>
-            <div className='workContent'>
-                <div className='workSectionTitle'>
-                    <h2 className='sectionNumber'>02.</h2>
-                    <h1 className='sectionTitle'>Work Experience</h1>
-                </div>
-                <div className='workSelector'>
-                    <Box
-                        sx={{
-                            // flexGrow: 1, 
-                            // bgcolor: 'background.paper', 
-                            // display: 'flex', 
-                            // height: 224,
-
-                            flexGrow: 1,
-                            bgcolor: 'yellowgreen',
-                            display: 'flex',
-                            // height: "40%",
-                            // height: "524px",
-                            // bgcolor: 'background.paper', 
-                            // width: "",
-                        }}
-                    >
-                        <Tabs
-
-                            // style={{minWidth:"160px"}}
-                            TabIndicatorProps={{
-                                sx: {
-                                    backgroundColor: 'black',
-                                    // height: 80,
-                                },
-                            }}
-
-
-
-                            orientation="vertical"
-                            variant="scrollable"
-                            // variant="fullWidth"
-                            value={value}
-                            onChange={handleChange}
-                            textColor="inherit"
+    if (isMobile) {
+        return (
+            <section className='workBackground'>
+                <div className='workContent'>
+                    <div className='workSectionTitle'>
+                        <h2 className='sectionNumber'>02.</h2>
+                        <h1 className='sectionTitle'>Work Experience</h1>
+                        <p>{isMobile ? "on mobile" : "not on mobile"}</p>
+                    </div>
+                    <div className='workSelector'>
+                        <Box
                             sx={{
-                                // borderRight: 1,
-                                // borderColor: 'divider',
-                                // width: "150px",
-                                borderRight: 1,
-                                borderColor: 'divider',
-                                // background:"black",
-                                minWidth: '160px',
-
+                                // flexGrow: 1, 
+                                // bgcolor: 'background.paper', 
+                                // display: 'flex', 
+                                // height: 224,
+    
+                                flexGrow: 1,
+                                bgcolor: 'yellowgreen',
+                                display: 'flex',
+                                flexDirection: 'column'
+                                // height: "40%",
+                                // height: "524px",
+                                // bgcolor: 'background.paper', 
+                                // width: "",
                             }}
                         >
-                            {/* loops through the possible tabs */}
+                            <Tabs
+    
+                                // style={{minWidth:"160px"}}
+                                TabIndicatorProps={{
+                                    sx: {
+                                        backgroundColor: 'black',
+                                        // height: 80,
+                                    },
+                                }}
+    
+    
+                                
+                                orientation="vertical"
+                                variant="fullWidth"
+                                // variant="fullWidth"
+                                value={value}
+                                onChange={handleChange}
+                                textColor="inherit"
+                                sx={{
+                                    // borderRight: 1,
+                                    // borderColor: 'divider',
+                                    // width: "150px",
+                                    borderRight: 1,
+                                    borderColor: 'divider',
+                                    // background:"black",
+                                    minWidth: '160px',
+    
+                                }}
+                            >
+                                {/* loops through the possible tabs */}
+                                {Object.keys(jobs).map((key, i) => (
+                                    <Tab label={key} {...a11yProps(i)}></Tab>
+                                ))}
+    
+                                {/* testing for more items here */}
+                                {/* <Tab label="Item One" {...a11yProps(0)} /> */}
+                                {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
+                            </Tabs>
                             {Object.keys(jobs).map((key, i) => (
-                                <Tab label={key} {...a11yProps(i)}></Tab>
+                                //outputs the panel
+                                <TabPanel className="workSectionJobBlock" value={value} index={i} sx={{ fontSize: "left" }}>
+                                    {/* <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ "}</span> <span className="workSectionJobTitle" >{key}</span> */}
+                                    <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ " + key}</span>
+                                    <div className="workSectionJobTime">
+                                        {jobs[key]["time"]}
+                                    </div>
+                                    <ul>
+                                        {jobs[key]["workdone"].map((key, i) => (
+                                            <li key={i}>{key}</li>
+                                        ))}
+                                    </ul>
+                                </TabPanel>
                             ))}
-
-                            {/* testing for more items here */}
-                            {/* <Tab label="Item One" {...a11yProps(0)} /> */}
-                            {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
-                        </Tabs>
-                        {Object.keys(jobs).map((key, i) => (
-                            //outputs the panel
-                            <TabPanel className="workSectionJobBlock" value={value} index={i} sx={{fontSize:"left"}}>
-                                {/* <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ "}</span> <span className="workSectionJobTitle" >{key}</span> */}
-                                <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ " + key}</span>
-                                <div className="workSectionJobTime">
-                                    {jobs[key]["time"]}
-                                </div>
-                                <ul>
-                                    {jobs[key]["workdone"].map((key, i) => (
-                                        <li key={i}>{key}</li>
-                                    ))}
-                                </ul>
-                            </TabPanel>
-                        ))}
-                    </Box>
+                        </Box>
+                    </div>
                 </div>
-            </div>
-        </section>
-    )
+            </section>
+        )
+    } else {
+        return (
+            <section className='workBackground'>
+                <div className='workContent'>
+                    <div className='workSectionTitle'>
+                        <h2 className='sectionNumber'>02.</h2>
+                        <h1 className='sectionTitle'>Work Experience</h1>
+                        <p>{isMobile ? "on mobile" : "not on mobile"}</p>
+                    </div>
+                    <div className='workSelector'>
+                        <Box
+                            sx={{
+                                // flexGrow: 1, 
+                                // bgcolor: 'background.paper', 
+                                // display: 'flex', 
+                                // height: 224,
+    
+                                flexGrow: 1,
+                                bgcolor: 'yellowgreen',
+                                display: 'flex',
+                                // height: "40%",
+                                // height: "524px",
+                                // bgcolor: 'background.paper', 
+                                // width: "",
+                            }}
+                        >
+                            <Tabs
+    
+                                // style={{minWidth:"160px"}}
+                                TabIndicatorProps={{
+                                    sx: {
+                                        backgroundColor: 'black',
+                                        // height: 80,
+                                    },
+                                }}
+    
+    
+    
+                                orientation="vertical"
+                                variant="scrollable"
+                                // variant="fullWidth"
+                                value={value}
+                                onChange={handleChange}
+                                textColor="inherit"
+                                sx={{
+                                    // borderRight: 1,
+                                    // borderColor: 'divider',
+                                    // width: "150px",
+                                    borderRight: 1,
+                                    borderColor: 'divider',
+                                    // background:"black",
+                                    minWidth: '160px',
+    
+                                }}
+                            >
+                                {/* loops through the possible tabs */}
+                                {Object.keys(jobs).map((key, i) => (
+                                    <Tab label={key} {...a11yProps(i)}></Tab>
+                                ))}
+    
+                                {/* testing for more items here */}
+                                {/* <Tab label="Item One" {...a11yProps(0)} /> */}
+                                {/* <Tab label="Item Two" {...a11yProps(1)} /> */}
+                            </Tabs>
+                            {Object.keys(jobs).map((key, i) => (
+                                //outputs the panel
+                                <TabPanel className="workSectionJobBlock" value={value} index={i} sx={{ fontSize: "left" }}>
+                                    {/* <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ "}</span> <span className="workSectionJobTitle" >{key}</span> */}
+                                    <span className="workSectionJobTitle"> {jobs[key]["role"] + " @ " + key}</span>
+                                    <div className="workSectionJobTime">
+                                        {jobs[key]["time"]}
+                                    </div>
+                                    <ul>
+                                        {jobs[key]["workdone"].map((key, i) => (
+                                            <li key={i}>{key}</li>
+                                        ))}
+                                    </ul>
+                                </TabPanel>
+                            ))}
+                        </Box>
+                    </div>
+                </div>
+            </section>
+        )
+    }
+
 }
