@@ -100,4 +100,10 @@
     .workSectionJobBlock ul {
         padding: 0;
     }
+    .workSectionJobBlock li {
+
+        /* might need adjustment */
+        font-size: 3.8vw;
+
+    }
 }
