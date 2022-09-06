@@ -5,7 +5,7 @@
 
 .mainProjectsBackground {
 
-    background: black;
+    background: #0E0E0E;
 
     min-height: 100vh;
     height: 100%;
@@ -17,7 +17,7 @@
 
 .mainProjectsFocus {
 
-    background: black;
+    background: #0E0E0E;
 
     height: 100%;
 

@@ -5,8 +5,12 @@
 
 .aboutBackground {
 
-    background: #080015;
+    /* navy blue */
+    /* background: #080015; */
 
+    /* grey */
+    background: #0E0E0E;
+    
     height: 100vh;
     display: grid;
     grid-template-columns: 50% 50%;
