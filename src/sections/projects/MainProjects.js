@@ -10,7 +10,7 @@ import Button from '@mui/material/Button';
 export const MainProjects = () => {
 
     const project1 = {
-        name:"DFIC Quant Fund Work",
+        name:"DFIC Quant Team",
         org:"McMaster U",
         description:"Developed algorithmic trading strategies as part of the DFIC quant team.",
         link:"https://github.com/OlegGlo/DFICalgorithms",

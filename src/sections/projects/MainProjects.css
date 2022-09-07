@@ -52,7 +52,7 @@
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
 
-    min-height: 490px;
+    min-height: 410px;
     height: 690px;
 
     gap: 10px;
