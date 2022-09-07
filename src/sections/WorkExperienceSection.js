@@ -134,7 +134,7 @@ export const WorkExperienceSection = () => {
                     <div className='workSectionTitle'>
                         <h2 className='sectionNumber'>02.</h2>
                         <h1 className='sectionTitle'>Work Experience</h1>
-                        <p>{isMobile ? "on mobile" : "not on mobile"}</p>
+                        {/* <p>{isMobile ? "on mobile" : "not on mobile"}</p> */}
                     </div>
                     <div className='workSelector'>
                         <Box
@@ -219,7 +219,7 @@ export const WorkExperienceSection = () => {
                     <div className='workSectionTitle'>
                         <h2 className='sectionNumber'>02.</h2>
                         <h1 className='sectionTitle'>Work Experience</h1>
-                        <p>{isMobile ? "on mobile" : "not on mobile"}</p>
+                        {/* <p>{isMobile ? "on mobile" : "not on mobile"}</p> */}
                     </div>
                     <div className='workSelector'>
                         <Box

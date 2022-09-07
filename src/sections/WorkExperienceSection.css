@@ -97,6 +97,14 @@
 
 @media only screen and (max-width: 600px) {
     
+    .workSectionJobTitle {
+        /* padding-top: 5px; */
+        font-size: 1.2rem;
+    }
+    .workSectionJobTime {
+        font-size: 1.0rem;
+        padding-top: 10px;
+    }
     .workSectionJobBlock ul {
         padding: 0;
     }
@@ -106,4 +114,13 @@
         font-size: 3.8vw;
 
     }
+    .workSelector {
+        /* background: white; */
+    
+        align-self: center;
+        width: 95%;
+        height: 80%;
+        /* margin: auto; */
+    }
+    
 }
