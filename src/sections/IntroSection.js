@@ -6,10 +6,18 @@ import DownloadIcon from '@mui/icons-material/Download';
 import './IntroSection.css'
 import resume from '../content/Oleg Glotov - Resume.pdf';
 
+import Spline from '@splinetool/react-spline';
+
 //experimental
 // import useMediaQuery from '@mui/material/useMediaQuery';
 
 export const IntroSection = () => {
+
+    function refreshPage() {
+        window.location.reload(false);
+    }
+
+    // window.location.reload(false);
 
     // const writeup = {
     //     intro : "I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis."
@@ -27,6 +35,7 @@ export const IntroSection = () => {
                 {/* <p className='introWriteup'> I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis. </p> */}
                 <p className='introWriteup'> I am a third-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently part of DFIC quant finance team. </p>
                 <Button
+                    onClick={refreshPage}
                     href={resume}
                     target ="_blank"
                     variant="contained" 
@@ -48,7 +57,8 @@ export const IntroSection = () => {
                 </Button>
             </div>
             <div className='introSplineSection'>
-                <iframe title='spline' src='https://my.spline.design/f1key-a15d8c9d39c9e6ad5aff6270a4f45ad0/' frameborder='0' width='100%' height='100%'></iframe>
+                <Spline scene="https://prod.spline.design/kaqR3bd5tHhm-nNc/scene.splinecode" />
+                {/* <iframe title='spline' src='https://my.spline.design/f1key-a15d8c9d39c9e6ad5aff6270a4f45ad0/' frameborder='0' width='100%' height='100%'></iframe> */}
             </div>
         </section>
     )
