@@ -25,7 +25,7 @@ export const IntroSection = () => {
                 <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
                 <h2 className='introQuote fontHelveticaNeue'> I build stuff sometimes </h2>
                 {/* <p className='introWriteup'> I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis. </p> */}
-                <p className='introWriteup'> I am a third-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently part of DFIC quant team. </p>
+                <p className='introWriteup'> I am a third-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently part of DFIC quant finance team. </p>
                 <Button
                     href={resume}
                     target ="_blank"
