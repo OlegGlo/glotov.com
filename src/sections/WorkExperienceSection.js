@@ -80,45 +80,46 @@ export const WorkExperienceSection = () => {
     // const classes = useStyles();
 
     const jobs = {
-        "SB Development": {
-            role: "Software Engineering Intern",
-            time: "2019 Summer",
-            workdone: [
-                "Developed critical project metrics used by the electrical engineering team.",
-                "Was introduced to common project pipeline management strategies. Analyzed and then effectively strategized in regard to current goals, deadlines and schedules.",
-                "Gathered project requirements to facilitate an accurate project documentation.",
-            ],
-        },
         "TMK Group": {
-            role: "Software Engineering Intern",
+            role: "Summer Intern - Software and Testing Team",
             time: "2020 Summer",
             workdone: [
-                "Summer Intern at TMK Software and Testing Team for Summer 2020",
                 "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations.",
                 "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing.",
+                "Collaborated with 12 colleagues to draft a complete documentation of the simulation scripts used in the testing process.",
             ],
-        }
+        },
+        "SB Development": {
+            role: "Summer Intern - Engineering Team",
+            time: "2019 Summer",
+            workdone: [
+                "Developed critical project metrics used by the electrical engineering team and introduced to common project pipeline management strategies.",
+                "Gathered project requirements to facilitate an accurate project documentation.",
+                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification.",
+            ],
+        },
     }
 
     const jobsMobile = {
-        "SB Development": {
-            role: "SWE Intern",
-            time: "2019 Summer",
-            workdone: [
-                "Developed critical project metrics used by the electrical engineering team.",
-                "Was introduced to common project pipeline management strategies. Analyzed and then effectively strategized in regard to current goals, deadlines and schedules.",
-                "Gathered project requirements to facilitate an accurate project documentation.",
-            ],
-        },
+    
         "TMK Group": {
             role: "SWE Intern",
             time: "2020 Summer",
             workdone: [
-                "Summer Intern at TMK Software and Testing Team for Summer 2020",
                 "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations.",
                 "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing.",
+                "Collaborated with 12 colleagues to draft a complete documentation of the simulation scripts used in the testing process.",
             ],
-        }
+        },
+        "SB Development": {
+            role: "SWE Intern",
+            time: "2019 Summer",
+            workdone: [
+                "Developed critical project metrics used by the electrical engineering team and introduced to common project pipeline management strategies.",
+                "Gathered project requirements to facilitate an accurate project documentation.",
+                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification.",
+            ],
+        },
     }
 
     const [value, setValue] = React.useState(0);
