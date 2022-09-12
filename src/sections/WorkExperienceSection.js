@@ -204,6 +204,7 @@ export const WorkExperienceSection = () => {
                                     <ul>
                                         {jobsMobile[key]["workdone"].map((key, i) => (
                                             <li key={i}>{key}</li>
+                                            
                                         ))}
                                     </ul>
                                 </TabPanel>
