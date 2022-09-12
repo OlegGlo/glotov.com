@@ -25,7 +25,7 @@ export const AboutSection = () => {
                     <h1 className='sectionNumber'> 01.</h1>
                     <h2 className='sectionTitle'> About me</h2>
                 </div>
-                <div>
+                <div className='aboutSectionMainText'>
                     <p>{writeup["first"]}</p>
                     <p>{writeup["second"]}</p>
                     <div className='aboutSectionSkills'>

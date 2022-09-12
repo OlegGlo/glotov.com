@@ -10,6 +10,7 @@
 
     /* grey */
     background: #0E0E0E;
+
     
     height: 100vh;
     display: grid;
@@ -20,6 +21,9 @@
 }
 
 .aboutSectionText {
+
+
+
     position: relative;
 
 
@@ -34,6 +38,14 @@
     /* align-items: center; */
 
     grid-area: 1 / 1 / 1 / 1;
+}
+
+.aboutSectionMainText{
+    /* background: red; */
+    /* margin-left: 5%; */
+    /* margin-right: 5%; */
+    margin-left: 2vw;
+    margin-right: 2vw;
 }
 
 .aboutSectionTitle {

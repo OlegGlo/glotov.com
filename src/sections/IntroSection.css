@@ -27,8 +27,11 @@
 
     text-align: start;
 
-    margin-left: 5%;
-    margin-right: 5%;
+    /* margin-left: 5%;
+    margin-right: 5%; */
+
+    margin-left: 2vw;
+    margin-right: 2vw;
 
     position: relative;
 }
