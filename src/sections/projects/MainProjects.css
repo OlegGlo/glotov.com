@@ -7,8 +7,15 @@
 
     background: #0E0E0E;
 
+    /* height: 100%; */
+
     min-height: 100vh;
-    height: 100%;
+
+    display: block;
+    overflow: auto;
+
+
+
 
     /* overflow: auto; */
     
@@ -17,278 +24,121 @@
 
 .mainProjectsFocus {
 
-    background: #0E0E0E;
-
     height: 100%;
-
 
 
     display: flex;
     flex-direction: column;
 
-    justify-content: space-evenly;
+    /* justify-content: space-evenly; */
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+
+    padding-top: 16vh;
 
 
 }
 
 .mainProjectsFocusTitle {
     /* padding: 10px; */
-    margin-left: 8%;
-    margin-top: 3%;
+    /* margin-left: 8%; */
+    /* margin-top: 3%; */
     text-align: left;
+
+    position: absolute;
+    left: 7vh;
+    top: 7vh;
+
+
 }
 
 .mainProjectsFocusGrid {
 
-    /* background: pink; */
+    width: 80vw;
+    
+    background: darkgray;
+    /* background: url('./monkey.jpeg'); */
 
-    display: grid;
-
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    justify-content: space-evenly;
     align-items: center;
-    /* align-content: center; */
+
+    gap: 30px;
     /* justify-content: center; */
-    justify-items: center;
-
-    grid-template-columns: 1fr;
-    grid-template-rows: 1fr 1fr;
-
-    min-height: 410px;
-    height: 690px;
-
-    gap: 10px;
 }
 
-.mainProjectsBigBlock {
-    /* background: grey; */
-    
-    /* height: 300px; */
-    height: 85%;
-    overflow: auto;
+.mainProjectsItem {
+    height: 450px;
+    width: 350px;
 
-    width: 800px;
-    
-    display: grid;
-    grid-template-columns: repeat(10,1fr);
-    grid-template-rows: 1fr;
-
-    border: 1px white solid;
-    border-radius: 25px;
-}
-
-#project1 {
-    grid-area: 1/1/1/1;
-
-}
-.mainProjectsBigBlockText1 {
-    grid-area: 1/1/1/5;
+    background: grey;
     position: relative;
-    /* background: brown; */
 
-    text-align: left;
-    margin-left: 8%;
-    margin-right: 8%;
-}
-.mainProjectsBigBlockImageBlock1 {
-    grid-area: 1/5/1/11;
-
-    overflow: hidden;
-
-    background:url('../../content/project1prev.png') no-repeat;
-    background-size: cover;
-    background-position: center;
-    border-radius: 25px;
-
-    filter: blur(1px);
-    transition: 0.3s;
-}
-.mainProjectsBigBlockImageBlock1:hover{
-    filter: blur(0px);
 }
 
 .mainProjectsImage1 {
 
-    height: 20%;
-    /* height: 100%; */
-    object-fit: contain;
+    display: block;
+    width: auto;
+    height: 100%;
 
-    display: none;
 
-    /* border-radius: 25px; */
-}
-
-.mainProjectsBigBlockText2 {
-    grid-area: 1/7/1/11;
-    position: relative;
-
-    text-align: left;
-    margin-left: 8%;
-    margin-right: 8%;
-}
-.mainProjectsBigBlockImageBlock2 {
-    grid-area: 1/1/1/7;
-    /* background: teal; */
-    overflow: hidden;
-
-    background:url('../../content/project2prev.png') no-repeat;
-    background-size: cover;
-    background-position: center;
-    border-radius: 25px;
-
-    filter: blur(1px);
-    transition: 0.3s;
-}
-.mainProjectsBigBlockImageBlock2:hover{
-    filter: blur(0px);
-}
-.mainProjectsImage2 {
-    width: 100%;
-    object-fit: contain;
-
-    display: none;
+    /* background: url("../../content/monkey.jpeg"); */
+    /* background: url('./monkey.jpeg') no-repeat; */
+    background-size:cover;
+    background-position:center;
+    background: cover;
 }
 
 
 
-#project2 {
-    grid-area: 2/1/2/1;
-}
-
-.mainProjectsBigBlockTextOrgName {
-    margin: auto;
-    color: greenyellow;
-
-    margin-top: 7%;
-    margin-bottom: 2%;
-}
-.mainProjectsBigBlockTextProjName {
-    margin: auto;
-    color: white;
-    margin-bottom: 3%;
-}
-.mainProjectsBigBlockTextProjDecrib {
-    margin: auto;
-    color: white;
-    margin-bottom: 12%;
-}
-.mainProjectsBigBlockTextProjButton {
-    /* margin-bottom: 6%; */
-
-}
-.mainProjectsBigBlockTextTechBubblesSection{
-    display: flex;
-    flex-direction: row;
-
+.mainProjectsOverlay {
     position: absolute;
-    bottom: 6%;
-
-    /* background-color: white; */
-    
-
-    gap: 10px;
-}
-.techBubble {
-    color: black;
+    bottom: 0;
+    left: 0;
+    right: 0;
     background-color: white;
-    padding: 5px;
-    height: 20px;
-    border-radius: 22px;
-    /* border-radius: 12px; */
 
-    margin: auto;
-}
+    /* optional opacity */
+    opacity: 0.8; 
 
-@media only screen and (max-height: 700px) {
-    .mainProjectsBigBlockTextTechBubblesSection{
-        display: none;
-    }
+    overflow: hidden;
+    width: 100%;
+    height: 0;
+    transition: .5s ease;
+  }
+  
+  .mainProjectsItem:hover .mainProjectsOverlay {
+    height: 100%;
+
+    
+  }
+
+  .mainProjectsItem:hover .mainProjectsImage1 {
+    filter: blur(1px);
+    transition: .3s ease;
 }
+  
+  .mainProjectsText {
+    color: white;
+    font-size: 20px;
+    position: absolute;
+
+    top: 1%;
+    left: 1%;
+
+    -webkit-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
 
 
 @media only screen and (max-width: 600px){
 
-    .mainProjectsFocus {
-        gap: 10px;
-        /* align-items: center; */
-        /* justify-content: start; */
-    }
-
-    .mainProjectsFocusGrid {
-        /* height: 500px; */
-        /* gap: 25px; */
-        padding-bottom: 50px;
-    }
-
-    .mainProjectsFocusTitle {
-        /* margin-bottom: 20px; */
-        /* margin-top: 30px; */
-
-        padding-top: 20px;
-        padding-bottom: 20px;
-    }
-
-    .mainProjectsBigBlock {
-        width: 90%;
-        height: 250px;
-
-    }
-    .mainProjectsBigBlockText1 {
-        grid-area: 1/1/1/11;
-        z-index: 2;
-    }
-    .mainProjectsBigBlockImageBlock1 {
-        grid-area: 1/1/1/11;
-        overflow: hidden;
-
-        background:url('../../content/project1prev.png') no-repeat;
-        /* background: darkgray; */
-
-        background-size: cover;
-        background-position: center;
-
-        filter: blur(1px) brightness(0.2);
-        border-radius: 25px;
-    }
-    .mainProjectsImage1 {
-        display: none;
-    }
-
-    .mainProjectsBigBlockText2 {
-        grid-area: 1/1/1/11;
-        z-index: 2;
-    }
-    .mainProjectsBigBlockImageBlock2 {
-        grid-area: 1/1/1/11;
-        overflow: hidden;
-
-        background:url('../../content/project2prev.png') no-repeat;
-
-        background-size: cover;
-        background-position: center;
-
-        filter: blur(1px) brightness(0.2);
-    }
-    
-    .mainProjectsBigBlockImageBlock1:hover{
-        filter: blur(1px) brightness(0.2);
-    }
-    .mainProjectsBigBlockImageBlock2:hover{
-        filter: blur(1px) brightness(0.2);
-    }
-    .mainProjectsImage2 {
-        display: none;
-    }
-
-    .mainProjectsBigBlockTextProjDecrib {
-        /* margin: auto; */
-        /* color: white; */
-        margin-bottom: 6%;
-    }
-
-
-    /* .introSplineSection {
-        display: none;
-    }
-    .introContentSection {
-        grid-area: 1 / 1 / 1 / 5;
-    } */
 }
