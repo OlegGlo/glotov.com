@@ -21,7 +21,7 @@ export const MainProjects = () => {
             img: Background1,
         },
         project2: {
-            name: "Personal Portfolio",
+            name: "Personal Website",
             org: "glotov.com",
             description: "Designed and developed this website as part of my fullstack learning journey. Collaborated with professional developers to gain valuable feedback.",
             link: "https://github.com/OlegGlo/glotov.com",
