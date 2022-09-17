@@ -9,13 +9,19 @@
     height: 100vh;
     
     scroll-snap-align: start;
+
+
 }
 
 .workSectionTitle {
     /* width: auto; */
 
-    margin-left: 8%;
-    margin-top: 3%;
+    position: absolute;
+    left: 7vh;
+    top: 7vh;
+
+    /* margin-left: 8%; */
+    /* margin-top: 3%; */
     text-align: left;
 }
 .workSectionTitle .sectionNumber {
@@ -84,9 +90,16 @@
 
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+    /* justify-content: space-evenly; */
+
+    /* align-items: center; */
+    justify-content: center;
+    /* justify-items: center; */
+
 
     height: 100%;
+
+    position: relative;
 }
 
 .workSelector {
@@ -94,8 +107,9 @@
 
     align-self: center;
     width: 80%;
-    height: 80%;
-    /* margin: auto; */
+    height: 400px;
+
+    margin-top: 30px;
 }
 
 @media only screen and (max-width: 600px) {

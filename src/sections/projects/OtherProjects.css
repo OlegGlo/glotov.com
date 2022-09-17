@@ -27,6 +27,8 @@
     flex-direction: column;
     justify-content: space-evenly;
 
+    position: relative;
+
 }
 
 .projectsOtherGrid {
@@ -49,11 +51,18 @@
 }
 
 .otherProjectsFocusTitle{
-    margin-left: 8%;
-    margin-right: 4%;
-    text-align: left;
     /* margin-left: 8%; */
-    /* margin-top: 0%; */
+    /* margin-right: 4%; */
+    text-align: left;
+
+
+
+
+    position: absolute;
+  left: 7vh;
+  top: 7vh;
+
+    
 }
 
 
@@ -61,8 +70,8 @@
 
 .project-container {
     /* background: bisque; */
-    margin-left: 6%;
-    margin-right: 6%;
+    margin-left: 5%;
+    margin-right: 5%;
 }
 
 .projects-grid {
@@ -112,7 +121,7 @@
 }
 
 .projects-card:hover {
-    background-color: lightgrey;
+    background-color: rgb(167, 167, 167);
 
     transform: translateY(-7px);
     transition: 0.3s;
