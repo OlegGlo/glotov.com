@@ -86,7 +86,8 @@
 .mainProjectsItem {
 
   /* border-radius: 1%; */
-  border-radius: 3%;
+  /* border-radius: 3%; */
+  border-radius: 12px;
 
 
 
@@ -117,8 +118,8 @@
 
 .mainProjectsImage1 {
 
-  /* border-radius: 1%; */
-  border-radius: 2.5%;
+  /* border-radius: 2.5%; */
+  border-radius: 10px;
 
   display: block;
   width: auto;
@@ -193,15 +194,15 @@
 }
 
 .mainProjectsBigBlockTextProjDecrib {
-  /* font-size: 1.1rem; */
-  font-size: 0;
+  font-size: 1.1rem;
+  /* font-size: 0; */
 
   margin: 5% auto 4% 3%;
 }
 
 /* to prevent text from being visible on weird phones */
 .mainProjectsItem:hover .mainProjectsBigBlockTextProjDecrib {
-  font-size: 1.1rem;
+  /* font-size: 1.1rem; */
 }
 
 .mainProjectsBigBlockTextTechBubblesSection {
@@ -235,21 +236,15 @@
 
 
 
-/* .mainProjectsText {
-  color: white;
-  font-size: 20px;
-  position: absolute;
+@media only screen and (max-width: 600px) {
 
-  top: 1%;
-  left: 1%;
+  .mainProjectsBigBlockTextProjDecrib {
+    margin: 10% auto 4% 3%;
+  }
 
-  -webkit-transform: translate(-50%, -50%);
-  -ms-transform: translate(-50%, -50%);
-  transform: translate(-50%, -50%);
+  .mainProjectsItem:hover .mainProjectsBigBlockTextProjDecrib {
+    transition: 0.5s;
+    margin: 5% auto 4% 3%;
+  }
 
-  text-align: center;
-} */
-
-
-
-@media only screen and (max-width: 600px) {}
+}

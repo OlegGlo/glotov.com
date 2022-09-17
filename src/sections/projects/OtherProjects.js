@@ -56,10 +56,10 @@ export const OtherProjects = () => {
 
     return (
         <section className='otherProjectsBackground'>
-            <div className='otherProjects'>
+            <div className='otherProjectsFocus'>
                 <div className='otherProjectsFocusTitle'>
                     <h1 className='sectionNumber'> 04.</h1>
-                    <h2 className=' sectionTitle'> Other noteworthy projects</h2>
+                    <h2 className=' sectionTitle'> Other projects</h2>
                 </div>
                 <div className="project-container">
                     <ul className="projects-grid">

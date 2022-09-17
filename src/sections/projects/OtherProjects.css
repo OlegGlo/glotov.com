@@ -6,29 +6,42 @@
 
     background: #0E0E0E;
 
-    /* height: 100%; */
-    min-height: 100vh;
+    /* old */
+    /* min-height: 100vh;
     height: 100%;
+    overflow: hidden; */
+    
+    /* new - mobile size adapted */
+    min-height: 100vh;
+    overflow: auto;
+    display: block;
 
 
-    overflow: hidden;
+
 
     scroll-snap-align: start;
 }
 
-.otherProjects {
-    /* background: lightgreen; */
+.otherProjectsFocus {
 
     height: 100%;
-    /* gap: 20px; */
 
-
+    /* old */
+    /* display: flex;
+    flex-direction: column;
+    justify-content: space-evenly; */
+    
+    /* new */
     display: flex;
     flex-direction: column;
-    justify-content: space-evenly;
+
+    align-items: center;
+    justify-content: center;
 
     position: relative;
 
+    padding-top: 16vh;
+    /* padding-top: 20vh; */
 }
 
 .projectsOtherGrid {
@@ -42,7 +55,8 @@
 
     /* gap: 40px; */
 
-    width: 90%;
+    /* width: 90%; */
+    /* width: 80vw; */
     position: relative;
 
 
@@ -59,8 +73,9 @@
 
 
     position: absolute;
-  left: 7vh;
-  top: 7vh;
+    left: 7vh;
+    top: 7vh;
+    
 
     
 }
@@ -69,9 +84,12 @@
 /* new section: */
 
 .project-container {
+
+    width: 80vw;
     /* background: bisque; */
-    margin-left: 5%;
-    margin-right: 5%;
+    /* margin-top: 20px; */
+    /* margin-left: 5%; */
+    /* margin-right: 5%; */
 }
 
 .projects-grid {
