@@ -166,7 +166,12 @@
 .mainProjectsItem:hover .mainProjectsImage1 {
   filter: blur(1px);
   transition: .3s ease;
+
 }
+
+
+
+
 
 
 
@@ -188,9 +193,15 @@
 }
 
 .mainProjectsBigBlockTextProjDecrib {
-  font-size: 1.1rem;
+  /* font-size: 1.1rem; */
+  font-size: 0;
 
   margin: 5% auto 4% 3%;
+}
+
+/* to prevent text from being visible on weird phones */
+.mainProjectsItem:hover .mainProjectsBigBlockTextProjDecrib {
+  font-size: 1.1rem;
 }
 
 .mainProjectsBigBlockTextTechBubblesSection {
