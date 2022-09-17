@@ -1,144 +1,244 @@
-
 * {
-    /* border: 1px solid red; */
+  /* border: 1px solid red; */
 }
 
 .mainProjectsBackground {
 
-    background: #0E0E0E;
+  background: #0E0E0E;
 
-    /* height: 100%; */
+  /* height: 100%; */
 
-    min-height: 100vh;
+  min-height: 100vh;
 
-    display: block;
-    overflow: auto;
-
-
+  display: block;
+  overflow: auto;
 
 
-    /* overflow: auto; */
-    
-    scroll-snap-align: start;
+
+
+  /* overflow: auto; */
+
+  scroll-snap-align: start;
 }
 
 .mainProjectsFocus {
 
-    height: 100%;
+  height: 100%;
 
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 
-    /* justify-content: space-evenly; */
-    align-items: center;
-    justify-content: center;
+  /* justify-content: space-evenly; */
+  align-items: center;
+  justify-content: center;
 
-    position: relative;
+  position: relative;
 
-    padding-top: 16vh;
+  padding-top: 16vh;
+  /* margin-left: 100px; */
+  /* margin-right: 100px; */
 
 
 }
 
 .mainProjectsFocusTitle {
-    /* padding: 10px; */
-    /* margin-left: 8%; */
-    /* margin-top: 3%; */
-    text-align: left;
+  /* padding: 10px; */
+  /* margin-left: 8%; */
+  /* margin-top: 3%; */
+  text-align: left;
 
-    position: absolute;
-    left: 7vh;
-    top: 7vh;
+  position: absolute;
+  left: 7vh;
+  top: 7vh;
 
 
 }
 
 .mainProjectsFocusGrid {
+  /* width: 80vw;
 
-    width: 80vw;
-    
-    background: darkgray;
-    /* background: url('./monkey.jpeg'); */
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: row;
+  
+  align-items: center;  
+  gap: 30px;
+  
+  justify-content: center; */
 
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-evenly;
-    align-items: center;
 
-    gap: 30px;
-    /* justify-content: center; */
+  /* Grid */
+
+  width: 80vw;
+
+  display: grid;
+  grid-template-columns: minmax(350px, 1fr) minmax(350px, 1fr);
+
+  /* gap: 30px; */
+  gap: 50px;
+
+  /* margin-left: 100px; */
+  /* margin-right: 100px; */
+
 }
 
 .mainProjectsItem {
-    height: 450px;
-    width: 350px;
 
-    background: grey;
-    position: relative;
+  /* border-radius: 1%; */
+  border-radius: 3%;
+
+
+
+  border: white 2px solid;
+
+  height: 500px;
+  /* min-width: 350px; */
+  /* width: 400px; */
+  /* min-width: 70%; */
+  /* width: 38vw; */
+
+  background: grey;
+  position: relative;
 
 }
 
+/* Grid stuff for mobile */
+@media only screen and (max-width: 900px) {
+  .mainProjectsFocusGrid {
+    grid-template-rows: 1fr 1fr;
+    grid-template-columns: 0.9fr;
+    justify-content: center;
+  }
+
+}
+
+
+
 .mainProjectsImage1 {
 
-    display: block;
-    width: auto;
-    height: 100%;
+  /* border-radius: 1%; */
+  border-radius: 2.5%;
+
+  display: block;
+  width: auto;
+  height: 100%;
 
 
-    /* background: url("../../content/monkey.jpeg"); */
-    /* background: url('./monkey.jpeg') no-repeat; */
-    background-size:cover;
-    background-position:center;
-    background: cover;
+  /* background: url("../../content/monkey.jpeg"); */
+  /* background: url('./monkey.jpeg') no-repeat; */
+  background-size: cover;
+  background-position: center;
+  background: cover;
 }
 
 
 
 .mainProjectsOverlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background-color: white;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: white;
 
-    /* optional opacity */
-    opacity: 0.8; 
-
-    overflow: hidden;
-    width: 100%;
-    height: 0;
-    transition: .5s ease;
-  }
+  /* optional opacity */
+  opacity: 0.9;
+  /* opacity: 1; */
+  /* border-radius: 0 0 5% 5%; */
   
-  .mainProjectsItem:hover .mainProjectsOverlay {
-    height: 100%;
+  /* border-radius: 4px; */
+  border-radius: 0 0 10px 10px;
 
-    
-  }
+  overflow: hidden;
+  width: 100%;
+  height: 100px;
+  transition: .5s ease;
 
-  .mainProjectsItem:hover .mainProjectsImage1 {
-    filter: blur(1px);
-    transition: .3s ease;
+
+  text-align: left;
 }
+
+.mainProjectsItem:hover .mainProjectsOverlay {
+  /* overlay height of window */
+  height: 60%;
+}
+
+.mainProjectsItem:hover .mainProjectsImage1 {
+  filter: blur(1px);
+  transition: .3s ease;
+}
+
+
+
+/* Text stuff */
+.mainProjectsBigBlockTextOrgName {
+  font-size: 1.2rem;
+  margin: 0;
+  margin-left: 3%;
+  margin-top: 3%;
+  margin-bottom: 2%;
+
+  color: yellowgreen;
+}
+
+.mainProjectsBigBlockTextProjName {
+  font-size: 1.4rem;
+  margin: 0;
+  margin-left: 3%;
+}
+
+.mainProjectsBigBlockTextProjDecrib {
+  font-size: 1.1rem;
+
+  margin: 5% auto 4% 3%;
+}
+
+.mainProjectsBigBlockTextTechBubblesSection {
   
-  .mainProjectsText {
-    color: white;
-    font-size: 20px;
-    position: absolute;
+  margin-top: 4%;
+  margin-left: 3%;
 
-    top: 1%;
-    left: 1%;
-
-    -webkit-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    text-align: center;
-  }
-
-
-
-@media only screen and (max-width: 600px){
-
+  display: flex;
+  flex-direction: row;
 }
+
+.mainProjectsBigBlockTextTechBubble {}
+
+.techBubble {
+  /* color: white; */
+  /* background-color: black; */
+
+  color: black;
+  /* background-color: black; */
+
+  padding: 6px 14px 6px 14px;
+
+  height: 20px;
+  border-radius: 300px;
+  /* border: black solid 1px; */
+  /* border-radius: 12px; */
+
+  margin: auto;
+  margin-right: 6px;
+}
+
+
+
+/* .mainProjectsText {
+  color: white;
+  font-size: 20px;
+  position: absolute;
+
+  top: 1%;
+  left: 1%;
+
+  -webkit-transform: translate(-50%, -50%);
+  -ms-transform: translate(-50%, -50%);
+  transform: translate(-50%, -50%);
+
+  text-align: center;
+} */
+
+
+
+@media only screen and (max-width: 600px) {}

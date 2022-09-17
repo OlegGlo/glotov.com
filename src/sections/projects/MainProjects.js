@@ -6,8 +6,8 @@ import './MainProjects.css'
 
 import GitHubIcon from '@mui/icons-material/GitHub';
 import Button from '@mui/material/Button';
-import Background1 from '../../content/monkey.jpeg';
-import Background2 from '../../content/monkey.webp';
+import Background1 from '../../content/project1prev.png';
+import Background2 from '../../content/project2prev.png';
 
 export const MainProjects = () => {
 
@@ -15,7 +15,7 @@ export const MainProjects = () => {
         project1: {
             name: "DFIC Quant Team",
             org: "McMaster U",
-            description: "Developed algorithmic trading strategies as part of the DFIC quant team.",
+            description: "Developed algorithmic trading strategies as part of the DFIC quant team. Personally focused on crypto arbitrage and event driven strategies.",
             link: "https://github.com/OlegGlo/DFICalgorithms",
             tech: ["Python", "pandas_ta", "numpy"],
             img: Background1,
@@ -23,21 +23,21 @@ export const MainProjects = () => {
         project2: {
             name: "Personal Portfolio",
             org: "glotov.com",
-            description: "Designed and developed this website as part of my react learning journey.",
+            description: "Designed and developed this website as part of my fullstack learning journey. Collaborated with professional developers to gain valuable feedback.",
             link: "https://github.com/OlegGlo/glotov.com",
             tech: ["React.js", "CSS", "HTML5"],
             img: Background2,
         }
     }
 
-    const project1 = {
-        name: "DFIC Quant Team",
-        org: "McMaster U",
-        description: "Developed algorithmic trading strategies as part of the DFIC quant team.",
-        link: "https://github.com/OlegGlo/DFICalgorithms",
-        tech: ["Python", "pandas_ta", "numpy"],
-        img: Background1,
-    }
+    // const project1 = {
+    //     name: "DFIC Quant Team",
+    //     org: "McMaster U",
+    //     description: "Developed algorithmic trading strategies as part of the DFIC quant team.",
+    //     link: "https://github.com/OlegGlo/DFICalgorithms",
+    //     tech: ["Python", "pandas_ta", "numpy"],
+    //     img: Background1,
+    // }
     // const project2 = {
     //     name: "Personal Portfolio",
     //     org: "glotov.com",
@@ -59,15 +59,22 @@ export const MainProjects = () => {
                         <div className='mainProjectsItem' key={i}>
                             <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")" }}></div>
                             <div className="mainProjectsOverlay">
-                                <p className='mainProjectsBigBlockTextOrgName'>{mainProjects[key]["org"]}</p>
-                                <h1 className='mainProjectsBigBlockTextProjName'>{mainProjects[key]["name"]}</h1>
+                                <p className='mainProjectsBigBlockTextOrgName fontSpaceMono'>{mainProjects[key]["org"]}</p>
+                                <h1 className='mainProjectsBigBlockTextProjName fontSpaceMono'>{mainProjects[key]["name"]}</h1>
                                 <p className='mainProjectsBigBlockTextProjDecrib'>{mainProjects[key]["description"]}</p>
                                 <Button
                                     variant="outlined"
                                     endIcon={<GitHubIcon />}
                                     size="large"
                                     color="secondary"
-                                    sx={{ color: 'greenyellow', borderColor: 'yellowgreen', ':hover': { borderColor: 'white', bgcolor: '#2e3e0f' }, height: "44px", borderRadius: "22px" }}
+                                    sx={{ 
+                                        color: 'white', 
+                                        borderColor: 'white',
+                                        bgcolor: 'black', 
+                                        ':hover': { borderColor: 'yellowgreen', color: 'yellowgreen', bgcolor: 'black'}, 
+                                        height: "44px", 
+                                        borderRadius: "22px",
+                                        marginLeft: "3%", }}
                                     href={mainProjects[key]["link"]}
                                     target="_blank"
                                 >
@@ -76,7 +83,7 @@ export const MainProjects = () => {
                                 <div className='mainProjectsBigBlockTextTechBubblesSection'>
                                     {Object.keys(mainProjects[key]["tech"]).map((key2, k) => (
                                         <div className='mainProjectsBigBlockTextTechBubble' key={k}>
-                                            <p className='techBubble'>{mainProjects[key]["tech"][key2]}</p>
+                                            <p className='techBubble fontSpaceMono'>{mainProjects[key]["tech"][key2]}</p>
                                         </div>
                                     ))}
                                 </div>
