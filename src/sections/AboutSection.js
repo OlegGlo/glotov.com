@@ -30,7 +30,7 @@ export const AboutSection = () => {
                 </div>
 
                 <div className='aboutSectionMainText'>
-                    <Fade direction='up'>
+                    <Fade direction='up' triggerOnce='true'>
                         <div>
                             <p>{writeup["first"]}</p>
                             <p>{writeup["second"]}</p>
@@ -40,14 +40,14 @@ export const AboutSection = () => {
                         <ul className="tech-stack">
                             {writeup["stack"].map(function (tech, i) {
                                 return (
-                                    <Fade direction='up' cascade delay={500+i*250}>
+                                    <Fade direction='up' cascade delay={500+i*250} triggerOnce='true'>
                                         <li key={i}>{tech}</li>
                                     </Fade>
                                 );
                             })}
                         </ul>
                     </div>
-                    <Fade direction='up'>
+                    <Fade direction='up' triggerOnce='true'>
                         <p>{writeup["third"]}</p>
                     </Fade>
                 </div>
