@@ -26,14 +26,14 @@ export const OtherProjects = () => {
             link: "https://github.com/OlegGlo/telegram-message-bot",
             open: "https://gazijarin.github.io/AdamAI/",
         },
-        "Discord Server Management System ": {
+        "Discord Server Management System": {
             desc:
                 "A system that assists server owners in managing and processing users support tickets and other interactivity.",
             techStack: "Python, Discord API, Bash/UNIX",
             link:
                 "https://github.com/404",
         },
-        "Phone Number Bomber": {
+        "Bulk SMS sender": {
             desc:
                 "A Python script that automates the sign up process for a wide variety of third party services.",
             techStack: "Python, PySocks",
