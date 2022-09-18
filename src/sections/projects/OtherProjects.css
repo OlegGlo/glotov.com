@@ -155,7 +155,8 @@
 }
 
 .folder-icon {
-    color: yellowgreen;
+    /* color: yellowgreen; */
+    color: white;
 }
 
 .github-icon {
@@ -164,10 +165,20 @@
     right:5%;
     /* margin-top: 6px; */
     color: white;
+
+    /* animation */
+    opacity: 0;
+    transition: .5s;
 }
 
 .github-icon:hover {
     color: yellowgreen;
+}
+
+.projects-card:hover .github-icon {
+    /* animation */
+    opacity: 1;
+    transition: .5s;
 }
 
 .open-icon {

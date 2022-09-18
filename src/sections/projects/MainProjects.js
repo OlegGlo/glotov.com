@@ -10,6 +10,8 @@ import Button from '@mui/material/Button';
 import Background1 from '../../content/project1prev.png';
 import Background2 from '../../content/project2prev.png';
 
+const isMobile = window.innerWidth < 600;
+
 export const MainProjects = () => {
 
     const mainProjects = {
@@ -48,92 +50,113 @@ export const MainProjects = () => {
     //     img: Background2,
     // }
 
-    return (
-        <section className='mainProjectsBackground'>
-            <div className='mainProjectsFocus'>
-                <div className='mainProjectsFocusTitle'>
-                    <h1 className='sectionNumber'> 03.</h1>
-                    <h2 className='sectionTitle'> Projects</h2>
-                </div>
-                <div className='mainProjectsFocusGrid'>
-                    {Object.keys(mainProjects).map((key, i) => (
+    // MOBILE
 
-                        <Fade direction='up' delay={100+i*250}>
-                        
-                        <div className='mainProjectsItem' key={i}>
-                            <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")" }}></div>
-                            <div className="mainProjectsOverlay">
-                                <p className='mainProjectsBigBlockTextOrgName fontSpaceMono'>{mainProjects[key]["org"]}</p>
-                                <h1 className='mainProjectsBigBlockTextProjName fontSpaceMono'>{mainProjects[key]["name"]}</h1>
-                                <p className='mainProjectsBigBlockTextProjDecrib'>{mainProjects[key]["description"]}</p>
-                                <Button
-                                    variant="outlined"
-                                    endIcon={<GitHubIcon />}
-                                    size="large"
-                                    color="secondary"
-                                    sx={{ 
-                                        color: 'white', 
-                                        borderColor: 'white',
-                                        bgcolor: 'black', 
-                                        ':hover': { borderColor: 'yellowgreen', color: 'yellowgreen', bgcolor: 'black'}, 
-                                        height: "44px", 
-                                        borderRadius: "22px",
-                                        marginLeft: "3%", }}
-                                    href={mainProjects[key]["link"]}
-                                    target="_blank"
-                                >
-                                    VIEW
-                                </Button>
-                                <div className='mainProjectsBigBlockTextTechBubblesSection'>
-                                    {Object.keys(mainProjects[key]["tech"]).map((key2, k) => (
-                                        <div className='mainProjectsBigBlockTextTechBubble' key={k}>
-                                            <p className='techBubble fontSpaceMono'>{mainProjects[key]["tech"][key2]}</p>
-                                        </div>
-                                    ))}
+    if (isMobile) {
+        return (
+            <section className='mainProjectsBackground'>
+                <div className='mainProjectsFocus'>
+                    <div className='mainProjectsFocusTitle'>
+                        <h1 className='sectionNumber'> 03.</h1>
+                        <h2 className='sectionTitle'> Projects</h2>
+                    </div>
+                    <div className='mainProjectsFocusGrid'>
+                        {Object.keys(mainProjects).map((key, i) => (
+                            
+                            // <Fade direction='up' delay={100+i*250}>
+                            
+                            <div className='mainProjectsItem' key={i}>
+                                <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")" }}></div>
+                                <div className="mainProjectsOverlay">
+                                    <p className='mainProjectsBigBlockTextOrgName fontSpaceMono'>{mainProjects[key]["org"]}</p>
+                                    <h1 className='mainProjectsBigBlockTextProjName fontSpaceMono'>{mainProjects[key]["name"]}</h1>
+                                    <p className='mainProjectsBigBlockTextProjDecrib'>{mainProjects[key]["description"]}</p>
+                                    <Button
+                                        variant="outlined"
+                                        endIcon={<GitHubIcon />}
+                                        size="large"
+                                        color="secondary"
+                                        sx={{ 
+                                            color: 'white', 
+                                            borderColor: 'white',
+                                            bgcolor: 'black', 
+                                            ':hover': { borderColor: 'yellowgreen', color: 'yellowgreen', bgcolor: 'black'}, 
+                                            height: "44px", 
+                                            borderRadius: "22px",
+                                            marginLeft: "3%", }}
+                                        href={mainProjects[key]["link"]}
+                                        target="_blank"
+                                    >
+                                        VIEW
+                                    </Button>
+                                    <div className='mainProjectsBigBlockTextTechBubblesSection'>
+                                        {Object.keys(mainProjects[key]["tech"]).map((key2, k) => (
+                                            <div className='mainProjectsBigBlockTextTechBubble' key={k}>
+                                                <p className='techBubble fontSpaceMono'>{mainProjects[key]["tech"][key2]}</p>
+                                            </div>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-
-                        </Fade>
-                    ))}
-
-                    {/* <div className='mainProjectsItem'>
-                        <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + project1["img"] + ")" }}></div>
-                        <div className="mainProjectsOverlay">
-                            <p className='mainProjectsBigBlockTextOrgName'>{project1["org"]}</p>
-                            <h1 className='mainProjectsBigBlockTextProjName'>{project1["name"]}</h1>
-                            <p className='mainProjectsBigBlockTextProjDecrib'>{project1["description"]}</p>
-                            <Button
-                                variant="outlined"
-                                endIcon={<GitHubIcon />}
-                                size="large"
-                                color="secondary"
-                                sx={{ color: 'greenyellow', borderColor: 'yellowgreen', ':hover': { borderColor: 'white', bgcolor: '#2e3e0f' }, height: "44px", borderRadius: "22px" }}
-                                href={project1["link"]}
-                                target="_blank"
-                            >
-                                VIEW
-                            </Button>
-                            <div className='mainProjectsBigBlockTextTechBubblesSection'>
-                                {Object.keys(project1["tech"]).map((key, i) => (
-                                    <div className='mainProjectsBigBlockTextTechBubble' key={i}>
-                                        <p className='techBubble'>{project1["tech"][key]}</p>
-                                    </div>
-                                ))}
-                            </div>
-
-
-                        </div>
+    
+                            // </Fade>
+                        ))}
                     </div>
-
-
-
-                    <div className='mainProjectsItem'>
-
-                    </div> */}
-
                 </div>
-            </div>
-        </section>
-    )
+            </section>
+        )
+    } else { //DESKTOP
+        return (
+            <section className='mainProjectsBackground'>
+                <div className='mainProjectsFocus'>
+                    <div className='mainProjectsFocusTitle'>
+                        <h1 className='sectionNumber'> 03.</h1>
+                        <h2 className='sectionTitle'> Projects</h2>
+                    </div>
+                    <div className='mainProjectsFocusGrid'>
+                        {Object.keys(mainProjects).map((key, i) => (
+                            
+                            <Fade direction='up' delay={100+i*250}>
+                            
+                            <div className='mainProjectsItem' key={i}>
+                                <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")" }}></div>
+                                <div className="mainProjectsOverlay">
+                                    <p className='mainProjectsBigBlockTextOrgName fontSpaceMono'>{mainProjects[key]["org"]}</p>
+                                    <h1 className='mainProjectsBigBlockTextProjName fontSpaceMono'>{mainProjects[key]["name"]}</h1>
+                                    <p className='mainProjectsBigBlockTextProjDecrib'>{mainProjects[key]["description"]}</p>
+                                    <Button
+                                        variant="outlined"
+                                        endIcon={<GitHubIcon />}
+                                        size="large"
+                                        color="secondary"
+                                        sx={{ 
+                                            color: 'white', 
+                                            borderColor: 'white',
+                                            bgcolor: 'black', 
+                                            ':hover': { borderColor: 'yellowgreen', color: 'yellowgreen', bgcolor: 'black'}, 
+                                            height: "44px", 
+                                            borderRadius: "22px",
+                                            marginLeft: "3%", }}
+                                        href={mainProjects[key]["link"]}
+                                        target="_blank"
+                                    >
+                                        VIEW
+                                    </Button>
+                                    <div className='mainProjectsBigBlockTextTechBubblesSection'>
+                                        {Object.keys(mainProjects[key]["tech"]).map((key2, k) => (
+                                            <div className='mainProjectsBigBlockTextTechBubble' key={k}>
+                                                <p className='techBubble fontSpaceMono'>{mainProjects[key]["tech"][key2]}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+    
+                            </Fade>
+                        ))}
+                    </div>
+                </div>
+            </section>
+        )
+    }
 }

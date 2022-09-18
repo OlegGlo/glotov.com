@@ -130,7 +130,7 @@ export const WorkExperienceSection = () => {
         setValue(newValue);
     };
 
-    if (isMobile) {
+    if (isMobile) { //MOBILE
         return (
             <section className='workBackground'>
                 <div className='workContent'>
@@ -217,7 +217,7 @@ export const WorkExperienceSection = () => {
                 </div>
             </section>
         )
-    } else {
+    } else { //DESKTOP
         return (
             <section className='workBackground'>
                 <div className='workContent'>
@@ -252,8 +252,6 @@ export const WorkExperienceSection = () => {
                                         // height: 80,
                                     },
                                 }}
-    
-    
     
                                 orientation="vertical"
                                 variant="scrollable"
@@ -291,7 +289,7 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobs[key]["workdone"].map((key, i) => (
-                                            <Fade direction='left' delay={100+i*100}>
+                                            <Fade direction='left' delay={100+i*150}>
                                                 <li key={i}>{key}</li>
                                             </Fade>
                                         ))}

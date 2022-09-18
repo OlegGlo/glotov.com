@@ -7,6 +7,8 @@ import './OtherProjects.css'
 
 import { Fade } from "react-awesome-reveal";
 
+const isMobile = window.innerWidth < 600;
+
 export const OtherProjects = () => {
 
     const projects = {
@@ -67,7 +69,7 @@ export const OtherProjects = () => {
                     <ul className="projects-grid">
                         {Object.keys(projects).map((key, i) => (
 
-                            <Fade direction='up' delay={100+i*200}>
+                            <Fade direction='up' delay={(isMobile) ? 150 : 150+i*100} >
                             <li className="projects-card" key = {i}>
                                 <div className="card-header">
                                     <div className="folder-icon">
