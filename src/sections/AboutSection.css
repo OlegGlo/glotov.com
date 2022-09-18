@@ -62,11 +62,18 @@
 
 .aboutSectionText p {
     text-align: left;
-    margin-left: 20px;
-    margin-right: 20px;
+    /* margin-left: 20px; */
+    /* margin-right: 20px; */
 
+    font-size: 1.2rem;
     line-height: 1.5;
 }
+@media only screen and (max-width: 600px){
+    .aboutSectionText p {
+        font-size: 1rem;
+    }
+}
+
 
 .aboutSectionImage {
 
@@ -117,6 +124,13 @@ ul {
     margin-top: 1%;
     margin-bottom: 1%;
     margin-left: 14px;
+
+    font-size: 1.1rem;
+}
+@media only screen and (max-width: 600px){
+    .tech-stack li {
+        font-size: 1rem;
+    }
 }
 
 .tech-stack li::before {
