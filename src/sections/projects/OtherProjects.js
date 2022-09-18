@@ -24,7 +24,7 @@ export const OtherProjects = () => {
                 "An interactive bot created as a learning project to explore AWS and Telegram API infrastructure",
             techStack: "Python, Telegram API, SQL",
             link: "https://github.com/OlegGlo/telegram-message-bot",
-            open: "https://gazijarin.github.io/AdamAI/",
+            // open: "https://gazijarin.github.io/AdamAI/",
         },
         "Discord Server Management System": {
             desc:
