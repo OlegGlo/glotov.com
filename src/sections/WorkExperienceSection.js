@@ -8,6 +8,8 @@ import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
+import { Fade } from "react-awesome-reveal";
+
 //styling
 // import { makeStyles } from '@mui/styles/makeStyles';
 
@@ -203,8 +205,9 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobsMobile[key]["workdone"].map((key, i) => (
-                                            <li key={i}>{key}</li>
-                                            
+                                            <Fade direction='up' delay={100+i*100}>
+                                                <li key={i}>{key}</li>
+                                            </Fade>
                                         ))}
                                     </ul>
                                 </TabPanel>
@@ -288,7 +291,9 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobs[key]["workdone"].map((key, i) => (
-                                            <li key={i}>{key}</li>
+                                            <Fade direction='left' delay={100+i*100}>
+                                                <li key={i}>{key}</li>
+                                            </Fade>
                                         ))}
                                     </ul>
                                 </TabPanel>

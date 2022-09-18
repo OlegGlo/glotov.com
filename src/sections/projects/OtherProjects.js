@@ -5,6 +5,8 @@ import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
 import GitHubIcon from '@mui/icons-material/GitHub';
 import './OtherProjects.css'
 
+import { Fade } from "react-awesome-reveal";
+
 export const OtherProjects = () => {
 
     const projects = {
@@ -64,6 +66,8 @@ export const OtherProjects = () => {
                 <div className="project-container">
                     <ul className="projects-grid">
                         {Object.keys(projects).map((key, i) => (
+
+                            <Fade direction='up' delay={100+i*200}>
                             <li className="projects-card" key = {i}>
                                 <div className="card-header">
                                     <div className="folder-icon">
@@ -86,7 +90,7 @@ export const OtherProjects = () => {
                                 <div className="card-desc">{projects[key]["desc"]}</div>
                                 <div className="card-tech">{projects[key]["techStack"]}</div>
                             </li>
-
+                            </Fade>
                         ))}
                     </ul>
                 </div>

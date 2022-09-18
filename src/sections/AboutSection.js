@@ -4,7 +4,7 @@ import me from '../content/me.png';
 import './AboutSection.css';
 
 // animation package
-import { Slide } from "react-awesome-reveal";
+import { Fade } from "react-awesome-reveal";
 
 export const AboutSection = () => {
 
@@ -28,25 +28,29 @@ export const AboutSection = () => {
                     <h1 className='sectionNumber'> 01.</h1>
                     <h2 className='sectionTitle'> About me</h2>
                 </div>
-                <Slide>
 
-                    <div className='aboutSectionMainText'>
-                        <p>{writeup["first"]}</p>
-                        <p>{writeup["second"]}</p>
-                        <div className='aboutSectionSkills'>
-                            <ul className="tech-stack">
-                                {writeup["stack"].map(function (tech, i) {
-                                    return (
-                                        // <FadeInSection delay={`${i + 1}00ms`}>
-                                        <li key={i}>{tech}</li>
-                                        // </FadeInSection>
-                                    );
-                                })}
-                            </ul>
+                <div className='aboutSectionMainText'>
+                    <Fade direction='up'>
+                        <div>
+                            <p>{writeup["first"]}</p>
+                            <p>{writeup["second"]}</p>
                         </div>
-                        <p>{writeup["third"]}</p>
+                    </Fade>
+                    <div className='aboutSectionSkills'>
+                        <ul className="tech-stack">
+                            {writeup["stack"].map(function (tech, i) {
+                                return (
+                                    <Fade direction='up' cascade delay={500+i*250}>
+                                        <li key={i}>{tech}</li>
+                                    </Fade>
+                                );
+                            })}
+                        </ul>
                     </div>
-                </Slide>
+                    <Fade direction='up'>
+                        <p>{writeup["third"]}</p>
+                    </Fade>
+                </div>
 
             </div>
             <div className='aboutSectionImage'>
