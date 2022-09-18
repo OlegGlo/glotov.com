@@ -8,6 +8,8 @@ import resume from '../content/Oleg Glotov - Resume.pdf';
 
 import Spline from '@splinetool/react-spline';
 
+import { Fade } from "react-awesome-reveal";
+
 //experimental
 // import useMediaQuery from '@mui/material/useMediaQuery';
 
@@ -29,32 +31,34 @@ export const IntroSection = () => {
     return (
         <section className='introBackground'>
             <div className='introContentSection'>
-                <div className='sectionNumber fontSpaceMono' id = 'myName'> Hi, my name is</div>
+                <div className='sectionNumber fontSpaceMono' id='myName'> Hi, my name is</div>
                 <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
                 <h2 className='introQuote fontHelveticaNeue'> Welcome to my portfolio </h2> {/* I build stuff sometimes */}
                 {/* <p className='introWriteup'> I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis. </p> */}
                 <p className='introWriteup'> I am a third-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently part of DFIC quant finance team. </p>
-                <Button
-                    onClick={refreshPage}
-                    href={resume}
-                    target ="_blank"
-                    variant="contained" 
-                    endIcon={<DownloadIcon />} 
-                    sx={{
-                        color:"black", 
-                        backgroundColor:"yellowgreen",
-                        height: "70px", 
-                        width: "200px", 
-                        borderRadius: "35px",
-                        fontSize: "16px",
-                        letterSpacing: "3px",
-                        '&:hover':{backgroundColor:"white"},
-                        // position: 'absolute',
-                        // bottom:'20%',
+                <Fade delay={2000} triggerOnce='true'>
+                    <Button
+                        onClick={refreshPage}
+                        href={resume}
+                        target="_blank"
+                        variant="contained"
+                        endIcon={<DownloadIcon />}
+                        sx={{
+                            color: "black",
+                            backgroundColor: "yellowgreen",
+                            height: "70px",
+                            width: "200px",
+                            borderRadius: "35px",
+                            fontSize: "16px",
+                            letterSpacing: "3px",
+                            '&:hover': { backgroundColor: "white" },
+                            // position: 'absolute',
+                            // bottom:'20%',
                         }}
                     >
-                    Resume
-                </Button>
+                        Resume
+                    </Button>
+                </Fade>
             </div>
             <div className='introSplineSection'>
                 <Spline scene="https://prod.spline.design/kaqR3bd5tHhm-nNc/scene.splinecode" />

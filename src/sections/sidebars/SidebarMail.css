@@ -1,5 +1,7 @@
 .navAreaMail {
-    background: black; 
+    /* background: black; */
+    background: #0E0E0E;
+
     width: 6%;
     height: 100vh;
 }

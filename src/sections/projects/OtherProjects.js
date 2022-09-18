@@ -69,7 +69,7 @@ export const OtherProjects = () => {
                     <ul className="projects-grid">
                         {Object.keys(projects).map((key, i) => (
 
-                            <Fade direction='up' triggerOnce='true' delay={(isMobile) ? 150 : 150+i*100} >
+                            <Fade direction='up' triggerOnce='true' delay={(isMobile) ? 250 : 150+i*100} >
                             <li className="projects-card" key = {i}>
                                 <div className="card-header">
                                     <div className="folder-icon">
