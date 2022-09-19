@@ -131,6 +131,8 @@
   background-size: cover;
   background-position: center;
   background: cover;
+
+  transition: 0.5s ease;
 }
 
 
@@ -168,7 +170,7 @@
 
 .mainProjectsItem:hover .mainProjectsImage1 {
   filter: blur(1px);
-  transition: .3s linear;
+  transition: 0.5s ease;
 
   background-color: rgb(93, 115, 49);
   background-blend-mode: overlay;
