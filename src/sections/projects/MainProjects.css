@@ -143,10 +143,11 @@
   background-color: white;
 
   /* optional opacity */
-  opacity: 0.9;
-  /* opacity: 1; */
+  /* opacity: 0.9; */
+  opacity: 1;
+
   /* border-radius: 0 0 5% 5%; */
-  
+
   /* border-radius: 4px; */
   border-radius: 0 0 10px 10px;
 
@@ -161,17 +162,25 @@
 
 .mainProjectsItem:hover .mainProjectsOverlay {
   /* overlay height of window */
+  opacity: 0.97;
   height: 60%;
 }
 
 .mainProjectsItem:hover .mainProjectsImage1 {
   filter: blur(1px);
-  transition: .3s ease;
+  transition: .3s linear;
 
+  background-color: rgb(93, 115, 49);
+  background-blend-mode: overlay;
+  /* background:linear-gradient(0deg, rgba(255, 0, 150, 0.3), rgba(255, 0, 150, 0.3)) */
+  /* box-shadow: inset 2000px 0 0 0 rgba(255, 0, 0, 0.5); */
+  /* background: linear-gradient(to top, #3204fdba, #9907facc), url(https://picsum.photos/1280/853/?random=1) no-repeat top center; */
+  /* background-color: rgba(122, 47, 47, 0.1); */
 }
 
-
-
+.mainProjectsImage1:before {
+  /* background-color: inherit; */
+}
 
 
 
@@ -187,6 +196,39 @@
   color: yellowgreen;
 }
 
+
+/* chevrons */
+.chevron::before {
+  border-style: solid;
+  border-width: 0.25em 0.25em 0 0;
+  content: '';
+  display: inline-block;
+  /* display: block; */
+  height: 0.55em;
+  /* left: 16.15em; */
+
+  /* text-align: right; */
+  float: right;
+  right: 3vw;
+
+  /* left: 20vw; */
+  position: relative;
+  top: 0.55em;
+  transform: rotate(-45deg);
+  vertical-align: top;
+  width: 0.55em;
+
+  transition: 0.4s;
+}
+
+.mainProjectsItem:hover .chevron::before {
+  color: black;
+  transform: rotate(135deg);
+  transition: 0.4s;
+}
+
+
+
 .mainProjectsBigBlockTextProjName {
   font-size: 1.4rem;
   margin: 0;
@@ -197,7 +239,7 @@
   font-size: 1.1rem;
   /* font-size: 0; */
 
-  margin: 5% auto 4% 3%;
+  margin: 5% 3% 4% 3%;
 }
 
 /* to prevent text from being visible on weird phones */
@@ -206,7 +248,7 @@
 }
 
 .mainProjectsBigBlockTextTechBubblesSection {
-  
+
   margin-top: 4%;
   margin-left: 3%;
 

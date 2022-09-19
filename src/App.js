@@ -15,12 +15,12 @@ function App() {
     <div className='App'>
       <SidebarNav />
       <div className='Content'>
-        <IntroSection />
-        <AboutSection />
-        <WorkExperienceSection />
+        {/* <IntroSection /> */}
+        {/* <AboutSection /> */}
+        {/* <WorkExperienceSection /> */}
         <MainProjects />
-        <OtherProjects />
-        <Footer />
+        {/* <OtherProjects /> */}
+        {/* <Footer /> */}
       </div>
       <SidebarMail />
     </div>

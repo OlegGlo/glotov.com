@@ -119,9 +119,13 @@ export const MainProjects = () => {
                             <Fade direction='up' delay={100+i*250} triggerOnce='true'>
                             
                             <div className='mainProjectsItem' key={i}>
-                                <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")" }}></div>
+                                <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")"}}></div>
+                                {/* <div className='mainProjectsImage1' style={{ background: "rgba(10,10,10,1)"}}></div> */}
                                 <div className="mainProjectsOverlay">
-                                    <p className='mainProjectsBigBlockTextOrgName fontSpaceMono'>{mainProjects[key]["org"]}</p>
+                                    <p className='mainProjectsBigBlockTextOrgName fontSpaceMono'>{mainProjects[key]["org"]}<span class="chevron top"></span></p>
+
+                                    
+
                                     <h1 className='mainProjectsBigBlockTextProjName fontSpaceMono'>{mainProjects[key]["name"]}</h1>
                                     <p className='mainProjectsBigBlockTextProjDecrib'>{mainProjects[key]["description"]}</p>
                                     <Button
