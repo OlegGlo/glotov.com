@@ -41,15 +41,15 @@
 .Content {
   /* issues with this? */
   overflow-y: scroll;
-  /* overflow-x: hidden; */
 
-  scroll-snap-type: y proximity;
+  /* Type of snap */
+  scroll-snap-type: y mandatory;
   height: 100vh;
 
   width: 100%;
 }
 
-@media only screen and (max-width: 600px) {
+@media only screen and (max-width: 900px) {
   .Content {
     scroll-snap-type: none;
 

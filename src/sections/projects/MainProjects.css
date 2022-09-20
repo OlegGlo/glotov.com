@@ -169,15 +169,14 @@
 }
 
 .mainProjectsItem:hover .mainProjectsImage1 {
-  filter: blur(1px);
+  /* filter: blur(1px); */
   transition: 0.5s ease;
 
-  background-color: rgb(93, 115, 49);
-  background-blend-mode: overlay;
-  /* background:linear-gradient(0deg, rgba(255, 0, 150, 0.3), rgba(255, 0, 150, 0.3)) */
-  /* box-shadow: inset 2000px 0 0 0 rgba(255, 0, 0, 0.5); */
-  /* background: linear-gradient(to top, #3204fdba, #9907facc), url(https://picsum.photos/1280/853/?random=1) no-repeat top center; */
-  /* background-color: rgba(122, 47, 47, 0.1); */
+  /* background-color: rgb(93, 115, 49); */
+  /* background-blend-mode: overlay; */
+
+  filter: opacity(0.5) drop-shadow(0 0 0 rgb(88, 138, 78)) saturate(200%);
+  
 }
 
 .mainProjectsImage1:before {
@@ -267,10 +266,10 @@
   color: black;
   /* background-color: black; */
 
-  padding: 6px 14px 6px 14px;
+  padding: 6px 30px 6px 0px;
 
   height: 20px;
-  border-radius: 300px;
+  /* border-radius: 300px; */
   /* border: black solid 1px; */
   /* border-radius: 12px; */
 

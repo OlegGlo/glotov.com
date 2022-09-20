@@ -116,7 +116,7 @@ export const MainProjects = () => {
                     <div className='mainProjectsFocusGrid'>
                         {Object.keys(mainProjects).map((key, i) => (
                             
-                            <Fade direction='up' delay={100+i*250} triggerOnce='true'>
+                            <Fade direction='up' delay={100+i*250} triggerOnce={false}>
                             
                             <div className='mainProjectsItem' key={i}>
                                 <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")"}}></div>

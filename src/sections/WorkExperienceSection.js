@@ -13,7 +13,7 @@ import { Fade } from "react-awesome-reveal";
 //styling
 // import { makeStyles } from '@mui/styles/makeStyles';
 
-const isMobile = window.innerWidth < 600;
+const isMobile = window.innerWidth < 900;
 // const isMobile = true;
 
 //Controls the appearance - link: https://mui.com/material-ui/react-tabs/#main-content
