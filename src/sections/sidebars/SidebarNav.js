@@ -44,9 +44,8 @@ export const SidebarNav = () => {
                     {/* </Fade> */}
                     {/* <Fade delay={1600} direction='left'> */}
                     <div className='linkSocial'>
-                        <a className='instagram' href="https://www.instagram.com/oleg.gl/">
-                            <InstagramIcon sx={{ fontSize: 35 }} />
-
+                        <a className='telegram' href="https://t.me/oleg_glo">
+                            <TelegramIcon sx={{ fontSize: 35 }} />
                         </a>
                     </div>
                     {/* </Fade> */}
