@@ -56,47 +56,89 @@ export const OtherProjects = () => {
         // }
     };
 
+    if (isMobile) {
+        return (
+            <section className='otherProjectsBackground'>
+                <div className='otherProjectsFocus'>
+                    <div className='otherProjectsFocusTitle'>
+                        <h1 className='sectionNumber'> 04.</h1>
+                        <h2 className=' sectionTitle'> Other projects</h2>
+                    </div>
+                    <div className="project-container">
+                        <ul className="projects-grid">
+                            {Object.keys(projects).map((key, i) => (
 
+                                // <Fade direction='up' triggerOnce={(isMobile) ? true : false} delay={(isMobile) ? 250 : 150 + i * 100} >
+                                    <li className="projects-card" key={i}>
+                                        <div className="card-header">
+                                            <div className="folder-icon">
+                                                <FolderOpenRoundedIcon
+                                                    style={{ fontSize: 35 }}
+                                                ></FolderOpenRoundedIcon>
+                                            </div>
+                                            <a className='github-icon' href={projects[key]["link"]}>
+                                                <GitHubIcon
+                                                    style={{ fontSize: 35 }}
+                                                ></GitHubIcon>
+                                            </a>
 
-    return (
-        <section className='otherProjectsBackground'>
-            <div className='otherProjectsFocus'>
-                <div className='otherProjectsFocusTitle'>
-                    <h1 className='sectionNumber'> 04.</h1>
-                    <h2 className=' sectionTitle'> Other projects</h2>
+                                            {/* <ExternalLinks
+                                                githubLink={projects[key]["link"]}
+                                                openLink={projects[key]["open"]}
+                                            ></ExternalLinks> */}
+                                        </div>
+                                        <div className="card-title">{key}</div>
+                                        <div className="card-desc">{projects[key]["desc"]}</div>
+                                        <div className="card-tech">{projects[key]["techStack"]}</div>
+                                    </li>
+                                // </Fade>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
-                <div className="project-container">
-                    <ul className="projects-grid">
-                        {Object.keys(projects).map((key, i) => (
+            </section>
+        )
+    } else {
+        return (
+            <section className='otherProjectsBackground'>
+                <div className='otherProjectsFocus'>
+                    <div className='otherProjectsFocusTitle'>
+                        <h1 className='sectionNumber'> 04.</h1>
+                        <h2 className=' sectionTitle'> Other projects</h2>
+                    </div>
+                    <div className="project-container">
+                        <ul className="projects-grid">
+                            {Object.keys(projects).map((key, i) => (
 
-                            <Fade direction='up' triggerOnce={(isMobile) ? true : false} delay={(isMobile) ? 250 : 150+i*100} >
-                            <li className="projects-card" key = {i}>
-                                <div className="card-header">
-                                    <div className="folder-icon">
-                                        <FolderOpenRoundedIcon
-                                            style={{ fontSize: 35 }}
-                                        ></FolderOpenRoundedIcon>
-                                    </div>
-                                    <a className='github-icon' href={projects[key]["link"]}>
-                                        <GitHubIcon
-                                            style={{ fontSize: 35 }}
-                                        ></GitHubIcon>
-                                    </a>
+                                <Fade direction='up' triggerOnce={(isMobile) ? true : false} delay={(isMobile) ? 250 : 150 + i * 100} >
+                                    <li className="projects-card" key={i}>
+                                        <div className="card-header">
+                                            <div className="folder-icon">
+                                                <FolderOpenRoundedIcon
+                                                    style={{ fontSize: 35 }}
+                                                ></FolderOpenRoundedIcon>
+                                            </div>
+                                            <a className='github-icon' href={projects[key]["link"]}>
+                                                <GitHubIcon
+                                                    style={{ fontSize: 35 }}
+                                                ></GitHubIcon>
+                                            </a>
 
-                                    {/* <ExternalLinks
-                                            githubLink={projects[key]["link"]}
-                                            openLink={projects[key]["open"]}
-                                        ></ExternalLinks> */}
-                                </div>
-                                <div className="card-title">{key}</div>
-                                <div className="card-desc">{projects[key]["desc"]}</div>
-                                <div className="card-tech">{projects[key]["techStack"]}</div>
-                            </li>
-                            </Fade>
-                        ))}
-                    </ul>
+                                            {/* <ExternalLinks
+                                                githubLink={projects[key]["link"]}
+                                                openLink={projects[key]["open"]}
+                                            ></ExternalLinks> */}
+                                        </div>
+                                        <div className="card-title">{key}</div>
+                                        <div className="card-desc">{projects[key]["desc"]}</div>
+                                        <div className="card-tech">{projects[key]["techStack"]}</div>
+                                    </li>
+                                </Fade>
+                            ))}
+                        </ul>
+                    </div>
                 </div>
-            </div>
-        </section>
-    )
+            </section>
+        )
+    }
 }
