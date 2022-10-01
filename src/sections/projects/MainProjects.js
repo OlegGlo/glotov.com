@@ -33,23 +33,6 @@ export const MainProjects = () => {
         }
     }
 
-    // const project1 = {
-    //     name: "DFIC Quant Team",
-    //     org: "McMaster U",
-    //     description: "Developed algorithmic trading strategies as part of the DFIC quant team.",
-    //     link: "https://github.com/OlegGlo/DFICalgorithms",
-    //     tech: ["Python", "pandas_ta", "numpy"],
-    //     img: Background1,
-    // }
-    // const project2 = {
-    //     name: "Personal Portfolio",
-    //     org: "glotov.com",
-    //     description: "Designed and developed this website as part of my react learning journey.",
-    //     link: "https://github.com/OlegGlo/glotov.com",
-    //     tech: ["React.js", "CSS", "HTML5"],
-    //     img: Background2,
-    // }
-
     // MOBILE
 
     if (isMobile) {
