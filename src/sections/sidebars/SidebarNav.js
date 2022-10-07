@@ -61,9 +61,10 @@ export const SidebarNav = () => {
 
                     <div className='linkSocial'>
                         {/* below href="mailto:oleg@glotov.com" */}
-                        <a className='linkIcon email' onClick={handleClick}> 
+                        <div className='linkIcon email' onClick={handleClick}> 
                             <EmailIcon sx={{ fontSize: 35 }} />
-                        </a>
+                        </div>
+                        {/* used to be <a> */}
                     </div>
 
                     {/* <Fade delay={800} direction='left'> */}
