@@ -37,22 +37,19 @@
     color: white;
 }
 
-.linkedin:hover {
-    color: yellowgreen;
+.email {
+    color: white;
 }
 
 .telegram {
     color: white;
 }
 
-.telegram:hover {
-    color: yellowgreen;
-}
 .github {
     color: white;
 }
 
-.github:hover {
+.linkIcon:hover {
     color: yellowgreen;
 }
 
@@ -73,11 +70,13 @@
 .linkSocial:hover {
     transform: translateY(-7px);
     transition: 0.3s;
+
+    /* color: yellowgreen; */
 }
 
 
 .email {
-    display: none;
+    /* display: none; */
 }
 
 @media only screen and (max-width: 600px) {

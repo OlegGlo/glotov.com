@@ -7,29 +7,68 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 // import InstagramIcon from '@mui/icons-material/Instagram';
 import EmailIcon from '@mui/icons-material/Email';
 import TelegramIcon from '@mui/icons-material/Telegram';
-
-
-
 import { Fade } from "react-awesome-reveal";
+
+//close snackbar stuff
+import Snackbar from '@mui/material/Snackbar';
+import IconButton from '@mui/material/IconButton';
+import CloseIcon from '@mui/icons-material/Close';
+import MuiAlert from '@mui/material/Alert';
+
+const Alert = React.forwardRef(function Alert(props, ref) {
+    return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
+});
 
 const isMobile = window.innerWidth < 600;
 
 export const SidebarNav = () => {
 
+    const [open, setOpen] = React.useState(false);
+
+    const handleClick = () => {
+        navigator.clipboard.writeText("oleg@glotov.com");
+        setOpen(true);
+    };
+
+    const handleClose = (event, reason) => {
+        if (reason === 'clickaway') {
+            return;
+        }
+
+        setOpen(false);
+    };
+
+    const action = (
+        <React.Fragment>
+            {/* <Button color="secondary" size="small" onClick={handleClose}>
+                UNDO
+            </Button> */}
+            <IconButton
+                size="small"
+                aria-label="close"
+                color="inherit"
+                onClick={handleClose}
+            >
+                <CloseIcon fontSize="small" />
+            </IconButton>
+        </React.Fragment>
+    );
+
     if (isMobile) { //mobile
         return (
             <div className='navAreaNav'>
                 <div className='navElements'>
-                    {/* <Slide delay={400}> */}
-                    <div className='email linkSocial'>
-                        <a href="mailto:olegglotov99@gmail.com">
-                            <EmailIcon sx={{ fontSize: 32, color: 'white' }} />
+
+                    <div className='linkSocial'>
+                        {/* below href="mailto:oleg@glotov.com" */}
+                        <a className='linkIcon email' onClick={handleClick}> 
+                            <EmailIcon sx={{ fontSize: 35 }} />
                         </a>
                     </div>
-                    {/* </Slide> */}
+
                     {/* <Fade delay={800} direction='left'> */}
                     <div className='linkSocial'>
-                        <a className='linkedin' href="https://www.linkedin.com/in/olegglotov/">
+                        <a className='linkIcon linkedin' href="https://www.linkedin.com/in/olegglotov/">
                             {/* <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} /> */}
                             <LinkedInIcon sx={{ fontSize: 35 }} />
                         </a>
@@ -37,18 +76,33 @@ export const SidebarNav = () => {
                     {/* </Fade> */}
                     {/* <Fade delay={1200} direction='left'> */}
                     <div className='linkSocial'>
-                        <a className='github' href="https://github.com/OlegGlo">
+                        <a className='linkIcon github' href="https://github.com/OlegGlo">
                             <GitHubIcon sx={{ fontSize: 32 }} />
                         </a>
                     </div>
                     {/* </Fade> */}
-                    {/* <Fade delay={1600} direction='left'> */}
+
                     <div className='linkSocial'>
-                        <a className='telegram' href="https://t.me/oleg_glo">
+                        <a className='linkIcon telegram' href="https://t.me/oleg_glo">
                             <TelegramIcon sx={{ fontSize: 35 }} />
                         </a>
                     </div>
-                    {/* </Fade> */}
+
+                    <Snackbar
+                        className='snackbar'
+                        open={open}
+                        autoHideDuration={3000}
+                        onClose={handleClose}
+                        message="Email saved to clipboard"
+                        action={action}
+                        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                        severity="warning"
+                    >
+                        <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "black", backgroundColor: "white" }}>
+                            Email copied to clipboard!
+                        </Alert>
+                    </Snackbar>
+
                 </div>
             </div>
         )
@@ -57,15 +111,15 @@ export const SidebarNav = () => {
             <div className='navAreaNav'>
                 <div className='navElements'>
                     {/* <Slide delay={400}> */}
-                    <div className='email linkSocial'>
+                    {/* <div className='email linkSocial'>
                         <a href="mailto:olegglotov99@gmail.com">
                             <EmailIcon sx={{ fontSize: 32, color: 'white' }} />
                         </a>
-                    </div>
+                    </div> */}
                     {/* </Slide> */}
                     <Fade delay={800} direction='left'>
                         <div className='linkSocial'>
-                            <a className='linkedin' href="https://www.linkedin.com/in/olegglotov/">
+                            <a className='linkIcon linkedin' href="https://www.linkedin.com/in/olegglotov/">
                                 {/* <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} /> */}
                                 <LinkedInIcon sx={{ fontSize: 35 }} />
                             </a>
@@ -73,14 +127,14 @@ export const SidebarNav = () => {
                     </Fade>
                     <Fade delay={1200} direction='left'>
                         <div className='linkSocial'>
-                            <a className='github' href="https://github.com/OlegGlo">
+                            <a className='linkIcon github' href="https://github.com/OlegGlo">
                                 <GitHubIcon sx={{ fontSize: 32 }} />
                             </a>
                         </div>
                     </Fade>
                     <Fade delay={1600} direction='left'>
                         <div className='linkSocial'>
-                            <a className='telegram' href="https://t.me/oleg_glo">
+                            <a className='linkIcon telegram' href="https://t.me/oleg_glo">
                                 <TelegramIcon sx={{ fontSize: 35 }} />
                             </a>
                         </div>
