@@ -112,7 +112,8 @@ export const SidebarNav = () => {
                             anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
                             severity="warning"
                         >
-                            <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "yellowgreen", backgroundColor: "black" }}>
+                            {/* <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "yellowgreen", backgroundColor: "black" }}> */}
+                            <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "black", backgroundColor: "white" }}>
                                 Email copied to clipboard!
                             </Alert>
                         </Snackbar>
