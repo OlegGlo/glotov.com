@@ -27,20 +27,6 @@ const isMobile = window.innerWidth < 600;
 export const SidebarNav = () => {
 
 
-    //portal stuff
-    // const [openDia, setOpenDia] = React.useState(false);
-
-    // const handleClickOpenDialogue = () => {
-    //     setOpenDia(true);
-    // };
-
-    // const handleCloseDialogue = () => {
-    //     setOpenDia(false);
-    // };
-
-
-
-
     //snackbar stuff
     const [open, setOpen] = React.useState(false);
 
@@ -126,7 +112,7 @@ export const SidebarNav = () => {
                             anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
                             severity="warning"
                         >
-                            <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "black", backgroundColor: "white" }}>
+                            <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "yellowgreen", backgroundColor: "black" }}>
                                 Email copied to clipboard!
                             </Alert>
                         </Snackbar>
