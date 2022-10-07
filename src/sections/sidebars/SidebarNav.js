@@ -15,6 +15,9 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import MuiAlert from '@mui/material/Alert';
 
+//dialogue
+import Dialog from '@mui/material/Dialog';
+
 const Alert = React.forwardRef(function Alert(props, ref) {
     return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
 });
@@ -23,6 +26,22 @@ const isMobile = window.innerWidth < 600;
 
 export const SidebarNav = () => {
 
+
+    //portal stuff
+    // const [openDia, setOpenDia] = React.useState(false);
+
+    // const handleClickOpenDialogue = () => {
+    //     setOpenDia(true);
+    // };
+
+    // const handleCloseDialogue = () => {
+    //     setOpenDia(false);
+    // };
+
+
+
+
+    //snackbar stuff
     const [open, setOpen] = React.useState(false);
 
     const handleClick = () => {
@@ -48,6 +67,7 @@ export const SidebarNav = () => {
                 aria-label="close"
                 color="inherit"
                 onClick={handleClose}
+                // handle close
             >
                 <CloseIcon fontSize="small" />
             </IconButton>
@@ -61,7 +81,7 @@ export const SidebarNav = () => {
 
                     <div className='linkSocial'>
                         {/* below href="mailto:oleg@glotov.com" */}
-                        <div className='linkIcon email' onClick={handleClick}> 
+                        <div className='linkIcon email' onClick={handleClick}>
                             <EmailIcon sx={{ fontSize: 35 }} />
                         </div>
                         {/* used to be <a> */}
@@ -89,20 +109,28 @@ export const SidebarNav = () => {
                         </a>
                     </div>
 
-                    <Snackbar
-                        className='snackbar'
+
+                    <Dialog
                         open={open}
-                        autoHideDuration={3000}
+                        keepMounted
                         onClose={handleClose}
-                        message="Email saved to clipboard"
-                        action={action}
-                        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-                        severity="warning"
                     >
-                        <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "black", backgroundColor: "white" }}>
-                            Email copied to clipboard!
-                        </Alert>
-                    </Snackbar>
+
+                        <Snackbar
+                            className='snackbar'
+                            open={open}
+                            autoHideDuration={3000}
+                            onClose={handleClose}
+                            message="Email saved to clipboard"
+                            action={action}
+                            anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+                            severity="warning"
+                        >
+                            <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "black", backgroundColor: "white" }}>
+                                Email copied to clipboard!
+                            </Alert>
+                        </Snackbar>
+                    </Dialog>
 
                 </div>
             </div>
