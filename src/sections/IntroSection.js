@@ -4,7 +4,7 @@ import React from 'react';
 import Button from '@mui/material/Button';
 import DownloadIcon from '@mui/icons-material/Download';
 import './IntroSection.css'
-import resume from '../content/DFIC - Oleg Glotov 2022.pdf';
+import resume from '../content/DFIC - Oleg Glotov.pdf';
 
 import Spline from '@splinetool/react-spline';
 
