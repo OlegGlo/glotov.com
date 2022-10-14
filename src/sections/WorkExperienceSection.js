@@ -91,7 +91,7 @@ export const WorkExperienceSection = () => {
                 "Collaborated with 12 colleagues to draft a complete documentation of the simulation scripts used in the testing process.",
             ],
         },
-        "SB Development": {
+        "SberBank": {
             role: "Summer Intern - Engineering Team",
             time: "2019 Summer",
             workdone: [
@@ -113,7 +113,7 @@ export const WorkExperienceSection = () => {
                 "Collaborated with 12 colleagues to draft a complete documentation of the simulation scripts used in the testing process.",
             ],
         },
-        "SB Development": {
+        "SberBank": {
             role: "SWE Intern",
             time: "2019 Summer",
             workdone: [
