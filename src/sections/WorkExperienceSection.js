@@ -84,20 +84,20 @@ export const WorkExperienceSection = () => {
     const jobs = {
         "TMK Group": {
             role: "Summer Intern - Software and Testing Team",
-            time: "2020 Summer",
+            time: "June 2020 – August 2020",
             workdone: [
-                "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations.",
-                "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing.",
-                "Collaborated with 12 colleagues to draft a complete documentation of the simulation scripts used in the testing process.",
+                "Remodelled oil and natural gas pipeline threaded connections in the Abaqus FEA to allow for more efficient stress testing simulations",
+                "Optimized Python simulation scripts resulting in a 10% decrease in computation time while allowing better interactivity for the engineering and design teams during all testing phases",
+                "Co-drafted a complete documentation of the simulation scripts used in the testing process",
             ],
         },
-        "SberBank": {
+        "SB Development": {
             role: "Summer Intern - Engineering Team",
-            time: "2019 Summer",
+            time: "June 2019 – July 2019",
             workdone: [
-                "Developed critical project metrics used by the electrical engineering team and introduced to common project pipeline management strategies.",
-                "Gathered project requirements to facilitate an accurate project documentation.",
-                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification.",
+                "Developed critical project metrics for the electrical engineering team and introduced to Agile project pipeline management strategy",
+                "Gathered project requirements to facilitate an accurate project documentation",
+                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification",
             ],
         },
     }
@@ -110,10 +110,10 @@ export const WorkExperienceSection = () => {
             workdone: [
                 "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations.",
                 "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing.",
-                "Collaborated with 12 colleagues to draft a complete documentation of the simulation scripts used in the testing process.",
+                "Co-drafted a complete documentation of the simulation scripts used in the testing process",
             ],
         },
-        "SberBank": {
+        "SB Development": {
             role: "SWE Intern",
             time: "2019 Summer",
             workdone: [
