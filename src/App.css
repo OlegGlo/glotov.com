@@ -44,7 +44,11 @@
 
   /* Type of snap */
   scroll-snap-type: y mandatory;
-  height: 100vh;
+  /* height: 100vh; */
+
+  /* possible chrome and safari fix */
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
 
   width: 100%;
 }
@@ -54,8 +58,8 @@
     scroll-snap-type: none;
 
     /* testing */
-    height: -webkit-fill-available;
-    height: 100vh;
+    min-height: 100vh;
+    /* height: -webkit-fill-available; */
   }
 }
 

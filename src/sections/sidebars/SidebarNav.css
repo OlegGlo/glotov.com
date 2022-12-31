@@ -4,8 +4,8 @@
 
     width: 6%;
     min-width: 50px;
-    /* height: -webkit-fill-available; can be used to fill according to ui elements */
-    height: 100vh;
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
 
     /* position: relative; */
 }
@@ -16,9 +16,11 @@
     flex-direction: column;
     align-items: center;
 
-    position: sticky;
+    /* position: sticky;
+    top: 75% */
 
-    top: 75%
+    position: fixed;
+    top: 55%;
 }
 
 
@@ -82,7 +84,7 @@
     .navAreaNav {
 
         /* testing */
-        height: -webkit-fill-available;
-        height: 100vh;
+        /* min-height: -webkit-fill-available; */
+        min-height: 100vh;
     }
 }
