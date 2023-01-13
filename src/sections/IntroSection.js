@@ -1,5 +1,4 @@
 
-// import Spline from '@splinetool/react-spline';
 import React from 'react';
 import Button from '@mui/material/Button';
 import DownloadIcon from '@mui/icons-material/Download';
@@ -12,22 +11,16 @@ import { Fade } from "react-awesome-reveal";
 
 const isMobile = window.innerWidth < 600;
 
-//experimental
+// experimental
 // import useMediaQuery from '@mui/material/useMediaQuery';
 
 export const IntroSection = () => {
-
-    // function refreshPage() {
-    //     window.location.reload(false);
-    // }
-
-    // window.location.reload(false);
 
     // const writeup = {
     //     intro : "I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis."
     // }
 
-    //for size checking
+    // for size checking
     // const matches = useMediaQuery('(min-width:600px)');
 
     return (
@@ -36,7 +29,6 @@ export const IntroSection = () => {
                 <div className='sectionNumber fontSpaceMono' id='myName'> Hi, my name is</div>
                 <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
                 <h2 className='introQuote fontHelveticaNeue'> Welcome to my portfolio </h2> {/* I build stuff sometimes */}
-                {/* <p className='introWriteup'> I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis. </p> */}
                 <p className='introWriteup'> I am a third-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently part of DFIC quant finance team. </p>
                 <Fade delay={(isMobile) ? 400 : 400} triggerOnce={true}>
                     <Button
