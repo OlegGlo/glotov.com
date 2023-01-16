@@ -175,15 +175,33 @@
     color: yellowgreen;
 }
 
+.link-icon {
+    position: absolute;
+    top:5%;
+    right:20%;
+    /* margin-top: 6px; */
+    color: white;
+
+    /* animation */
+    opacity: 0;
+    transition: .5s;
+}
+
+.link-icon:hover {
+    color: yellowgreen;
+}
+
+
+
 .projects-card:hover .github-icon {
     /* animation */
     opacity: 1;
     transition: .5s;
 }
-
-.open-icon {
-    /* in case i have a link to an online hosted project */
-    margin-left: 10px;
+.projects-card:hover .link-icon {
+    /* animation */
+    opacity: 1;
+    transition: .5s;
 }
 
 .card-title {

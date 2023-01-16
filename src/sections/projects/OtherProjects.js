@@ -2,7 +2,10 @@
 import React from 'react';
 
 import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
+
 import GitHubIcon from '@mui/icons-material/GitHub';
+import LinkIcon from '@mui/icons-material/Link';
+
 import './OtherProjects.css'
 
 import { Fade } from "react-awesome-reveal";
@@ -76,28 +79,37 @@ export const OtherProjects = () => {
                             {Object.keys(projects).map((key, i) => (
 
                                 // <Fade direction='up' triggerOnce={(isMobile) ? true : false} delay={(isMobile) ? 250 : 150 + i * 100} >
-                                    <li className="projects-card" key={i}>
-                                        <div className="card-header">
-                                            <div className="folder-icon">
-                                                <FolderOpenRoundedIcon
+                                <li className="projects-card" key={i}>
+                                    <div className="card-header">
+                                        <div className="folder-icon">
+                                            <FolderOpenRoundedIcon
+                                                style={{ fontSize: 35 }}
+                                            ></FolderOpenRoundedIcon>
+                                        </div>
+                                        <a className='github-icon' style={{opacity:"1"}} href={projects[key]["link"]}>
+                                            <GitHubIcon
+                                                style={{ fontSize: 35 }}
+                                            ></GitHubIcon>
+                                        </a>
+                                        {"open" in projects[key] ?
+                                            <a className='link-icon' style={{opacity:"1"}} href={projects[key]["open"]}>
+                                                <LinkIcon
                                                     style={{ fontSize: 35 }}
-                                                ></FolderOpenRoundedIcon>
-                                            </div>
-                                            <a className='github-icon' href={projects[key]["link"]}>
-                                                <GitHubIcon
-                                                    style={{ fontSize: 35 }}
-                                                ></GitHubIcon>
+                                                ></LinkIcon>
                                             </a>
+                                            :
+                                            <></>
+                                        }
 
-                                            {/* <ExternalLinks
+                                        {/* <ExternalLinks
                                                 githubLink={projects[key]["link"]}
                                                 openLink={projects[key]["open"]}
                                             ></ExternalLinks> */}
-                                        </div>
-                                        <div className="card-title">{key}</div>
-                                        <div className="card-desc">{projects[key]["desc"]}</div>
-                                        <div className="card-tech">{projects[key]["techStack"]}</div>
-                                    </li>
+                                    </div>
+                                    <div className="card-title">{key}</div>
+                                    <div className="card-desc">{projects[key]["desc"]}</div>
+                                    <div className="card-tech">{projects[key]["techStack"]}</div>
+                                </li>
                                 // </Fade>
                             ))}
                         </ul>
@@ -130,6 +142,15 @@ export const OtherProjects = () => {
                                                     style={{ fontSize: 35 }}
                                                 ></GitHubIcon>
                                             </a>
+                                            {"open" in projects[key] ?
+                                                <a className='link-icon' href={projects[key]["open"]}>
+                                                    <LinkIcon
+                                                        style={{ fontSize: 35 }}
+                                                    ></LinkIcon>
+                                                </a>
+                                                :
+                                                <></>
+                                            }
 
                                             {/* <ExternalLinks
                                                 githubLink={projects[key]["link"]}
