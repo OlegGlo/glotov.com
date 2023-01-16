@@ -12,6 +12,13 @@ const isMobile = window.innerWidth < 600;
 export const OtherProjects = () => {
 
     const projects = {
+        "TeachAI": {
+            desc:
+                "An AI driven lesson planner framework created at DeltaHacks 9.",
+            techStack: "React, OpenAI, node.js",
+            link: "https://github.com/OlegGlo/teachAI",
+            open: "https://teach-ai.netlify.app/"
+        },
         "Web Scraper Tool": {
             desc:
                 "An application created for personal use to check an online store for product restocks",
