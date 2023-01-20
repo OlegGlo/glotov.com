@@ -13,7 +13,7 @@ export const AboutSection = () => {
         second: "Some technologies I have been working with:",
         stack: [
             "Python",
-            "R",
+            "C++",
             "Java",
             "Javascript",
             "HTML and CSS",

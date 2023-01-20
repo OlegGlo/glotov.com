@@ -53,25 +53,31 @@
     /* justify-items: flex-start; */
 
     overflow: hidden;
+
 }
 
 .workSectionJobBlock ul {
-    list-style: none;
+    list-style-type: "▹ ";
+    /* list-style: none; */
     text-align: left;
     padding: 0;
+    
+    margin-left: 10px;
 }
 .workSectionJobBlock li {
     font-size: 1.15rem;
     margin-top: 2.5vh;
     /* color: white; */
+
+    /* border: solid red 1px; */
+
 }
 
 .workSectionJobBlock li::before {
-    content: "▹    ";
+    /* content: "▹    "; */
     color: black;
     position: relative;
-    /* position: absolute; */
-    /* left: 0; */
+
 }
 
 .workSectionJobTitle {
