@@ -15,3 +15,9 @@
       
     color: white;
 }
+
+@media only screen and (max-width: 600px){
+    .footerContent {
+        padding-bottom: 150px;
+    }
+}
