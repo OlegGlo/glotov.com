@@ -4,6 +4,9 @@
 
 .mainProjectsBackground {
 
+  /* delete */
+  border: 1px red solid;
+
   background: #0E0E0E;
 
   /* height: 100%; */

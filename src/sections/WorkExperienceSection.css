@@ -3,6 +3,8 @@
 }
 
 .workBackground {
+    /* delete */
+    border: 1px red solid;
 
     background: yellowgreen;
     

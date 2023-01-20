@@ -13,16 +13,16 @@ import { OtherProjects } from './sections/projects/OtherProjects';
 function App() {
   return (
     <div className='App'>
-      <SidebarNav />
+      {/* <SidebarNav /> */}
       <div className='Content'>
         <IntroSection />
         <AboutSection />
-        <WorkExperienceSection />
-        <MainProjects />
-        <OtherProjects />
-        <Footer />
+        {/* <WorkExperienceSection /> */}
+        {/* <MainProjects /> */}
+        {/* <OtherProjects /> */}
+        {/* <Footer /> */}
       </div>
-      <SidebarMail />
+      {/* <SidebarMail /> */}
     </div>
   );
 }
