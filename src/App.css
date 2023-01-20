@@ -3,9 +3,16 @@
 }
 
 .App {
+  /* border: 1px solid red; */
+
   text-align: center;
   display: inline-flex;
-  width: 100%;
+  /* width: 100%; */
+
+  /* overflow: hidden; */
+  /* overscroll-behavior: contain; */
+
+  /* padding: 1px; */
 }
 
 .fontHelveticaNeue {
@@ -40,6 +47,9 @@
 
 .Content {
   /* issues with this? */
+
+  /* border: 1px solid red; */
+
   overflow-y: scroll;
 
   /* Type of snap */
@@ -47,8 +57,9 @@
   /* height: 100vh; */
 
   /* possible chrome and safari fix */
-  min-height: 100vh;
-  min-height: -webkit-fill-available;
+  /* min-height: 100vh; */
+  max-height: -webkit-fill-available;
+  max-height: 100vh;
 
   width: 100%;
 }

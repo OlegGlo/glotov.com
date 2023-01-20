@@ -1,16 +1,31 @@
 .navAreaNav {
     /* background: black; */
+
+    /* border: 1px solid red; */
+
     background: #0E0E0E;
 
     width: 6%;
     min-width: 50px;
-    min-height: 100vh;
-    min-height: -webkit-fill-available;
+
+    /* min-height: 100vh;
+    min-height: -webkit-fill-available; */
+    max-height: 100vh;
+    /* max-height: -webkit-fill-available; */
+    /* height: 100%; */
 
     /* position: relative; */
+    border: red 1px solid;
+
+    /* Align to middle of sidebar */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
 }
 
 .navElements {
+
+    border: red 1px solid;
 
     display: flex;
     flex-direction: column;
@@ -20,7 +35,7 @@
     top: 75% */
 
     position: fixed;
-    top: 55%;
+    top: 60%;
 }
 
 
