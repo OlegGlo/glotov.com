@@ -10,7 +10,7 @@
 
     max-height: 100vh;
 
-    border: red 1px solid;
+    /* border: red 1px solid; */
     
     /* Align to middle of sidebar */
     display: flex;
@@ -19,7 +19,7 @@
 }
 
 .mail {
-    border: red 1px solid;
+    /* border: red 1px solid; */
     
 
     /* display: flex;

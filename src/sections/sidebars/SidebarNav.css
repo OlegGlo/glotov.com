@@ -15,7 +15,7 @@
     /* height: 100%; */
 
     /* position: relative; */
-    border: red 1px solid;
+    /* border: red 1px solid; */
 
     /* Align to middle of sidebar */
     display: flex;
@@ -25,7 +25,7 @@
 
 .navElements {
 
-    border: red 1px solid;
+    /* border: red 1px solid; */
 
     display: flex;
     flex-direction: column;
