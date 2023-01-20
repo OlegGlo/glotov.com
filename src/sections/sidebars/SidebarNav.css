@@ -102,4 +102,9 @@
         /* min-height: -webkit-fill-available; */
         min-height: 100vh;
     }
+
+    .navElements {
+        position: fixed;
+        top: 70%;
+    }
 }
