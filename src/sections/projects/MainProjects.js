@@ -18,8 +18,8 @@ export const MainProjects = () => {
         project1: {
             name: "DFIC Quant Team",
             org: "McMaster U",
-            description: "Developed algorithmic trading strategies as part of the DFIC quant team. Personally focused on crypto arbitrage and event driven strategies.",
-            link: "https://github.com/OlegGlo/DFICalgorithms",
+            description: "Developed algorithmic trading strategies as part of the DFIC quant team. Personally focused on statistical arbitrage and event driven strategies.",
+            link: "https://github.com/DFIC-Quant-Fund",
             tech: ["Python", "pandas_ta", "numpy"],
             img: Background1,
         },
