@@ -3,7 +3,7 @@ import React from 'react';
 import Button from '@mui/material/Button';
 import DownloadIcon from '@mui/icons-material/Download';
 import './IntroSection.css'
-import resume from '../content/DFIC - Oleg Glotov.pdf';
+import resume from '../content/Oleg_Glotov_resume.pdf';
 
 import Spline from '@splinetool/react-spline';
 
@@ -29,7 +29,7 @@ export const IntroSection = () => {
                 <div className='sectionNumber fontSpaceMono' id='myName'> Hi, my name is</div>
                 <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
                 <h2 className='introQuote fontHelveticaNeue'> Welcome to my portfolio </h2> {/* I build stuff sometimes */}
-                <p className='introWriteup'> I am a third-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently part of DFIC quant finance team. </p>
+                <p className='introWriteup'> I am a fourth-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently part of DFIC quant finance team. </p>
                 <Fade delay={(isMobile) ? 400 : 400} triggerOnce={true}>
                     <Button
                         // onClick={refreshPage}

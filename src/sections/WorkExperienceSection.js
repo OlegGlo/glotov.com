@@ -82,6 +82,16 @@ export const WorkExperienceSection = () => {
     // const classes = useStyles();
 
     const jobs = {
+        "BMO Capital Markets": {
+            role: "Quantitative Analyst - Cross Asset Strategies",
+            time: "Janurary 2024 – Present",
+            workdone: [
+                "Implemented and deployed a full-stack Performance Attribution Analysis application utilizing PostgreSQL, Flask (Python), and React.js used by Canadian and US based teams",
+                "Produced daily sensitivity reports for existing product baskets to assess their sensitivity to multiple market shock scenarios",
+                "Improved and automated the quarterly production of a comprehensive report on option risk hedges' performance using VBA",
+                "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams, resulting in a 60% improvement in average query speed",
+            ],
+        },
         "TMK Group": {
             role: "Summer Intern - Software and Testing Team",
             time: "June 2020 – August 2020",
@@ -103,13 +113,23 @@ export const WorkExperienceSection = () => {
     }
 
     const jobsMobile = {
-    
+
+        "BMO": {
+            role: "Quant Analyst",
+            time: "Present",
+            workdone: [
+                "Implemented and deployed a full-stack Performance Attribution Analysis application used by Canadian and US based teams",
+                "Produced daily sensitivity reports for existing product baskets to assess their sensitivity to multiple market shock scenarios",
+                "Improved and automated the quarterly production of a comprehensive report on option risk hedges' performance using VBA",
+                "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams",
+            ],
+        },
         "TMK Group": {
             role: "SWE Intern",
             time: "2020 Summer",
             workdone: [
-                "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations.",
-                "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing.",
+                "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations",
+                "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing",
                 "Co-drafted a complete documentation of the simulation scripts used in the testing process",
             ],
         },
@@ -117,9 +137,9 @@ export const WorkExperienceSection = () => {
             role: "SWE Intern",
             time: "2019 Summer",
             workdone: [
-                "Developed critical project metrics used by the electrical engineering team and introduced to common project pipeline management strategies.",
-                "Gathered project requirements to facilitate an accurate project documentation.",
-                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification.",
+                "Developed critical project metrics used by the electrical engineering team and introduced to common project pipeline management strategies",
+                "Gathered project requirements to facilitate an accurate project documentation",
+                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification",
             ],
         },
     }

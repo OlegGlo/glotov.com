@@ -9,7 +9,7 @@ import { Fade } from "react-awesome-reveal";
 export const AboutSection = () => {
 
     const writeup = {
-        first: "My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis. Currently, I am looking for opportunities to learn and expand my knowledge in these fields.",
+        first: "My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and quantitative finance. Currently, I am looking for opportunities to learn and expand my knowledge in these fields.",
         second: "Some technologies I have been working with:",
         stack: [
             "Python",
