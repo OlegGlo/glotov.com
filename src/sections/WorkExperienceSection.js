@@ -102,7 +102,7 @@ export const WorkExperienceSection = () => {
             ],
         },
         "SB Development": {
-            role: "Summer Intern - Engineering Team",
+            role: "Data Science Intern",
             time: "June 2019 – July 2019",
             workdone: [
                 "Developed critical project metrics for the electrical engineering team and introduced to Agile project pipeline management strategy",
