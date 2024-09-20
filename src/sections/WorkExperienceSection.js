@@ -83,40 +83,39 @@ export const WorkExperienceSection = () => {
 
     const jobs = {
         "BMO Capital Markets": {
-            role: "Quantitative Analyst - Cross Asset Strategies",
-            time: "Janurary 2024 – Present",
+            role: "Quantitative Analyst - Cross Asset Derivatives",
+            time: "December 2023 – August 2024",
             workdone: [
                 "Implemented and deployed a full-stack Performance Attribution Analysis application utilizing PostgreSQL, Flask (Python), and React.js used by Canadian and US based teams",
                 "Produced daily sensitivity reports for existing product baskets to assess their sensitivity to multiple market shock scenarios",
                 "Improved and automated the quarterly production of a comprehensive report on option risk hedges' performance using VBA",
-                "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams, resulting in a 60% improvement in average query speed",
+                "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams, resulting in a 40% improvement in average query speed",
+            ],
+        },
+        "Sberbank CIB": {
+            role: "Data Science Intern",
+            time: "June 2022 – August 2022",
+            workdone: [
+                "Built credit risk models using logistic regression, random forest, and XGBoost to improve default prediction accuracy",
+                "Developed a Python package for data cleaning interpretation, streamlining data preprocessing and enhancing analysis efficiency",
+                "Collaborated with the data engineering team to deploy machine learning models into production, enabling team-wide utilization",
             ],
         },
         "TMK Group": {
             role: "Summer Intern - Software and Testing Team",
-            time: "June 2020 – August 2020",
+            time: "June 2021 – August 2021",
             workdone: [
                 "Remodelled oil and natural gas pipeline threaded connections in the Abaqus FEA to allow for more efficient stress testing simulations",
                 "Optimized Python simulation scripts resulting in a 10% decrease in computation time while allowing better interactivity for the engineering and design teams during all testing phases",
                 "Co-drafted a complete documentation of the simulation scripts used in the testing process",
             ],
         },
-        "SB Development": {
-            role: "Data Science Intern",
-            time: "June 2019 – July 2019",
-            workdone: [
-                "Developed critical project metrics for the electrical engineering team and introduced to Agile project pipeline management strategy",
-                "Gathered project requirements to facilitate an accurate project documentation",
-                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification",
-            ],
-        },
     }
 
     const jobsMobile = {
-
-        "BMO": {
-            role: "Quant Analyst",
-            time: "Present",
+        "BMO - CM": {
+            role: "Quant Dev",
+            time: "Winter - Summer 2024",
             workdone: [
                 "Implemented and deployed a full-stack Performance Attribution Analysis application used by Canadian and US based teams",
                 "Produced daily sensitivity reports for existing product baskets to assess their sensitivity to multiple market shock scenarios",
@@ -124,22 +123,22 @@ export const WorkExperienceSection = () => {
                 "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams",
             ],
         },
+        "Sberbank CIB": {
+            role: "DS Intern",
+            time: "Summer 2022",
+            workdone: [
+                "Built credit risk models using logistic regression, random forest, and XGBoost to improve default prediction accuracy",
+                "Developed a Python package for data cleaning interpretation, streamlining data preprocessing and enhancing analysis efficiency",
+                "Collaborated with the data engineering team to deploy machine learning models into production, enabling team-wide utilization",
+            ],
+        },
         "TMK Group": {
             role: "SWE Intern",
-            time: "2020 Summer",
+            time: "Summer 2021",
             workdone: [
                 "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations",
                 "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing",
                 "Co-drafted a complete documentation of the simulation scripts used in the testing process",
-            ],
-        },
-        "SB Development": {
-            role: "SWE Intern",
-            time: "2019 Summer",
-            workdone: [
-                "Developed critical project metrics used by the electrical engineering team and introduced to common project pipeline management strategies",
-                "Gathered project requirements to facilitate an accurate project documentation",
-                "Reviewed and refactored draft reports used by the engineering team as part of the project requirements specification",
             ],
         },
     }
