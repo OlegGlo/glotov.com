@@ -15,10 +15,10 @@ export const AboutSection = () => {
             "Python",
             "C++",
             "Java",
-            "Javascript",
-            "HTML and CSS",
+            "R",
+            "Julia",
             "React.js",],
-        third: "Outside of work, I'm interested in creating personal projects like this website and meeting new people with similar interests.",
+        third: "Outside of work, I'm interested in creating personal projects like ones below and meeting new people with similar interests.",
     }
 
     return (

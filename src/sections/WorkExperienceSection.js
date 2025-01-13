@@ -92,22 +92,22 @@ export const WorkExperienceSection = () => {
                 "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams, resulting in a 40% improvement in average query speed",
             ],
         },
+        "TMK Group": {
+            role: "Summer Intern - Software and Testing Team",
+            time: "June 2022 – August 2022",
+            workdone: [
+                "Optimized Python simulation scripts resulting in a 10% decrease in computation time while allowing better interactivity for the engineering and design teams during all testing phases",
+                "Remodelled oil and natural gas pipeline threaded connections in the Abaqus FEA to allow for more efficient stress testing simulations",
+                "Co-drafted a complete documentation of the simulation scripts used in the testing process",
+            ],
+        },
         "Sberbank CIB": {
             role: "Data Science Intern",
-            time: "June 2022 – August 2022",
+            time: "June 2021 – August 2021",
             workdone: [
                 "Built credit risk models using logistic regression, random forest, and XGBoost to improve default prediction accuracy",
                 "Developed a Python package for data cleaning interpretation, streamlining data preprocessing and enhancing analysis efficiency",
                 "Collaborated with the data engineering team to deploy machine learning models into production, enabling team-wide utilization",
-            ],
-        },
-        "TMK Group": {
-            role: "Summer Intern - Software and Testing Team",
-            time: "June 2021 – August 2021",
-            workdone: [
-                "Remodelled oil and natural gas pipeline threaded connections in the Abaqus FEA to allow for more efficient stress testing simulations",
-                "Optimized Python simulation scripts resulting in a 10% decrease in computation time while allowing better interactivity for the engineering and design teams during all testing phases",
-                "Co-drafted a complete documentation of the simulation scripts used in the testing process",
             ],
         },
     }
@@ -123,22 +123,22 @@ export const WorkExperienceSection = () => {
                 "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams",
             ],
         },
+        "TMK Group": {
+            role: "SWE Intern",
+            time: "Summer 2022",
+            workdone: [
+                "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing",
+                "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations",
+                "Co-drafted a complete documentation of the simulation scripts used in the testing process",
+            ],
+        },
         "Sberbank CIB": {
             role: "DS Intern",
-            time: "Summer 2022",
+            time: "Summer 2021",
             workdone: [
                 "Built credit risk models using logistic regression, random forest, and XGBoost to improve default prediction accuracy",
                 "Developed a Python package for data cleaning interpretation, streamlining data preprocessing and enhancing analysis efficiency",
                 "Collaborated with the data engineering team to deploy machine learning models into production, enabling team-wide utilization",
-            ],
-        },
-        "TMK Group": {
-            role: "SWE Intern",
-            time: "Summer 2021",
-            workdone: [
-                "Remodeled existing oil and natural gas pipeline threaded connections using the Abaqus FEA to allow more efficient stress testing simulations",
-                "Improved existing Python simulation scripts to allow better interactivity for the engineering and design team during all phases of testing",
-                "Co-drafted a complete documentation of the simulation scripts used in the testing process",
             ],
         },
     }
