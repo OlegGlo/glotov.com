@@ -18,17 +18,17 @@ export const MainProjects = () => {
         project1: {
             name: "DFIC Quant Team",
             org: "McMaster U",
-            description: "Developed algorithmic trading strategies as part of the DFIC quant team. Personally focused on statistical arbitrage and event driven strategies.",
+            description: "As Head of the DFIC Quant Team, I led a 15-person group of developers and traders. Personally focused on statistical arbitrage and high frequency crypto trading strategies.",
             link: "https://github.com/DFIC-Quant-Fund",
-            tech: ["Python", "pandas_ta", "numpy"],
+            tech: ["Python", "GO", "pandas_ta"],
             img: Background1,
         },
         project2: {
-            name: "Personal Website",
-            org: "glotov.com",
-            description: "Designed and developed this website as part of my fullstack learning journey. Collaborated with professional developers to gain valuable feedback.",
-            link: "https://github.com/OlegGlo/glotov.com",
-            tech: ["React.js", "CSS", "HTML5"],
+            name: "Satellite Imagery Labeling Platform",
+            org: "orbitwatch.xyz",
+            description: "Designed and developed this project as part of the final year SE capstone. The platform uses crowd-sourcing and machine learning to label commercially sourced satellite images for specialized use cases.",
+            link: "https://orbitwatch.xyz/",
+            tech: ["Python", "PostgreSQL", "AWS"],
             img: Background2,
         }
     }

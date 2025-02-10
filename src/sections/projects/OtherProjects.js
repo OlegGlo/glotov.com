@@ -15,10 +15,24 @@ const isMobile = window.innerWidth < 600;
 export const OtherProjects = () => {
 
     const projects = {
+        "Years.Today": {
+            desc:
+                "Take a glimpse into what people were sharing on this day a decade ago.",
+            techStack: "Typescript, Python, node.js",
+            link: "https://github.com/years-today",
+            open: "https://years.today/"
+        },
+        "ASL Lyrics": {
+            desc:
+                "Song to ASL translator, created at UC Berkeley AI Hackathon 2024",
+            techStack: "React, OpenAI, node.js",
+            link: "https://github.com/OlegGlo/TextToSign",
+            open: "https://sign.mt/"
+        },
         "TeachAI": {
             desc:
                 "An AI driven lesson planner framework created at DeltaHacks 9.",
-            techStack: "React, OpenAI, node.js",
+            techStack: "React, node.js, Python",
             link: "https://github.com/OlegGlo/teachAI",
             open: "https://teach-ai.netlify.app/"
         },
@@ -29,16 +43,16 @@ export const OtherProjects = () => {
             link: "https://github.com/OlegGlo/ikea-web-scraper",
             // open: "https://tdsb-app.herokuapp.com/"
         },
-        "Telegram Message Bot": {
-            desc:
-                "An interactive bot created as a learning project to explore AWS and Telegram API infrastructure",
-            techStack: "Python, Telegram API, SQL",
-            link: "https://github.com/OlegGlo/telegram-message-bot",
-            // open: "https://gazijarin.github.io/AdamAI/",
-        },
+        // "Telegram Message Bot": {
+        //     desc:
+        //         "An interactive bot created as a learning project to explore AWS and Telegram API infrastructure",
+        //     techStack: "Python, Telegram API, SQL",
+        //     link: "https://github.com/OlegGlo/telegram-message-bot",
+        //     // open: "https://gazijarin.github.io/AdamAI/",
+        // },
         "Discord Server Management System": {
             desc:
-                "A system that assists server owners in managing and processing users support tickets and other interactivity.",
+                "A system that assists server owners in managing and processing users support tickets and other requests.",
             techStack: "Python, Discord API, Bash/UNIX",
             link:
                 "https://github.com/404",
