@@ -119,7 +119,6 @@ export const WorkExperienceSection = () => {
             workdone: [
                 "Implemented and deployed a full-stack Performance Attribution Analysis application used by Canadian and US based teams",
                 "Produced daily sensitivity reports for existing product baskets to assess their sensitivity to multiple market shock scenarios",
-                "Improved and automated the quarterly production of a comprehensive report on option risk hedges' performance using VBA",
                 "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams",
             ],
         },
