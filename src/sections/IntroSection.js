@@ -29,7 +29,7 @@ export const IntroSection = () => {
                 <div className='sectionNumber fontSpaceMono' id='myName'> Hi, my name is</div>
                 <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
                 <h2 className='introQuote fontHelveticaNeue'> Welcome to my portfolio </h2> {/* I build stuff sometimes */}
-                <p className='introWriteup'> I am a fourth-year student with a major in <span className="introHighlight">software engineering</span> and a <span className="introHighlight">minor in finance</span> at McMaster university. Currently leading the <span className="introHighlight"> DFIC quantitative finance </span> team. </p>
+                <p className='introWriteup'> I persuing a masters in <span className="introHighlight">financial mathematics</span> with a concentration in <span className="introHighlight">machine learning</span> at University of Chicago. </p>
                 <Fade delay={(isMobile) ? 400 : 400} triggerOnce={true}>
                     <Button
                         // onClick={refreshPage}
