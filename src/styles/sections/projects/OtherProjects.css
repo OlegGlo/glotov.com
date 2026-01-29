@@ -1,0 +1,164 @@
+/* ============================================
+   Other Projects Section Styles
+   ============================================ */
+
+.otherProjectsBackground {
+  background: #0E0E0E;
+  min-height: 100vh;
+  overflow: auto;
+  display: block;
+  scroll-snap-align: start;
+}
+
+.otherProjectsFocus {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding-top: 16vh;
+}
+
+.projectsOtherGrid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  position: relative;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.otherProjectsFocusTitle {
+  text-align: left;
+  position: absolute;
+  left: 7vh;
+  top: 7vh;
+}
+
+/* Project cards container */
+.project-container {
+  width: 80vw;
+}
+
+.projects-grid {
+  margin: auto;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 35px;
+  padding: 0px;
+}
+
+@media (max-width: 1080px) {
+  .projects-grid {
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+}
+
+.projects-card {
+  text-align: start;
+  background-color: grey;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  height: 225px;
+  padding: 1rem 1rem;
+  border-radius: 16px;
+  transition: 0.3s;
+}
+
+.projects-card:hover {
+  background-color: rgb(167, 167, 167);
+  transform: translateY(-7px);
+  transition: 0.3s;
+}
+
+.card-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  border-bottom: none !important;
+}
+
+.folder-icon {
+  color: white;
+}
+
+.github-icon {
+  position: absolute;
+  top: 5%;
+  right: 5%;
+  color: white;
+  opacity: 0;
+  transition: .5s;
+}
+
+.github-icon:hover {
+  color: yellowgreen;
+}
+
+.link-icon {
+  position: absolute;
+  top: 5%;
+  right: 20%;
+  color: white;
+  opacity: 0;
+  transition: .5s;
+}
+
+.link-icon:hover {
+  color: yellowgreen;
+}
+
+.projects-card:hover .github-icon,
+.projects-card:hover .link-icon {
+  opacity: 1;
+  transition: .5s;
+}
+
+.card-title {
+  font-family: "NTR", sans-serif;
+  color: white;
+  margin-bottom: 3%;
+  font-size: 1.45rem;
+  font-weight: bold;
+}
+
+.card-desc {
+  font-family: "NTR", sans-serif;
+  color: white;
+  font-size: 1.15rem;
+  margin-bottom: 18px;
+}
+
+.card-tech {
+  position: absolute;
+  bottom: 5%;
+  font-family: "NTR", sans-serif;
+  color: white;
+  font-size: 16px;
+}
+
+@media only screen and (max-width: 600px) {
+  .projects-card {
+    height: 200px;
+  }
+
+  .otherProjectsBackground {
+    height: auto;
+  }
+
+  .otherProjectsFocusTitle {
+    margin-bottom: 30px;
+  }
+
+  .card-title {
+    font-size: 1.3rem;
+  }
+
+  .card-desc {
+    font-size: 0.95rem;
+  }
+}

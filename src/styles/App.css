@@ -1,0 +1,65 @@
+/* ============================================
+   App Layout & Global Styles
+   ============================================ */
+
+.App {
+  text-align: center;
+  display: inline-flex;
+}
+
+/* Typography utilities */
+.fontHelveticaNeue {
+  font-family: "Helvetica Neue", "HelveticaNeue-Light", "Helvetica Neue Light", Helvetica, Arial, "Lucida Grande", sans-serif;
+}
+
+.fontSpaceMono {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Section styling */
+.sectionNumber {
+  margin: 0;
+  display: inline;
+  font-family: 'Space Mono', monospace;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  color: #B5DC2A;
+}
+
+.sectionTitle {
+  color: white;
+  margin: 0;
+  display: inline;
+}
+
+/* Content scrolling container */
+.Content {
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  max-height: -webkit-fill-available;
+  max-height: 100vh;
+  width: 100%;
+}
+
+.Content::-webkit-scrollbar {
+  display: none;
+}
+
+@media only screen and (max-width: 900px) {
+  .Content {
+    scroll-snap-type: none;
+    min-height: 100vh;
+  }
+}
+
+/* Space Mono font face */
+@font-face {
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: local(''),
+       url('../fonts/space-mono-v12-latin-regular.woff2') format('woff2'),
+       url('../fonts/space-mono-v12-latin-regular.woff') format('woff');
+}

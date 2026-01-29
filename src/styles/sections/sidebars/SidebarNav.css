@@ -1,0 +1,70 @@
+/* ============================================
+   Sidebar Navigation Styles
+   ============================================ */
+
+.navAreaNav {
+  background: #0E0E0E;
+  width: 6%;
+  min-width: 50px;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.navElements {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: fixed;
+  top: 60%;
+}
+
+.navElements::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 140px;
+  margin: 20px auto 0px auto;
+  background-color: white;
+}
+
+.linkedin,
+.email,
+.telegram,
+.github {
+  color: white;
+}
+
+.linkIcon:hover {
+  color: yellowgreen;
+}
+
+.linkSocial {
+  color: white;
+  min-width: 10px;
+  max-width: 40px;
+  height: 40px;
+  margin: 10px;
+  transition: 0.3s;
+}
+
+.linkSocial:hover {
+  transform: translateY(-7px);
+  transition: 0.3s;
+}
+
+@media only screen and (max-width: 600px) {
+  .email {
+    display: initial;
+  }
+
+  .navAreaNav {
+    min-height: 100vh;
+  }
+
+  .navElements {
+    position: fixed;
+    top: 50%;
+  }
+}

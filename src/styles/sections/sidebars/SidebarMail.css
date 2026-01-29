@@ -1,0 +1,50 @@
+/* ============================================
+   Sidebar Mail Styles
+   ============================================ */
+
+.navAreaMail {
+  background: #0E0E0E;
+  width: 6%;
+  max-height: 100vh;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.mail {
+  position: fixed;
+  top: 60%;
+}
+
+.snackbar {
+  z-index: 3;
+}
+
+.linkMail {
+  color: white;
+  writing-mode: vertical-lr;
+  transition: 0.3s;
+  letter-spacing: 0.3em;
+}
+
+.linkMail:hover {
+  color: greenyellow;
+  transform: translateY(-7px);
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.mail::after {
+  content: '';
+  display: inline-block;
+  width: 1px;
+  height: 110px;
+  margin: 20px auto 0px auto;
+  background-color: white;
+}
+
+@media only screen and (max-width: 600px) {
+  .navAreaMail {
+    display: none;
+  }
+}
