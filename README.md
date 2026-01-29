@@ -5,8 +5,8 @@ A personal portfolio website built with React and TypeScript, featuring smooth a
 ## Quick Start
 
 ```bash
-# Install dependencies (use --legacy-peer-deps due to react-scripts peer dep constraints)
-npm install --legacy-peer-deps
+# Install dependencies
+npm install
 
 # Start development server
 npm start
@@ -215,9 +215,9 @@ When updating the portfolio:
 
 ## Notes
 
-### npm install issues
+### TypeScript Version
 
-Use `--legacy-peer-deps` flag because `react-scripts@5.0.1` has outdated peer dependency constraints for TypeScript 5.
+Using TypeScript 4.9.5 for compatibility with `react-scripts@5.0.1` peer dependencies. This ensures clean installs on CI/CD platforms like Netlify without needing `--legacy-peer-deps`.
 
 ### EMFILE errors on macOS
 
