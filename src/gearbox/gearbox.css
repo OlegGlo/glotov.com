@@ -1,0 +1,51 @@
+/* The text block of a hover guide. It is ordinary HTML laid over the 3D canvas. */
+.gearGuideLabel {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    /* The guide's leader line ends at the bottom left corner of the text. */
+    transform: translate(8px, -100%);
+    padding-bottom: 4px;
+    white-space: nowrap;
+    font-family: var(--font-prose);
+    font-size: 0.72rem;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--fg);
+    pointer-events: none;
+}
+
+/*
+ * Each line of text is revealed in turn, wiped in from the left,
+ * starting as the leader line (timed in GearGuide.jsx) reaches the text.
+ */
+.gearGuideLabel span {
+    animation: gearGuideWipe 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.gearGuideLabel span:nth-child(1) { animation-delay: 380ms; }
+.gearGuideLabel span:nth-child(2) { animation-delay: 460ms; }
+.gearGuideLabel span:nth-child(3) { animation-delay: 540ms; }
+.gearGuideLabel span:nth-child(4) { animation-delay: 620ms; }
+
+.gearGuideTitle {
+    color: var(--fg-soft);
+}
+
+@keyframes gearGuideWipe {
+    from {
+        opacity: 0;
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        opacity: 1;
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gearGuideLabel span {
+        animation: none;
+    }
+}

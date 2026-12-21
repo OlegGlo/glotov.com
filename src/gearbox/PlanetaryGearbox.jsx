@@ -1,14 +1,16 @@
-import { useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 
 import { ExtrudedPart } from './ExtrudedPart';
+import { GearGuide } from './GearGuide';
 import { GEARBOX } from './gearboxConfig';
 import { circleProfile, externalGearProfile, ringGearOpeningProfile } from './gearProfile';
+import { describeParts } from './partDescriptions';
 import { checkToothCounts, gearboxPose, planetOrbitRadius } from './planetaryKinematics';
 
 checkToothCounts(GEARBOX);
 
-// The outlines depend only on the settings, so they are worked out once.
+// Everything below depends only on the settings, so it is worked out once.
 const toothShape = { module: GEARBOX.module, pressureAngle: GEARBOX.pressureAngle, backlash: GEARBOX.backlash };
 
 const sunOutline = externalGearProfile({ teeth: GEARBOX.sunTeeth, ...toothShape });
@@ -21,27 +23,66 @@ const ringPitchRadius = (GEARBOX.module * GEARBOX.ringTeeth) / 2;
 // The bottom of the ring's gaps sits 1.25 modules outside its pitch circle.
 const ringOuterRadius = ringPitchRadius + 1.25 * GEARBOX.module + GEARBOX.ringRimThickness;
 
-const sunHoles = [circleProfile(sunPitchRadius * GEARBOX.boreRatio)];
-const planetHoles = [circleProfile(planetPitchRadius * GEARBOX.boreRatio)];
+const sunBoreRadius = sunPitchRadius * GEARBOX.boreRatio;
+const planetBoreRadius = planetPitchRadius * GEARBOX.boreRatio;
+
+const sunHoles = [circleProfile(sunBoreRadius)];
+const planetHoles = [circleProfile(planetBoreRadius)];
 const ringOutline = circleProfile(ringOuterRadius, 144);
 const ringHoles = [ringOpening];
 
 const orbitRadius = planetOrbitRadius(GEARBOX);
 const startPose = gearboxPose(GEARBOX, 0);
+const sunSpeed = (GEARBOX.inputRpm * 2 * Math.PI) / 60;
 
-// How much of the smaller side of the canvas the ring gear fills.
+const descriptions = describeParts(GEARBOX);
+
+// How much of the room it is given the ring gear fills.
 const FILL = 0.92;
+// Where a guide's text starts: above the ring, a little right of centre, clear of the gears.
+const LABEL_X = 0.18 * ringOuterRadius;
+const LABEL_Y = 1.12 * ringOuterRadius;
+// Pixels kept free between the start of the text and the right edge of the canvas, so the longest line fits.
+const LABEL_ROOM = 196;
+// Guides are drawn just in front of the gears' front faces,
+// far enough out that an arrow's tube lying in this plane clears them.
+const GUIDE_DEPTH = GEARBOX.thickness / 2 + 0.6;
+// Proportions of the guides' 3D arrows, tied to the tooth size so they suit any gear set.
+const ARROW_SIZE = {
+    tubeRadius: 0.17 * GEARBOX.module,
+    headLength: 1.3 * GEARBOX.module,
+    headRadius: 0.5 * GEARBOX.module,
+};
+// How far a guide's axis arrow reaches, measured from the plane the guides are drawn in:
+// it starts well behind the gear, passes through its hole, and ends in front of it.
+const AXIS_ARROW = {
+    back: GEARBOX.thickness + 10 * GEARBOX.module,
+    front: 9 * GEARBOX.module,
+};
+const setCentre = () => [0, 0];
 
 // The assembled set: a turning sun, planets rolling around it, and a fixed ring.
-export const PlanetaryGearbox = ({ faceColor, lineColor, lineWidth, spinning }) => {
+// Hovering a part shows a guide describing it.
+export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth, spinning, verticalMargin }) => {
 
     const sunAngle = useRef(0);
     const sun = useRef(null);
-    const planets = useRef([]);
+    // Each planet has an outer group that travels around the sun and an inner group that spins.
+    const planetPositions = useRef([]);
+    const planetSpins = useRef([]);
 
-    // The camera maps one unit to one pixel, so this scales the set to fit whatever room it has.
+    // Which part the pointer is on: 'sun', 'ring', a planet's index, or null.
+    const [hovered, setHovered] = useState(null);
+    const hoverHandlers = (part) => ({
+        onHoverStart: () => setHovered(part),
+        onHoverEnd: () => setHovered((current) => (current === part ? null : current)),
+    });
+
+    // The camera maps one unit to one pixel, so this scales the set to fit the room it has.
+    // The canvas is taller than that room by `verticalMargin` at top and bottom, for the guides' text.
     const size = useThree((state) => state.size);
-    const scale = (FILL * Math.min(size.width, size.height)) / (2 * ringOuterRadius);
+    const room = Math.min(size.width, size.height - 2 * verticalMargin);
+    const scale = (FILL * room) / (2 * ringOuterRadius);
 
     // Runs before every frame. Positions are written straight to the 3D objects,
     // which avoids re-rendering React sixty times a second.
@@ -50,38 +91,81 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, lineWidth, spinning }) 
             return;
         }
         // Cap the step so the gears do not jump after the tab has been in the background.
-        sunAngle.current += GEARBOX.sunSpeed * Math.min(delta, 0.1);
+        sunAngle.current += sunSpeed * Math.min(delta, 0.1);
 
         const pose = gearboxPose(GEARBOX, sunAngle.current);
         sun.current.rotation.z = sunAngle.current;
         pose.planets.forEach((planet, index) => {
-            const object = planets.current[index];
-            object.position.x = orbitRadius * Math.cos(planet.orbitAngle);
-            object.position.y = orbitRadius * Math.sin(planet.orbitAngle);
-            object.rotation.z = planet.rotation;
+            planetPositions.current[index].position.x = orbitRadius * Math.cos(planet.orbitAngle);
+            planetPositions.current[index].position.y = orbitRadius * Math.sin(planet.orbitAngle);
+            planetSpins.current[index].rotation.z = planet.rotation;
         });
     });
 
-    const look = { thickness: GEARBOX.thickness, faceColor, lineColor, lineWidth };
+    const look = { thickness: GEARBOX.thickness, faceColor, lineColor };
+    // The hovered part is drawn with a heavier line.
+    const lineWidthFor = (part) => (hovered === part ? lineWidth * 1.3 : lineWidth);
+
+    // On a narrow canvas the text starts further left, so it is never cut off at the right edge.
+    const labelAnchor = useMemo(() => {
+        return [Math.min(LABEL_X, (size.width / 2 - LABEL_ROOM) / scale), LABEL_Y];
+    }, [size.width, scale]);
+
+    const guideLook = { labelAnchor, lineColor, accentColor, arrowSize: ARROW_SIZE, axis: AXIS_ARROW };
 
     return (
         <group scale={scale}>
-            <ExtrudedPart outline={ringOutline} holes={ringHoles} {...look} />
+            <ExtrudedPart outline={ringOutline} holes={ringHoles} lineWidth={lineWidthFor('ring')} {...look} {...hoverHandlers('ring')} />
 
             <group ref={sun}>
-                <ExtrudedPart outline={sunOutline} holes={sunHoles} {...look} />
+                <ExtrudedPart outline={sunOutline} holes={sunHoles} lineWidth={lineWidthFor('sun')} {...look} {...hoverHandlers('sun')} />
             </group>
 
             {startPose.planets.map((planet, index) => (
                 <group
                     key={index}
-                    ref={(object) => { planets.current[index] = object; }}
+                    ref={(object) => { planetPositions.current[index] = object; }}
                     position={[orbitRadius * Math.cos(planet.orbitAngle), orbitRadius * Math.sin(planet.orbitAngle), 0]}
-                    rotation={[0, 0, planet.rotation]}
                 >
-                    <ExtrudedPart outline={planetOutline} holes={planetHoles} {...look} />
+                    <group ref={(object) => { planetSpins.current[index] = object; }} rotation={[0, 0, planet.rotation]}>
+                        <ExtrudedPart outline={planetOutline} holes={planetHoles} lineWidth={lineWidthFor(index)} {...look} {...hoverHandlers(index)} />
+                    </group>
                 </group>
             ))}
+
+            <group position={[0, 0, GUIDE_DEPTH]}>
+                {hovered === 'sun' && (
+                    <GearGuide
+                        getCentre={setCentre}
+                        pitchRadius={sunPitchRadius}
+                        edgeRadius={sunPitchRadius + GEARBOX.module}
+                        spinRadius={sunBoreRadius * 0.62}
+                        {...descriptions.sun}
+                        {...guideLook}
+                    />
+                )}
+                {hovered === 'ring' && (
+                    <GearGuide
+                        getCentre={setCentre}
+                        pitchRadius={ringPitchRadius}
+                        edgeRadius={ringOuterRadius}
+                        {...descriptions.ring}
+                        {...guideLook}
+                    />
+                )}
+                {typeof hovered === 'number' && (
+                    <GearGuide
+                        key={hovered}
+                        getCentre={() => [planetPositions.current[hovered].position.x, planetPositions.current[hovered].position.y]}
+                        pitchRadius={planetPitchRadius}
+                        edgeRadius={planetPitchRadius + GEARBOX.module}
+                        spinRadius={planetBoreRadius * 0.62}
+                        {...descriptions.planet}
+                        orbit={{ radius: orbitRadius, direction: descriptions.planet.orbit }}
+                        {...guideLook}
+                    />
+                )}
+            </group>
         </group>
     );
 };
