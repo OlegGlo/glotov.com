@@ -1,74 +1,62 @@
-
-import React from 'react';
-import './SidebarMail.css';
-
-import Snackbar from '@mui/material/Snackbar';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
-import MuiAlert from '@mui/material/Alert';
-
+import { useEffect, useState } from 'react';
 import { Reveal } from "react-awesome-reveal";
 
-const Alert = React.forwardRef(function Alert(props, ref) {
-    return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
-});
+import './Sidebars.css';
 
-export const SidebarMail = () => {
+// The numbered sections, in page order. `id` is the section element's id.
+const sections = [
+    { id: 'about', number: '01', name: 'About me' },
+    { id: 'experience', number: '02', name: 'Work Experience' },
+    { id: 'projects', number: '03', name: 'Projects' },
+];
 
-    const [open, setOpen] = React.useState(false);
+// Right rail: section index at the top, email at the bottom (click copies it).
+export const SidebarMail = ({ email, onCopyEmail }) => {
 
-    const handleClick = () => {
-        navigator.clipboard.writeText("oleg@glotov.com");
-        setOpen(true);
-    };
+    // The id of the numbered section on screen, or null on the landing page.
+    const [current, setCurrent] = useState(null);
 
-    const handleClose = (event, reason) => {
-        if (reason === 'clickaway') {
-            return;
+    useEffect(() => {
+        // The margins shrink the observed area to a line across the middle of the screen,
+        // so a section is the current one exactly while it covers that line.
+        const observer = new IntersectionObserver((entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    setCurrent(entry.target.id);
+                } else {
+                    setCurrent((id) => (id === entry.target.id ? null : id));
+                }
+            }
+        }, { rootMargin: '-50% 0px -50% 0px' });
+
+        for (const section of sections) {
+            observer.observe(document.getElementById(section.id));
         }
-
-        setOpen(false);
-    };
-
-    const action = (
-        <React.Fragment>
-            {/* <Button color="secondary" size="small" onClick={handleClose}>
-                UNDO
-            </Button> */}
-            <IconButton
-                size="small"
-                aria-label="close"
-                color="inherit"
-                onClick={handleClose}
-            >
-                <CloseIcon fontSize="small" />
-            </IconButton>
-        </React.Fragment>
-    );
+        return () => observer.disconnect();
+    }, []);
 
     return (
-        <div className='navAreaMail'>
-            <div className='mail'>
-                {/* <p className='linkMail' onClick={() => { navigator.clipboard.writeText("oleg@glotov.com"); }}> oleg@glotov.com</p> */}
+        <aside className='rail railRight'>
+            <nav className='railIndex' aria-label='Sections'>
+                {sections.map((section) => (
+                    <a
+                        href={`#${section.id}`}
+                        aria-label={section.name}
+                        aria-current={current === section.id ? 'location' : undefined}
+                        key={section.id}
+                    >
+                        {section.number}
+                    </a>
+                ))}
+            </nav>
+
+            <div className='railBottom'>
                 <Reveal from='right' duration={1000} delay={2000}>
-                    <p className='linkMail' onClick={handleClick}> oleg@glotov.com</p>
+                    <button className='railEmail' type='button' onClick={onCopyEmail} aria-label={`Copy email address ${email}`}>
+                        {email}
+                    </button>
                 </Reveal>
-                {/* <button className='linkMail' href="google.com">click</button> */}
-                <Snackbar
-                    className='snackbar'
-                    open={open}
-                    autoHideDuration={3000}
-                    onClose={handleClose}
-                    message="Email saved to clipboard"
-                    action={action}
-                    anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-                    severity="warning"
-                >
-                    <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color:"black" ,backgroundColor: "white" }}>
-                        Email copied to clipboard!
-                    </Alert>
-                </Snackbar>
             </div>
-        </div>
+        </aside>
     )
 }

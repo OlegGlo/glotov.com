@@ -1,0 +1,170 @@
+/* The Monte Carlo pricer. Lines and bars are drawn on canvas; everything written is HTML on top. */
+.pricer {
+    /* Room on the left of both plots for the price labels. */
+    --pricer-gutter: 2.4rem;
+
+    width: 100%;
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.pricerSoft {
+    color: var(--fg-soft);
+}
+
+/* A line of labels: one on the left, one on the right, wrapping when the figure is narrow. */
+.pricerRow {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1.5em;
+}
+
+.pricerHeader {
+    margin-bottom: 0.9rem;
+}
+
+/* --- Main plot --- */
+
+.pricerPlot {
+    position: relative;
+    margin-left: var(--pricer-gutter);
+    /* Scales with the screen's height, so the whole figure fits in one screen with the section heading. */
+    height: clamp(200px, 40dvh, 420px);
+}
+
+.pricerCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pricerPriceTick {
+    position: absolute;
+    right: 100%;
+    padding-right: 0.7em;
+    transform: translateY(-50%);
+    /* The letter spacing adds a gap after the last digit, which would push the label off the grid line's end. */
+    margin-right: -0.1em;
+}
+
+/* The strike: a dashed line across the plot that can be dragged up and down. */
+.pricerStrike {
+    position: absolute;
+    left: 0;
+    right: 0;
+    /* Taller than the line itself, so it is easy to grab. */
+    height: 22px;
+    transform: translateY(-50%);
+    cursor: ns-resize;
+    /* A finger on the line still scrolls the page; only the label below takes over the touch. */
+    touch-action: pan-y;
+    outline: none;
+}
+
+.pricerStrike::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    border-top: 1px dashed var(--accent);
+}
+
+.pricerStrikeTag {
+    position: absolute;
+    left: 10px;
+    bottom: calc(50% + 5px);
+    padding: 1px 6px 1px 7px;
+    border: 1px solid var(--accent);
+    background: var(--bg);
+    white-space: nowrap;
+    touch-action: none;
+    user-select: none;
+}
+
+.pricerStrike:focus-visible .pricerStrikeTag {
+    outline: 1px solid var(--fg);
+    outline-offset: 2px;
+}
+
+/* --- Axis labels under a plot --- */
+
+.pricerAxis {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    margin: 0.35rem 0 0 var(--pricer-gutter);
+}
+
+/* A label centred on a point along the axis. */
+.pricerAxisMiddle {
+    position: absolute;
+    transform: translateX(-50%);
+    white-space: nowrap;
+}
+
+.pricerAxisEnd {
+    margin-right: -0.1em;
+}
+
+/* --- Convergence plot --- */
+
+.pricerConvergenceTitle {
+    margin: 1rem 0 0.35rem var(--pricer-gutter);
+}
+
+.pricerConvergence {
+    margin-left: var(--pricer-gutter);
+    height: 64px;
+}
+
+/* --- The two prices --- */
+
+.pricerResults {
+    display: flex;
+    justify-content: space-between;
+    column-gap: 2em;
+    margin: 1.1rem 0 0 var(--pricer-gutter);
+}
+
+.pricerResults > div:last-child {
+    text-align: right;
+}
+
+.pricerResults dt {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.pricerResults dd {
+    margin: 0;
+    font-size: 1.35rem;
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.pricerError {
+    color: var(--fg-soft);
+}
+
+.pricerHint {
+    margin: 0.9rem 0 0 var(--pricer-gutter);
+}
+
+/* On a phone the two prices share a narrow line. */
+@media only screen and (max-width: 600px) {
+    .pricerResults {
+        column-gap: 1em;
+    }
+
+    .pricerResults dd {
+        font-size: 1.1rem;
+    }
+}

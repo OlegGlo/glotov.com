@@ -1,0 +1,47 @@
+/*
+ * Design tokens.
+ * The palette block below is the only place colours are defined.
+ * Everything else in the site derives from these values.
+ */
+
+:root {
+  /* Palette: cobalt paper with ice-white ink. */
+  --paper: #0c3bb9;
+  --ink: #f3f6ff;
+
+  /* The inverted section (Work Experience) swaps the two. */
+  --panel: var(--ink);
+  --on-panel: var(--paper);
+
+  /* A third colour, used sparingly: the arrows in the gearbox's hover guides and the pricer's strike line. */
+  --accent: #ff5c3a;
+
+  /* Typography. */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-text: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-prose: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Layout. */
+  /* An odd whole number of pixels, so the 1px line centred in each rail lands on the pixel grid. */
+  --rail-width: calc(round(down, clamp(52px, 6vw, 88px), 2px) + 1px);
+  --section-pad-x: clamp(20px, 4vw, 64px);
+  --section-pad-y: clamp(28px, 6vh, 56px);
+
+  /* Surface in use: sections on paper by default. */
+  --bg: var(--paper);
+  --fg: var(--ink);
+}
+
+/* A section that sits on the inverted panel colour. */
+.inverted {
+  --bg: var(--panel);
+  --fg: var(--on-panel);
+}
+
+/* Derived tones, recomputed wherever the surface changes. */
+:root,
+.inverted {
+  --fg-soft: color-mix(in srgb, var(--fg) 72%, var(--bg));
+  --rule: color-mix(in srgb, var(--fg) 26%, var(--bg));
+}

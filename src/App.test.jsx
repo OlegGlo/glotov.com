@@ -3,32 +3,52 @@ import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 import App from './App';
 
-// The Spline scene needs a GPU canvas and a network fetch, neither of which exists in jsdom.
-vi.mock('@splinetool/react-spline', () => ({
-  default: () => <div data-testid="spline-scene" />,
+// The landing page loads the 3D gearbox, but jsdom has no GPU canvas to draw it on.
+// A stand-in keeps the tests about the page itself.
+vi.mock('./gearbox/GearboxScene', () => ({
+  default: () => <div data-testid="gearbox-scene" />,
 }));
 
-test('renders the intro and every numbered section', () => {
+// The About section's pricer draws on a 2D canvas, which jsdom does not implement either.
+vi.mock('./pricer/MonteCarloPricer', () => ({
+  MonteCarloPricer: () => <div data-testid="monte-carlo-pricer" />,
+}));
+
+test('renders the intro, the numbered sections and the footer', () => {
   render(<App />);
 
   expect(screen.getByRole('heading', { name: 'Oleg Glotov' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'About me' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Work Experience' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Other projects' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /resume/i })).toHaveAttribute('href', expect.stringContaining('Oleg_Glotov_resume'));
+  expect(screen.getByText(`© ${new Date().getFullYear()} All rights reserved.`)).toBeInTheDocument();
+});
+
+test('the landing page loads the 3D gearbox', async () => {
+  render(<App />);
+
+  expect(await screen.findByTestId('gearbox-scene')).toBeInTheDocument();
+});
+
+test('the rails link to every social profile', () => {
+  render(<App />);
+
+  expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/olegglotov/');
+  expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/OlegGlo');
+  expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/oleg_glo');
 });
 
 test('selecting a work experience tab shows that job', async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  expect(screen.getByText('Quantitative Analyst - Cross Asset Derivatives @ BMO Capital Markets')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Quantitative Analyst - Cross Asset Derivatives' })).toBeInTheDocument();
 
   await user.click(screen.getByRole('tab', { name: 'TMK Group' }));
 
-  expect(screen.getByText('Summer Intern - Software and Testing Team @ TMK Group')).toBeInTheDocument();
-  expect(screen.queryByText('Quantitative Analyst - Cross Asset Derivatives @ BMO Capital Markets')).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Summer Intern - Software and Testing Team' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Quantitative Analyst - Cross Asset Derivatives' })).not.toBeInTheDocument();
+  expect(screen.getByRole('tabpanel')).toHaveAccessibleName('TMK Group');
 });
 
 test('clicking the email copies it to the clipboard and confirms', async () => {

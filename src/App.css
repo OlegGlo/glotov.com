@@ -1,82 +1,20 @@
-* {
-  /* border: 1px solid red; */
-}
-
+/* Shell: left rail, scrolling content, right rail. */
 .App {
-  /* border: 1px solid red; */
-
-  text-align: center;
-  display: inline-flex;
-  /* width: 100%; */
-
-  /* overflow: hidden; */
-  /* overscroll-behavior: contain; */
-
-  /* padding: 1px; */
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr) var(--rail-width);
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
 }
 
-.fontHelveticaNeue {
-  font-family: "Helvetica Neue", "HelveticaNeue-Light", "Helvetica Neue Light", Helvetica, Arial, "Lucida Grande", sans-serif;
-}
-
-.fontSpaceMono {
-  font-family: 'Space Mono';
-}
-
-
-.sectionNumber {
-  margin: 0;
-  display: inline;
-
-  font-family: 'Space Mono';
-
-  font-style: normal;
-  font-weight: 400;
-  font-size: 16px;
-  line-height: 24px;
-
-  color: #B5DC2A;
-}
-
-.sectionTitle {
-  color: white;
-
-  margin: 0;
-  display: inline;
-}
-
+/* The scroll container. Each section snaps to the top of it. */
 .Content {
-  /* issues with this? */
-
-  /* border: 1px solid red; */
-
-  overflow-y: scroll;
-
-  /* Type of snap */
+  height: 100dvh;
+  overflow-y: auto;
   scroll-snap-type: y mandatory;
-  /* height: 100vh; */
-
-  /* possible chrome and safari fix */
-  /* min-height: 100vh; */
-  max-height: -webkit-fill-available;
-  max-height: 100vh;
-
-  width: 100%;
-}
-
-@media only screen and (max-width: 900px) {
-  .Content {
-    scroll-snap-type: none;
-
-    /* testing */
-    min-height: 100vh;
-    /* height: -webkit-fill-available; */
-  }
-}
-
-/* Hide the scrollbar: the standard property covers Firefox and current Chrome and Safari,
-   the ::-webkit-scrollbar rule covers older Chrome and Safari. */
-.Content {
+  scroll-behavior: smooth;
+  /* Hide the scrollbar: the standard property covers Firefox and current Chrome and Safari,
+     the ::-webkit-scrollbar rule covers older Chrome and Safari. */
   scrollbar-width: none;
 }
 
@@ -84,48 +22,84 @@
   display: none;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Shared section frame. */
+.section {
+  position: relative;
+  box-sizing: border-box;
+  min-height: 100dvh;
+  padding: var(--section-pad-y) var(--section-pad-x);
   display: flex;
   flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  text-align: left;
+  scroll-snap-align: start;
+}
+
+/* Section heading: "01  ABOUT ME ----------". */
+.sectionHeader {
+  display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
-.App-link {
-  color: #61dafb;
+.sectionHeader::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--rule);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.sectionNumber {
+  color: var(--fg-soft);
+}
+
+.sectionTitle {
+  margin: 0;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+/* The part of a section below its heading, vertically centred. */
+.sectionBody {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding-top: clamp(24px, 5vh, 48px);
+}
+
+/* "Email copied" confirmation. */
+.copyAlert.MuiAlert-root {
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  border-radius: 999px;
+  padding: 2px 18px;
+  box-shadow: none;
+}
+
+/* Below this width sections are taller than the screen, so snapping is turned off. */
+@media only screen and (max-width: 900px) {
+  .Content {
+    scroll-snap-type: none;
   }
+}
 
-  to {
-    transform: rotate(360deg);
+/* On phones only the left rail is shown. */
+@media only screen and (max-width: 600px) {
+  .App {
+    grid-template-columns: var(--rail-width) minmax(0, 1fr);
   }
 }
 
-/* space-mono-regular - latin */
-@font-face {
-  font-family: 'Space Mono';
-  font-style: normal;
-  font-weight: 400;
-  src: local(''),
-       url('/fonts/space-mono-v12-latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-       url('/fonts/space-mono-v12-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+@media (prefers-reduced-motion: reduce) {
+  .Content {
+    scroll-behavior: auto;
+  }
 }

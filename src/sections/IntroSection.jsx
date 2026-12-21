@@ -1,64 +1,60 @@
+import { lazy, Suspense, useState } from 'react';
 import Button from '@mui/material/Button';
+import useMediaQuery from '@mui/material/useMediaQuery';
 import DownloadIcon from '@mui/icons-material/Download';
+import { Reveal } from "react-awesome-reveal";
+
 import './IntroSection.css'
 import resume from '../content/Oleg_Glotov_resume.pdf';
 
-import Spline from '@splinetool/react-spline';
-
-import { Reveal } from "react-awesome-reveal";
-
-const isMobile = window.innerWidth < 600;
-
-// experimental
-// import useMediaQuery from '@mui/material/useMediaQuery';
+// The 3D libraries are large, so the gearbox loads after the text has painted.
+const GearboxScene = lazy(() => import('../gearbox/GearboxScene'));
 
 export const IntroSection = () => {
 
-    // const writeup = {
-    //     intro : "I am a third-year student at McMaster university with a major in software engineering and a minor in finance. My primary interest lies within the financial technology sphere, with areas such as algorithmic trading and big data analysis."
-    // }
-
-    // for size checking
-    // const matches = useMediaQuery('(min-width:600px)');
+    // On narrow screens the gearbox is a backdrop behind the text, so it must not react to touch.
+    const sceneIsBesideText = useMediaQuery('(min-width:901px)');
+    const [sceneLoaded, setSceneLoaded] = useState(false);
 
     return (
-        <section className='introBackground'>
-            <div className='introContentSection'>
-                <div className='sectionNumber fontSpaceMono' id='myName'> Hi, my name is</div>
-                <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
-                <h2 className='introQuote fontHelveticaNeue'> Welcome to my portfolio </h2> {/* I build stuff sometimes */}
-                <p className='introWriteup'> Currently a masters student in <span className="introHighlight">financial mathematics</span> with a concentration in <span className="introHighlight">machine learning</span> at University of Chicago. </p>
+        <section className='section intro' id='intro'>
+            <div className='introText'>
+                <p className='introEyebrow'>Hi, my name is</p>
+                <h1 className='introName'>Oleg Glotov</h1>
+                <p className='introStatus'>Currently a master's student in <span className="introHighlight">financial mathematics</span> with a concentration in <span className="introHighlight">machine learning</span> at the University of Chicago.</p>
                 <Reveal from={{ opacity: 0 }} duration={3000} delay={400}>
                     <Button
-                        // onClick={refreshPage}
                         href={resume}
-                        // target="blank"
                         variant="contained"
+                        disableElevation
                         endIcon={<DownloadIcon />}
                         sx={{
-                            color: "black",
-                            backgroundColor: "yellowgreen",
-                            height: "70px",
-                            width: "200px",
-                            borderRadius: "35px",
-                            fontSize: "16px",
-                            letterSpacing: "3px",
-                            '&:hover': { backgroundColor: "white" },
-                            // position: 'absolute',
-                            // bottom:'20%',
+                            height: "56px",
+                            padding: "0 30px",
+                            borderRadius: "28px",
+                            border: "1px solid var(--fg)",
+                            color: "var(--bg)",
+                            backgroundColor: "var(--fg)",
+                            fontFamily: "var(--font-mono)",
+                            fontSize: "0.82rem",
+                            fontWeight: 500,
+                            letterSpacing: "0.2em",
+                            '&:hover': { color: "var(--fg)", backgroundColor: "transparent" },
                         }}
                     >
                         Resume
                     </Button>
                 </Reveal>
             </div>
-            {/* IntroSection.css hides this block below 600px, and the Spline renderer throws on a zero-size canvas. */}
-            {!isMobile && (
-                <div className='introSplineSection'>
-                    <Spline scene="https://prod.spline.design/kaqR3bd5tHhm-nNc/scene.splinecode" />
-                    {/* <iframe title='spline' src='https://my.spline.design/f1key-a15d8c9d39c9e6ad5aff6270a4f45ad0/' frameborder='0' width='100%' height='100%'></iframe> */}
-                </div>
-            )}
+
+            {/* Beside the text on wide screens, behind it on narrow ones: see IntroSection.css. */}
+            <div className={sceneLoaded ? 'introScene introSceneLoaded' : 'introScene'}>
+                <Suspense fallback={null}>
+                    <GearboxScene interactive={sceneIsBesideText} onReady={() => setSceneLoaded(true)} />
+                </Suspense>
+            </div>
+
+            <a className='introScrollCue' href='#about'>Scroll</a>
         </section>
     )
 }
