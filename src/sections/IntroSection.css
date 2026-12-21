@@ -43,35 +43,15 @@
     background: linear-gradient(transparent 62%, color-mix(in srgb, var(--fg) 22%, transparent) 0);
 }
 
-/*
- * The 3D scene, rendered as a duotone of the palette (see the --duo and --scene tokens in theme.css).
- * isolation keeps the blending inside this box.
- */
+/* The 3D gearbox (src/gearbox). It fades in once it has drawn its first frame. */
 .introScene {
-    position: relative;
-    isolation: isolate;
     height: min(72vh, 680px);
-    background: var(--bg);
     opacity: 0;
     transition: opacity 900ms ease;
 }
 
 .introSceneLoaded {
     opacity: 1;
-}
-
-.introScene canvas {
-    filter: var(--scene-filter);
-    mix-blend-mode: var(--scene-blend);
-}
-
-.introScene::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--scene-lift);
-    mix-blend-mode: lighten;
-    pointer-events: none;
 }
 
 .introScrollCue {

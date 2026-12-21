@@ -16,15 +16,6 @@
   /* Fill for areas that are waiting for real artwork. */
   --placeholder: #9aa0a8;
 
-  /*
-   * The 3D scene renders a near-black object on white.
-   * The filter spreads its shading across the full tonal range and inverts it, so the object is
-   * light on black, then on dark paper it is screened in, which lets the paper show through the black.
-   */
-  --scene-filter: grayscale(1) brightness(7) contrast(1.2) invert(1);
-  --scene-blend: screen;
-  --scene-lift: transparent;
-
   /* Typography. */
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
   --font-text: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;

@@ -11,11 +11,12 @@
     "@fontsource/instrument-serif": "^5.3.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
-    "@splinetool/react-spline": "^4.2.0",
-    "@splinetool/runtime": "^2.0.258",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
     "react": "^19.3.1",
     "react-awesome-reveal": "^5.0.0",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "three": "^0.182.0"
   },
   "scripts": {
     "build": "vite build",

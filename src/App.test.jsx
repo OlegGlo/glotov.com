@@ -3,9 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 import App from './App';
 
-// The Spline scene needs a GPU canvas and a network fetch, neither of which exists in jsdom.
-vi.mock('@splinetool/react-spline', () => ({
-  default: () => <div data-testid="spline-scene" />,
+// jsdom reports a 1024px wide screen, so the landing page loads the 3D gearbox,
+// but jsdom has no GPU canvas to draw it on. A stand-in keeps the tests about the page itself.
+vi.mock('./gearbox/GearboxScene', () => ({
+  default: () => <div data-testid="gearbox-scene" />,
 }));
 
 test('renders the intro, the numbered sections and the footer', () => {
@@ -16,6 +17,12 @@ test('renders the intro, the numbered sections and the footer', () => {
   expect(screen.getByRole('heading', { name: 'Work Experience' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /resume/i })).toHaveAttribute('href', expect.stringContaining('Oleg_Glotov_resume'));
   expect(screen.getByText(`© ${new Date().getFullYear()} All rights reserved.`)).toBeInTheDocument();
+});
+
+test('the landing page loads the 3D gearbox on a wide screen', async () => {
+  render(<App />);
+
+  expect(await screen.findByTestId('gearbox-scene')).toBeInTheDocument();
 });
 
 test('the rails link to every social profile', () => {

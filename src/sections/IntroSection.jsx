@@ -7,22 +7,14 @@ import { Reveal } from "react-awesome-reveal";
 import './IntroSection.css'
 import resume from '../content/Oleg_Glotov_resume.pdf';
 
-// The Spline runtime is large, so it loads after the text has painted.
-const Spline = lazy(() => import('@splinetool/react-spline'));
-
-const SCENE_URL = "https://prod.spline.design/kaqR3bd5tHhm-nNc/scene.splinecode";
+// The 3D libraries are large, so the gearbox loads after the text has painted.
+const GearboxScene = lazy(() => import('../gearbox/GearboxScene'));
 
 export const IntroSection = () => {
 
-    // IntroSection.css gives the scene no room below 900px, and the Spline renderer throws on a zero-size canvas.
+    // IntroSection.css gives the scene no room below 900px, so it is not loaded there at all.
     const hasRoomForScene = useMediaQuery('(min-width:901px)');
     const [sceneLoaded, setSceneLoaded] = useState(false);
-
-    const handleSceneLoad = (spline) => {
-        // The duotone treatment in IntroSection.css expects a dark object on a white background.
-        spline.setBackgroundColor('#ffffff');
-        setSceneLoaded(true);
-    };
 
     return (
         <section className='section intro' id='intro'>
@@ -58,7 +50,7 @@ export const IntroSection = () => {
             {hasRoomForScene && (
                 <div className={sceneLoaded ? 'introScene introSceneLoaded' : 'introScene'}>
                     <Suspense fallback={null}>
-                        <Spline scene={SCENE_URL} onLoad={handleSceneLoad} />
+                        <GearboxScene onReady={() => setSceneLoaded(true)} />
                     </Suspense>
                 </div>
             )}
