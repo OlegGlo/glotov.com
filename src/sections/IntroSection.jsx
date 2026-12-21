@@ -28,7 +28,7 @@ export const IntroSection = () => {
                 <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
                 <h2 className='introQuote fontHelveticaNeue'> Welcome to my portfolio </h2> {/* I build stuff sometimes */}
                 <p className='introWriteup'> Currently a masters student in <span className="introHighlight">financial mathematics</span> with a concentration in <span className="introHighlight">machine learning</span> at University of Chicago. </p>
-                <Reveal from={{ opacity: 0 }} duration={1000} delay={400}>
+                <Reveal from={{ opacity: 0 }} duration={3000} delay={400}>
                     <Button
                         // onClick={refreshPage}
                         href={resume}
