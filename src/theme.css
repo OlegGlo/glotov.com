@@ -5,9 +5,9 @@
  */
 
 :root {
-  /* Palette: cream paper with indigo ink. */
-  --paper: #eee8d5;
-  --ink: #24348f;
+  /* Palette: cobalt paper with ice-white ink. */
+  --paper: #0c3bb9;
+  --ink: #f3f6ff;
 
   /* The inverted section (Work Experience) swaps the two. */
   --panel: var(--ink);
@@ -17,17 +17,17 @@
    * Duotone treatment shared by the portrait and the 3D scene:
    * a greyscale source has its lights mapped to --duo-light and its darks to --duo-dark.
    */
-  --duo-light: var(--paper);
-  --duo-dark: var(--ink);
+  --duo-light: var(--ink);
+  --duo-dark: var(--paper);
 
   /*
    * The 3D scene renders a near-black object on white.
-   * The filter spreads its shading across the full tonal range, then on light paper it is
-   * multiplied in and its blacks lifted to ink.
+   * The filter spreads its shading across the full tonal range and inverts it, so the object is
+   * light on black, then on dark paper it is screened in, which lets the paper show through the black.
    */
-  --scene-filter: grayscale(1) brightness(7) contrast(1.2);
-  --scene-blend: multiply;
-  --scene-lift: var(--ink);
+  --scene-filter: grayscale(1) brightness(7) contrast(1.2) invert(1);
+  --scene-blend: screen;
+  --scene-lift: transparent;
 
   /* Typography. */
   --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
