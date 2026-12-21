@@ -303,7 +303,7 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobs[key]["workdone"].map((key, i) => (
-                                            <Reveal from={{ opacity: 0, x: "-100%" }} duration={1000} delay={100+i*150} key={i}>
+                                            <Reveal from={{ opacity: 0, x: "-100%" }} duration={1200} delay={100+i*150} key={i}>
                                                 <li>{key}</li>
                                             </Reveal>
                                         ))}
