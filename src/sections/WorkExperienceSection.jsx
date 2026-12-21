@@ -6,9 +6,11 @@ import { Reveal } from "react-awesome-reveal";
 
 import './WorkExperienceSection.css'
 
+// `short` is the employer's name in the narrow-screen tab row, where the full names do not fit side by side.
 const jobs = [
     {
         company: "BMO Capital Markets",
+        short: "BMO",
         role: "Quantitative Analyst - Cross Asset Derivatives",
         time: "December 2023 – August 2024",
         workdone: [
@@ -20,6 +22,7 @@ const jobs = [
     },
     {
         company: "TMK Group",
+        short: "TMK",
         role: "Summer Intern - Software and Testing Team",
         time: "June 2022 – August 2022",
         workdone: [
@@ -30,6 +33,7 @@ const jobs = [
     },
     {
         company: "Sberbank CIB",
+        short: "Sberbank",
         role: "Data Science Intern",
         time: "June 2021 – August 2021",
         workdone: [
@@ -40,11 +44,66 @@ const jobs = [
     },
 ];
 
+const tabText = {
+    fontFamily: 'var(--font-mono)',
+    fontSize: '0.78rem',
+    letterSpacing: '0.12em',
+    textAlign: 'left',
+    whiteSpace: 'nowrap',
+};
+
+// On wide screens the employers are a list down the side, with a marker on the selected one.
+const wideTabs = {
+    borderLeft: '1px solid var(--rule)',
+    '& .MuiTab-root': {
+        ...tabText,
+        alignItems: 'flex-start',
+        minHeight: '52px',
+        padding: '12px 20px',
+        opacity: 0.6,
+        transition: 'opacity 0.3s',
+    },
+    '& .MuiTab-root:hover, & .MuiTab-root.Mui-selected': {
+        opacity: 1,
+    },
+};
+
+// On narrow screens the same list is turned on its side: a row of names on a hairline,
+// with a marker under the selected one. The row wraps if it ever runs out of width,
+// so no employer is off screen and nothing needs sliding sideways.
+const narrowTabs = {
+    '& .MuiTabs-list': {
+        flexWrap: 'wrap',
+        columnGap: '28px',
+        borderBottom: '1px solid var(--rule)',
+    },
+    '& .MuiTab-root': {
+        ...tabText,
+        minWidth: 0,
+        minHeight: '44px',
+        padding: 0,
+        // The marker sits on top of the hairline under the row.
+        marginBottom: '-1px',
+        borderBottom: '2px solid transparent',
+        opacity: 0.6,
+        transition: 'opacity 0.3s, border-color 0.3s',
+    },
+    '& .MuiTab-root.Mui-selected': {
+        borderBottomColor: 'var(--fg)',
+        opacity: 1,
+    },
+};
+
+// The marker MUI draws beside the selected tab. It goes on the right by default; this design has it on the left.
+// MUI's marker cannot follow a row that wraps, so the narrow row draws its own as a border on the selected tab.
+const wideIndicator = { backgroundColor: 'var(--fg)', left: 0, right: 'auto' };
+const narrowIndicator = { display: 'none' };
+
 export const WorkExperienceSection = () => {
 
     const [selected, setSelected] = useState(0);
 
-    // The company tabs run down the side on wide screens and across the top on narrow ones.
+    // The employer tabs run down the side on wide screens and sit above the job on narrow ones.
     const isWide = useMediaQuery('(min-width:901px)');
 
     const handleChange = (event, newValue) => {
@@ -63,45 +122,18 @@ export const WorkExperienceSection = () => {
                     <Tabs
                         aria-label="Employers"
                         orientation={isWide ? "vertical" : "horizontal"}
-                        variant="scrollable"
+                        variant={isWide ? "scrollable" : "standard"}
                         scrollButtons={false}
                         value={selected}
                         onChange={handleChange}
                         textColor="inherit"
-                        slotProps={{
-                            indicator: {
-                                sx: {
-                                    backgroundColor: 'var(--fg)',
-                                    // On vertical tabs MUI puts the indicator on the right, this design has it on the left.
-                                    left: isWide ? 0 : undefined,
-                                    right: isWide ? 'auto' : undefined,
-                                },
-                            },
-                        }}
-                        sx={{
-                            borderLeft: isWide ? '1px solid var(--rule)' : 'none',
-                            borderBottom: isWide ? 'none' : '1px solid var(--rule)',
-                            '& .MuiTab-root': {
-                                alignItems: 'flex-start',
-                                minHeight: '52px',
-                                padding: isWide ? '12px 20px' : '12px 16px 12px 0',
-                                marginRight: isWide ? 0 : '12px',
-                                fontFamily: 'var(--font-mono)',
-                                fontSize: '0.78rem',
-                                letterSpacing: '0.12em',
-                                textAlign: 'left',
-                                whiteSpace: 'nowrap',
-                                opacity: 0.6,
-                                transition: 'opacity 0.3s',
-                            },
-                            '& .MuiTab-root:hover, & .MuiTab-root.Mui-selected': {
-                                opacity: 1,
-                            },
-                        }}
+                        slotProps={{ indicator: { sx: isWide ? wideIndicator : narrowIndicator } }}
+                        sx={isWide ? wideTabs : narrowTabs}
                     >
                         {jobs.map((job, i) => (
                             <Tab
-                                label={job.company}
+                                label={isWide ? job.company : job.short}
+                                aria-label={job.company}
                                 id={`job-tab-${i}`}
                                 aria-controls={`job-panel-${i}`}
                                 key={job.company}

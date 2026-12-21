@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { expect, test, vi } from 'vitest';
 import App from './App';
 
-// jsdom reports a 1024px wide screen, so the landing page loads the 3D gearbox,
-// but jsdom has no GPU canvas to draw it on. A stand-in keeps the tests about the page itself.
+// The landing page loads the 3D gearbox, but jsdom has no GPU canvas to draw it on.
+// A stand-in keeps the tests about the page itself.
 vi.mock('./gearbox/GearboxScene', () => ({
   default: () => <div data-testid="gearbox-scene" />,
 }));
@@ -24,7 +24,7 @@ test('renders the intro, the numbered sections and the footer', () => {
   expect(screen.getByText(`© ${new Date().getFullYear()} All rights reserved.`)).toBeInTheDocument();
 });
 
-test('the landing page loads the 3D gearbox on a wide screen', async () => {
+test('the landing page loads the 3D gearbox', async () => {
   render(<App />);
 
   expect(await screen.findByTestId('gearbox-scene')).toBeInTheDocument();

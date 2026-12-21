@@ -12,8 +12,8 @@ const GearboxScene = lazy(() => import('../gearbox/GearboxScene'));
 
 export const IntroSection = () => {
 
-    // IntroSection.css gives the scene no room below 900px, so it is not loaded there at all.
-    const hasRoomForScene = useMediaQuery('(min-width:901px)');
+    // On narrow screens the gearbox is a backdrop behind the text, so it must not react to touch.
+    const sceneIsBesideText = useMediaQuery('(min-width:901px)');
     const [sceneLoaded, setSceneLoaded] = useState(false);
 
     return (
@@ -47,13 +47,12 @@ export const IntroSection = () => {
                 </Reveal>
             </div>
 
-            {hasRoomForScene && (
-                <div className={sceneLoaded ? 'introScene introSceneLoaded' : 'introScene'}>
-                    <Suspense fallback={null}>
-                        <GearboxScene onReady={() => setSceneLoaded(true)} />
-                    </Suspense>
-                </div>
-            )}
+            {/* Beside the text on wide screens, behind it on narrow ones: see IntroSection.css. */}
+            <div className={sceneLoaded ? 'introScene introSceneLoaded' : 'introScene'}>
+                <Suspense fallback={null}>
+                    <GearboxScene interactive={sceneIsBesideText} onReady={() => setSceneLoaded(true)} />
+                </Suspense>
+            </div>
 
             <a className='introScrollCue' href='#about'>Scroll</a>
         </section>

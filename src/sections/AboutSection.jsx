@@ -1,10 +1,14 @@
 import './AboutSection.css';
 
+import useMediaQuery from '@mui/material/useMediaQuery';
 import { Reveal } from "react-awesome-reveal";
 
 import { MonteCarloPricer } from '../pricer/MonteCarloPricer';
 
 export const AboutSection = () => {
+
+    // The pricer needs more width than a phone has, so it is not loaded there at all.
+    const hasRoomForPricer = useMediaQuery('(min-width:601px)');
 
     const writeup = {
         first: "I'm a software engineer turned quant. I like problems where both the code and the model have to be right: trading signals, pricing models, and the infrastructure underneath them.",
@@ -27,11 +31,13 @@ export const AboutSection = () => {
             </header>
 
             <div className='sectionBody aboutBody'>
-                <div className='aboutGraphic'>
-                    <Reveal duration={1500} from={{ opacity: 0 }}>
-                        <MonteCarloPricer />
-                    </Reveal>
-                </div>
+                {hasRoomForPricer && (
+                    <div className='aboutGraphic'>
+                        <Reveal duration={1500} from={{ opacity: 0 }}>
+                            <MonteCarloPricer />
+                        </Reveal>
+                    </div>
+                )}
 
                 <div className='aboutText'>
                     <Reveal duration={1500} from={{ opacity: 0, y: "100%" }}>

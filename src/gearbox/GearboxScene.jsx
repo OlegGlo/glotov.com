@@ -27,8 +27,10 @@ const RETURN_TO_REST = false;
 const VERTICAL_MARGIN = 90;
 
 // The 3D planetary gearbox, sized to fill its parent element.
+// With `interactive` off it is only a picture: it cannot be dragged, parts show no guides,
+// and the pointer or a finger passes through to whatever is behind it.
 // This is the only file in src/gearbox that the rest of the site imports.
-export default function GearboxScene({ onReady }) {
+export default function GearboxScene({ onReady, interactive = true }) {
 
     const [colors] = useState(() => ({ face: readToken('--bg'), line: readToken('--fg'), accent: readToken('--accent') }));
 
@@ -54,9 +56,10 @@ export default function GearboxScene({ onReady }) {
                     frameloop={inView ? 'always' : 'never'}
                     camera={{ position: [0, 0, 2000], near: 1, far: 4000 }}
                     onCreated={onReady}
+                    style={{ pointerEvents: interactive ? 'auto' : 'none' }}
                 >
                     {/* Drag anywhere on the canvas to turn the set, it eases back when released. */}
-                    <PresentationControls global snap={RETURN_TO_REST} rotation={RESTING_ROTATION} polar={TILT_LIMITS} azimuth={TURN_LIMITS} speed={DRAG_SPEED}>
+                    <PresentationControls enabled={interactive} global snap={RETURN_TO_REST} rotation={RESTING_ROTATION} polar={TILT_LIMITS} azimuth={TURN_LIMITS} speed={DRAG_SPEED}>
                         <PlanetaryGearbox
                             faceColor={colors.face}
                             lineColor={colors.line}

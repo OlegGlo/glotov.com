@@ -87,12 +87,35 @@
     transform: scaleX(1.5);
 }
 
+/* On narrow screens there is no room beside the text, so the gearbox becomes a backdrop:
+   large, faint, set low on the right, behind the text. IntroSection.jsx switches its interaction off. */
 @media only screen and (max-width: 900px) {
     .intro {
         grid-template-columns: minmax(0, 1fr);
+        /* Clips the part of the gearbox that runs off the edge. */
+        overflow: hidden;
     }
 
+    /* The right rail is still shown at this width, so the gearbox stops at the section's right edge
+       and only runs off the bottom. */
     .introScene {
-        display: none;
+        position: absolute;
+        right: -3%;
+        bottom: -3.5%;
+        width: min(88%, 80dvh);
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .introSceneLoaded {
+        opacity: 0.32;
+    }
+}
+
+/* On phones the section reaches the edge of the screen, so the gearbox is larger and runs off the right as well. */
+@media only screen and (max-width: 600px) {
+    .introScene {
+        right: -45%;
+        width: min(130%, 80dvh);
     }
 }
