@@ -7,7 +7,7 @@ import IconButton from '@mui/material/IconButton';
 import CloseIcon from '@mui/icons-material/Close';
 import MuiAlert from '@mui/material/Alert';
 
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 const Alert = React.forwardRef(function Alert(props, ref) {
     return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
@@ -50,9 +50,9 @@ export const SidebarMail = () => {
         <div className='navAreaMail'>
             <div className='mail'>
                 {/* <p className='linkMail' onClick={() => { navigator.clipboard.writeText("oleg@glotov.com"); }}> oleg@glotov.com</p> */}
-                <Fade direction='right' delay={2000}>
+                <Reveal from='right' delay={2000}>
                     <p className='linkMail' onClick={handleClick}> oleg@glotov.com</p>
-                </Fade>
+                </Reveal>
                 {/* <button className='linkMail' href="google.com">click</button> */}
                 <Snackbar
                     className='snackbar'

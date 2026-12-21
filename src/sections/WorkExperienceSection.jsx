@@ -2,13 +2,12 @@
 import React from 'react';
 import './WorkExperienceSection.css'
 
-import PropTypes from 'prop-types';
 import Tabs from '@mui/material/Tabs';
 import Tab from '@mui/material/Tab';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 //styling
 // import { makeStyles } from '@mui/styles/makeStyles';
@@ -37,11 +36,6 @@ function TabPanel(props) {
         </div>
     );
 }
-TabPanel.propTypes = {
-    children: PropTypes.node,
-    index: PropTypes.number.isRequired,
-    value: PropTypes.number.isRequired,
-};
 //another pre-made helper
 // function a11yProps(index) {
 //     return {
@@ -178,10 +172,11 @@ export const WorkExperienceSection = () => {
                             <Tabs
     
                                 // style={{minWidth:"160px"}}
-                                TabIndicatorProps={{
-                                    sx: {
-                                        backgroundColor: 'black',
-                                        // height: 80,
+                                slotProps={{
+                                    indicator: {
+                                        sx: {
+                                            backgroundColor: 'black',
+                                        },
                                     },
                                 }}
     
@@ -223,9 +218,9 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobsMobile[key]["workdone"].map((key, i) => (
-                                            <Fade direction='up' delay={100+i*100}>
-                                                <li key={i}>{key}</li>
-                                            </Fade>
+                                            <Reveal from='bottom' delay={100+i*100} key={i}>
+                                                <li>{key}</li>
+                                            </Reveal>
                                         ))}
                                     </ul>
                                 </TabPanel>
@@ -264,10 +259,11 @@ export const WorkExperienceSection = () => {
                             <Tabs
     
                                 // style={{minWidth:"160px"}}
-                                TabIndicatorProps={{
-                                    sx: {
-                                        backgroundColor: 'black',
-                                        // height: 80,
+                                slotProps={{
+                                    indicator: {
+                                        sx: {
+                                            backgroundColor: 'black',
+                                        },
                                     },
                                 }}
     
@@ -307,9 +303,9 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobs[key]["workdone"].map((key, i) => (
-                                            <Fade direction='left' delay={100+i*150}>
-                                                <li key={i}>{key}</li>
-                                            </Fade>
+                                            <Reveal from='left' delay={100+i*150} key={i}>
+                                                <li>{key}</li>
+                                            </Reveal>
                                         ))}
                                     </ul>
                                 </TabPanel>

@@ -1,9 +1,6 @@
-
-import React from 'react';
-
 import './MainProjects.css'
 
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 import GitHubIcon from '@mui/icons-material/GitHub';
 import Button from '@mui/material/Button';
@@ -99,9 +96,9 @@ export const MainProjects = () => {
                     <div className='mainProjectsFocusGrid'>
                         {Object.keys(mainProjects).map((key, i) => (
                             
-                            <Fade direction='up' delay={100+i*250} triggerOnce={false}>
+                            <Reveal from='bottom' delay={100+i*250} key={i}>
                             
-                            <div className='mainProjectsItem' key={i}>
+                            <div className='mainProjectsItem'>
                                 <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")"}}></div>
                                 {/* <div className='mainProjectsImage1' style={{ background: "rgba(10,10,10,1)"}}></div> */}
                                 <div className="mainProjectsOverlay">
@@ -139,7 +136,7 @@ export const MainProjects = () => {
                                 </div>
                             </div>
     
-                            </Fade>
+                            </Reveal>
                         ))}
                     </div>
                 </div>

@@ -1,5 +1,3 @@
-
-import React from 'react';
 import Button from '@mui/material/Button';
 import DownloadIcon from '@mui/icons-material/Download';
 import './IntroSection.css'
@@ -7,7 +5,7 @@ import resume from '../content/Oleg_Glotov_resume.pdf';
 
 import Spline from '@splinetool/react-spline';
 
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 const isMobile = window.innerWidth < 600;
 
@@ -30,7 +28,7 @@ export const IntroSection = () => {
                 <h1 className='introName fontHelveticaNeue'> Oleg Glotov </h1>
                 <h2 className='introQuote fontHelveticaNeue'> Welcome to my portfolio </h2> {/* I build stuff sometimes */}
                 <p className='introWriteup'> Currently a masters student in <span className="introHighlight">financial mathematics</span> with a concentration in <span className="introHighlight">machine learning</span> at University of Chicago. </p>
-                <Fade delay={(isMobile) ? 400 : 400} triggerOnce={true}>
+                <Reveal from={{ opacity: 0 }} delay={400}>
                     <Button
                         // onClick={refreshPage}
                         href={resume}
@@ -52,12 +50,15 @@ export const IntroSection = () => {
                     >
                         Resume
                     </Button>
-                </Fade>
+                </Reveal>
             </div>
-            <div className='introSplineSection'>
-                <Spline scene="https://prod.spline.design/kaqR3bd5tHhm-nNc/scene.splinecode" />
-                {/* <iframe title='spline' src='https://my.spline.design/f1key-a15d8c9d39c9e6ad5aff6270a4f45ad0/' frameborder='0' width='100%' height='100%'></iframe> */}
-            </div>
+            {/* IntroSection.css hides this block below 600px, and the Spline renderer throws on a zero-size canvas. */}
+            {!isMobile && (
+                <div className='introSplineSection'>
+                    <Spline scene="https://prod.spline.design/kaqR3bd5tHhm-nNc/scene.splinecode" />
+                    {/* <iframe title='spline' src='https://my.spline.design/f1key-a15d8c9d39c9e6ad5aff6270a4f45ad0/' frameborder='0' width='100%' height='100%'></iframe> */}
+                </div>
+            )}
         </section>
     )
 }

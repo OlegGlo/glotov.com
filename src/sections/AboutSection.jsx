@@ -1,10 +1,8 @@
-
-import React from 'react';
 import me from '../content/me.png';
 import './AboutSection.css';
 
 // animation package
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 export const AboutSection = () => {
 
@@ -30,26 +28,26 @@ export const AboutSection = () => {
                 </div>
 
                 <div className='aboutSectionMainText'>
-                    <Fade direction='up' triggerOnce={false}>
+                    <Reveal from='bottom'>
                         <div>
                             <p>{writeup["first"]}</p>
                             <p>{writeup["second"]}</p>
                         </div>
-                    </Fade>
+                    </Reveal>
                     <div className='aboutSectionSkills'>
                         <ul className="tech-stack">
                             {writeup["stack"].map(function (tech, i) {
                                 return (
-                                    <Fade direction='up' cascade delay={500+i*250} triggerOnce={false}>
-                                        <li key={i}>{tech}</li>
-                                    </Fade>
+                                    <Reveal from='bottom' delay={500+i*250} key={i}>
+                                        <li>{tech}</li>
+                                    </Reveal>
                                 );
                             })}
                         </ul>
                     </div>
-                    <Fade direction='up' triggerOnce={false}>
+                    <Reveal from='bottom'>
                         <p>{writeup["third"]}</p>
-                    </Fade>
+                    </Reveal>
                 </div>
 
             </div>
