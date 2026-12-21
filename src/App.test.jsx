@@ -9,6 +9,11 @@ vi.mock('./gearbox/GearboxScene', () => ({
   default: () => <div data-testid="gearbox-scene" />,
 }));
 
+// The About section's pricer draws on a 2D canvas, which jsdom does not implement either.
+vi.mock('./pricer/MonteCarloPricer', () => ({
+  MonteCarloPricer: () => <div data-testid="monte-carlo-pricer" />,
+}));
+
 test('renders the intro, the numbered sections and the footer', () => {
   render(<App />);
 

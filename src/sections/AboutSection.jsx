@@ -2,10 +2,12 @@ import './AboutSection.css';
 
 import { Reveal } from "react-awesome-reveal";
 
+import { MonteCarloPricer } from '../pricer/MonteCarloPricer';
+
 export const AboutSection = () => {
 
     const writeup = {
-        first: "My passion lies in blending technology with financial markets, particularly in algorithmic trading and quantitative finance. Drawing on my academic background and hands-on project experience, I'm constantly seeking new opportunities to broaden my expertise in these areas.",
+        first: "I'm a software engineer turned quant. I like problems where both the code and the model have to be right: trading signals, pricing models, and the infrastructure underneath them.",
         second: "Some technologies I've been working with:",
         stack: [
             "Python",
@@ -14,7 +16,7 @@ export const AboutSection = () => {
             "R",
             "Julia",
             "GO",],
-        third: "Outside of work, I enjoy tackling personal projects (like the ones featured below) and connecting with others who share my interests in technology, data science, and finance.",
+        third: "Outside of work, I build side projects like the ones below and am always up for a conversation about markets, data, and technology.",
     }
 
     return (
@@ -25,15 +27,21 @@ export const AboutSection = () => {
             </header>
 
             <div className='sectionBody aboutBody'>
-                {/* Placeholder for a graphic that will be added later. */}
-                <div className='aboutGraphic' aria-hidden='true' />
+                <div className='aboutGraphic'>
+                    <Reveal duration={1500} from={{ opacity: 0 }}>
+                        <MonteCarloPricer />
+                    </Reveal>
+                </div>
 
                 <div className='aboutText'>
                     <Reveal duration={1500} from={{ opacity: 0, y: "100%" }}>
                         <p>{writeup["first"]}</p>
                     </Reveal>
 
-                    <p>{writeup["second"]}</p>
+                    <Reveal duration={1500} from={{ opacity: 0, y: "350%" }}>
+                        <p>{writeup["second"]}</p>
+                    </Reveal>
+
                     <ul className="aboutStack">
                         {writeup["stack"].map(function (tech, i) {
                             return (

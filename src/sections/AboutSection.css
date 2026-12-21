@@ -1,15 +1,13 @@
 .aboutBody {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
     column-gap: clamp(32px, 6vw, 96px);
 }
 
-/* Placeholder for a graphic that will be added later. */
+/* The Monte Carlo pricer (src/pricer), which fills the width it is given. */
 .aboutGraphic {
-    width: min(100%, 420px);
-    aspect-ratio: 1;
-    background: var(--placeholder);
+    width: min(100%, 700px);
 }
 
 .aboutText {
@@ -56,6 +54,6 @@
     }
 
     .aboutGraphic {
-        width: min(100%, 320px);
+        width: min(100%, 560px);
     }
 }

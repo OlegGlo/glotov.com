@@ -13,7 +13,7 @@
   --panel: var(--ink);
   --on-panel: var(--paper);
 
-  /* A third colour, used sparingly for the arrows in the gearbox's hover guides. */
+  /* A third colour, used sparingly: the arrows in the gearbox's hover guides and the pricer's strike line. */
   --accent: #ff5c3a;
 
   /* Fill for areas that are waiting for real artwork. */
