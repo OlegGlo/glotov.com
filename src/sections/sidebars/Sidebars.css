@@ -77,13 +77,34 @@
 }
 
 .railIndex a {
+    position: relative;
     text-decoration: none;
     color: var(--fg-soft);
     transition: color 0.3s;
 }
 
-.railIndex a:hover {
+.railIndex a:hover,
+.railIndex a[aria-current] {
     color: var(--fg);
+}
+
+/* The section on screen is marked with a short line under its number, which draws in from the left. */
+.railIndex a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    /* The letter spacing leaves a gap after the last digit, which the line should not cover. */
+    right: 0.1em;
+    bottom: -5px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+}
+
+.railIndex a[aria-current]::after {
+    transform: scaleX(1);
 }
 
 @media only screen and (max-width: 600px) {
