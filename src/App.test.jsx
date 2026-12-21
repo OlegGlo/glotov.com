@@ -42,12 +42,12 @@ test('selecting a work experience tab shows that job', async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  expect(screen.getByRole('heading', { name: 'Quantitative Analyst - Cross Asset Derivatives' })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Quantitative Researcher' })).toBeInTheDocument();
 
   await user.click(screen.getByRole('tab', { name: 'TMK Group' }));
 
   expect(screen.getByRole('heading', { name: 'Summer Intern - Software and Testing Team' })).toBeInTheDocument();
-  expect(screen.queryByRole('heading', { name: 'Quantitative Analyst - Cross Asset Derivatives' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Quantitative Researcher' })).not.toBeInTheDocument();
   expect(screen.getByRole('tabpanel')).toHaveAccessibleName('TMK Group');
 });
 

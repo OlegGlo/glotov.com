@@ -9,22 +9,52 @@ import './WorkExperienceSection.css'
 // `short` is the employer's name in the narrow-screen tab row, where the full names do not fit side by side.
 const jobs = [
     {
+        company: "Bank of America",
+        short: "BofA",
+        role: "Quantitative Researcher",
+        time: "June 2026 - August 2026",
+        workdone: [
+            "Constructed and evaluated FX carry portfolios for the Corporate Treasury / Global Funding desk across 27 G10 and emerging market currencies using 19 years of Bloomberg FX, interest-rate, and macro data",
+            "Estimated UIP deviations via pooled Fama regressions on 6,700+ currency-months using a co-developed Python engine for portfolio construction, cost modeling, and risk attribution",
+        ],
+    },
+    {
+        company: "PayPal",
+        short: "PayPal",
+        role: "Quantitative Researcher",
+        time: "March 2026 - May 2026",
+        workdone: [
+            "Pretrained a self-supervised transformer foundation model on 24M+ transaction sequences to learn general-purpose user representations transferable to downstream fraud and credit risk tasks",
+            "Designed a structured multi-token encoding scheme that reduced vocabulary from 474K to 6K tokens and cut held-out UNK rate from 64.8% to 3.0%, improving generalization to unseen merchants and ZIP codes",
+        ],
+    },
+    {
+        company: "Numerati Partners",
+        short: "Numerati",
+        role: "Quantitative Analyst",
+        time: "October 2025 - January 2026",
+        workdone: [
+            "Built an end-to-end pipeline to estimate plant-level emissions intensity signals from IR/hyperspectral satellite observations",
+            "Calibrated a 3-factor clean spread option model via Bayesian regression for a planned paper with UChicago faculty and JPL",
+            "Processed 0.2 TB of IR/visual/hyperspectral observations across 600 generators and an 8-year span",
+        ],
+    },
+    {
         company: "BMO Capital Markets",
         short: "BMO",
         role: "Quantitative Analyst - Cross Asset Derivatives",
-        time: "December 2023 – August 2024",
+        time: "December 2023 - August 2024",
         workdone: [
-            "Implemented and deployed a full-stack Performance Attribution Analysis application utilizing PostgreSQL, Flask (Python), and React.js used by Canadian and US based teams",
-            "Produced daily sensitivity reports for existing product baskets to assess their sensitivity to multiple market shock scenarios",
-            "Improved and automated the quarterly production of a comprehensive report on option risk hedges' performance using VBA",
-            "Contributed to the design of new database pipelines and clustering methods, optimizing data processing for trading floor teams, resulting in a 40% improvement in average query speed",
+            "Modernized Performance Attribution Analysis (PAA) for cross-asset derivatives by adding a Python precomputation layer and an interactive dashboard; improved PM workflow by enabling custom rollups and scenario slices across CA/US books",
+            "Produced daily sensitivity reports with C# to evaluate existing product baskets' exposure to multiple market shock scenarios",
+            "Optimized a data pipeline bottleneck feeding pricing and calibration workflows on the cross-asset desk, improving query speed by 20%",
         ],
     },
     {
         company: "TMK Group",
         short: "TMK",
         role: "Summer Intern - Software and Testing Team",
-        time: "June 2022 – August 2022",
+        time: "June 2022 - August 2022",
         workdone: [
             "Optimized Python simulation scripts resulting in a 10% decrease in computation time while allowing better interactivity for the engineering and design teams during all testing phases",
             "Remodelled oil and natural gas pipeline threaded connections in the Abaqus FEA to allow for more efficient stress testing simulations",
@@ -35,7 +65,7 @@ const jobs = [
         company: "Sberbank CIB",
         short: "Sberbank",
         role: "Data Science Intern",
-        time: "June 2021 – August 2021",
+        time: "June 2021 - August 2021",
         workdone: [
             "Built credit risk models using logistic regression, random forest, and XGBoost to improve default prediction accuracy",
             "Developed a Python package for data cleaning interpretation, streamlining data preprocessing and enhancing analysis efficiency",
@@ -68,22 +98,24 @@ const wideTabs = {
     },
 };
 
-// On narrow screens the same list is turned on its side: a row of names on a hairline,
-// with a marker under the selected one. The row wraps if it ever runs out of width,
+// On narrow screens the same list is turned on its side: rows of names, each row on a hairline,
+// with a marker under the selected one. The names wrap onto a second row when they run out of width,
 // so no employer is off screen and nothing needs sliding sideways.
+const NARROW_ROW_HEIGHT = 44;
+
 const narrowTabs = {
     '& .MuiTabs-list': {
         flexWrap: 'wrap',
         columnGap: '28px',
-        borderBottom: '1px solid var(--rule)',
+        // One hairline along the bottom of every row. A border would only go under the last row.
+        backgroundImage: `repeating-linear-gradient(to bottom, transparent 0 ${NARROW_ROW_HEIGHT - 1}px, var(--rule) ${NARROW_ROW_HEIGHT - 1}px ${NARROW_ROW_HEIGHT}px)`,
     },
     '& .MuiTab-root': {
         ...tabText,
         minWidth: 0,
-        minHeight: '44px',
+        minHeight: `${NARROW_ROW_HEIGHT}px`,
         padding: 0,
-        // The marker sits on top of the hairline under the row.
-        marginBottom: '-1px',
+        // The marker covers the hairline under its row.
         borderBottom: '2px solid transparent',
         opacity: 0.6,
         transition: 'opacity 0.3s, border-color 0.3s',
