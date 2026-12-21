@@ -28,7 +28,7 @@ export const AboutSection = () => {
                 </div>
 
                 <div className='aboutSectionMainText'>
-                    <Reveal from='bottom'>
+                    <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} >
                         <div>
                             <p>{writeup["first"]}</p>
                             <p>{writeup["second"]}</p>
@@ -38,14 +38,14 @@ export const AboutSection = () => {
                         <ul className="tech-stack">
                             {writeup["stack"].map(function (tech, i) {
                                 return (
-                                    <Reveal from='bottom' delay={500+i*250} key={i}>
+                                    <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} delay={500+i*250} key={i}>
                                         <li>{tech}</li>
                                     </Reveal>
                                 );
                             })}
                         </ul>
                     </div>
-                    <Reveal from='bottom'>
+                    <Reveal duration={1500} from={{ opacity: 0, y: "100%" }}>
                         <p>{writeup["third"]}</p>
                     </Reveal>
                 </div>

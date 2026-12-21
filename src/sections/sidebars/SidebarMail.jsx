@@ -50,7 +50,7 @@ export const SidebarMail = () => {
         <div className='navAreaMail'>
             <div className='mail'>
                 {/* <p className='linkMail' onClick={() => { navigator.clipboard.writeText("oleg@glotov.com"); }}> oleg@glotov.com</p> */}
-                <Reveal from='right' delay={2000}>
+                <Reveal from='right' duration={1000} delay={2000}>
                     <p className='linkMail' onClick={handleClick}> oleg@glotov.com</p>
                 </Reveal>
                 {/* <button className='linkMail' href="google.com">click</button> */}

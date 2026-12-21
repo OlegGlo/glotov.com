@@ -140,7 +140,7 @@ export const OtherProjects = () => {
                         <ul className="projects-grid">
                             {Object.keys(projects).map((key, i) => (
 
-                                <Reveal from='bottom' delay={150 + i * 100} key={i}>
+                                <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} delay={150 + i * 100} key={i}>
                                     <li className="projects-card">
                                         <div className="card-header">
                                             <div className="folder-icon">

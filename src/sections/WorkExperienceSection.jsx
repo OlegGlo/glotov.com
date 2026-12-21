@@ -218,7 +218,7 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobsMobile[key]["workdone"].map((key, i) => (
-                                            <Reveal from='bottom' delay={100+i*100} key={i}>
+                                            <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} delay={100+i*100} key={i}>
                                                 <li>{key}</li>
                                             </Reveal>
                                         ))}
@@ -303,7 +303,7 @@ export const WorkExperienceSection = () => {
                                     </div>
                                     <ul>
                                         {jobs[key]["workdone"].map((key, i) => (
-                                            <Reveal from='left' delay={100+i*150} key={i}>
+                                            <Reveal from='left' duration={1000} delay={100+i*150} key={i}>
                                                 <li>{key}</li>
                                             </Reveal>
                                         ))}

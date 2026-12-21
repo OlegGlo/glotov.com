@@ -133,7 +133,7 @@ export const SidebarNav = () => {
                         </a>
                     </div> */}
                     {/* </Slide> */}
-                    <Reveal from='left' delay={800}>
+                    <Reveal from='left' duration={1000} delay={800}>
                         <div className='linkSocial'>
                             <a className='linkIcon linkedin' href="https://www.linkedin.com/in/olegglotov/">
                                 {/* <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} /> */}
@@ -141,14 +141,14 @@ export const SidebarNav = () => {
                             </a>
                         </div>
                     </Reveal>
-                    <Reveal from='left' delay={1200}>
+                    <Reveal from='left' duration={1000} delay={1200}>
                         <div className='linkSocial'>
                             <a className='linkIcon github' href="https://github.com/OlegGlo">
                                 <GitHubIcon sx={{ fontSize: 32 }} />
                             </a>
                         </div>
                     </Reveal>
-                    <Reveal from='left' delay={1600}>
+                    <Reveal from='left' duration={1000} delay={1600}>
                         <div className='linkSocial'>
                             <a className='linkIcon telegram' href="https://t.me/oleg_glo">
                                 <TelegramIcon sx={{ fontSize: 35 }} />

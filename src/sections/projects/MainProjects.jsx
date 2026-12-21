@@ -96,7 +96,7 @@ export const MainProjects = () => {
                     <div className='mainProjectsFocusGrid'>
                         {Object.keys(mainProjects).map((key, i) => (
                             
-                            <Reveal from='bottom' delay={100+i*250} key={i}>
+                            <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} delay={100+i*250} key={i}>
                             
                             <div className='mainProjectsItem'>
                                 <div className='mainProjectsImage1' style={{ backgroundImage: "url(" + mainProjects[key]["img"] + ")"}}></div>
