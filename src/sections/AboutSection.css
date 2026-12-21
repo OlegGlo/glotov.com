@@ -1,8 +1,15 @@
 .aboutBody {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center;
     column-gap: clamp(32px, 6vw, 96px);
+}
+
+/* Placeholder for a graphic that will be added later. */
+.aboutGraphic {
+    width: min(100%, 420px);
+    aspect-ratio: 1;
+    background: var(--placeholder);
 }
 
 .aboutText {
@@ -11,22 +18,9 @@
 
 .aboutText p {
     margin: 0 0 1.5rem;
-    font-size: clamp(1rem, 1.15vw, 1.1rem);
-    line-height: 1.65;
-}
-
-/* The opening paragraph is set larger, in the display face. */
-.aboutText .aboutLead {
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 1.9vw, 1.75rem);
-    line-height: 1.32;
-    letter-spacing: -0.005em;
-    margin-bottom: 2rem;
-}
-
-.aboutText .aboutStackLabel {
-    margin-bottom: 0.9rem;
-    color: var(--fg-soft);
+    font-family: var(--font-prose);
+    font-size: clamp(1rem, 1.25vw, 1.2rem);
+    line-height: 1.6;
 }
 
 .aboutStack {
@@ -42,69 +36,26 @@
     padding: 7px 14px;
     border: 1px solid var(--fg);
     border-radius: 999px;
-    font-family: var(--font-mono);
+    font-family: var(--font-prose);
     font-size: 0.78rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     line-height: 1;
 }
 
-/* The offset outline behind the portrait. */
-.aboutPortraitFrame {
-    position: relative;
-    justify-self: center;
-    width: min(100%, 420px);
-    /* Leave room for the outline, which hangs out to the bottom right. */
-    margin: 0 18px 18px 0;
-}
-
-.aboutPortraitFrame::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    transform: translate(18px, 18px);
-    border: 1px solid var(--fg);
-}
-
-/*
- * Duotone portrait: the photo's lights become --duo-light and its darks --duo-dark.
- * The greyscale image is multiplied onto the light colour, then its blacks are lifted to the dark colour.
- * isolation keeps the blending inside this box.
- */
-.aboutPortrait {
-    position: relative;
-    isolation: isolate;
-    margin: 0;
-    aspect-ratio: 1;
-    background: var(--duo-light);
-}
-
-.aboutPortrait img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(1) contrast(1.08);
-    mix-blend-mode: multiply;
-}
-
-.aboutPortrait::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--duo-dark);
-    mix-blend-mode: lighten;
-    pointer-events: none;
+.aboutText > :last-child p {
+    margin-bottom: 0;
 }
 
 @media only screen and (max-width: 900px) {
     .aboutBody {
         grid-template-columns: minmax(0, 1fr);
         row-gap: 40px;
+        /* Keep the two rows together instead of spreading them over a tall screen. */
+        align-content: center;
     }
 
-    .aboutPortraitFrame {
-        justify-self: start;
-        width: min(100% - 18px, 320px);
+    .aboutGraphic {
+        width: min(100%, 320px);
     }
 }

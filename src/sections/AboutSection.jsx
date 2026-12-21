@@ -1,4 +1,3 @@
-import me from '../content/me-portrait.jpg';
 import './AboutSection.css';
 
 import { Reveal } from "react-awesome-reveal";
@@ -26,12 +25,15 @@ export const AboutSection = () => {
             </header>
 
             <div className='sectionBody aboutBody'>
+                {/* Placeholder for a graphic that will be added later. */}
+                <div className='aboutGraphic' aria-hidden='true' />
+
                 <div className='aboutText'>
                     <Reveal duration={1500} from={{ opacity: 0, y: "100%" }}>
-                        <p className='aboutLead'>{writeup["first"]}</p>
+                        <p>{writeup["first"]}</p>
                     </Reveal>
 
-                    <p className='aboutStackLabel'>{writeup["second"]}</p>
+                    <p>{writeup["second"]}</p>
                     <ul className="aboutStack">
                         {writeup["stack"].map(function (tech, i) {
                             return (
@@ -45,12 +47,6 @@ export const AboutSection = () => {
                     <Reveal duration={1500} from={{ opacity: 0, y: "100%" }}>
                         <p>{writeup["third"]}</p>
                     </Reveal>
-                </div>
-
-                <div className='aboutPortraitFrame'>
-                    <figure className='aboutPortrait'>
-                        <img src={me} alt='Portrait of Oleg Glotov' />
-                    </figure>
                 </div>
             </div>
         </section>

@@ -30,18 +30,10 @@
     margin-left: -0.04em;
 }
 
-.introTagline {
-    margin: 0.55em 0 0;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: clamp(1.5rem, 2.6vw, 2.5rem);
-    line-height: 1.1;
-    color: var(--fg-soft);
-}
-
 .introStatus {
     max-width: 44ch;
-    margin: 1.5rem 0 2.25rem;
+    margin: 2rem 0 2.25rem;
+    font-family: var(--font-prose);
     font-size: clamp(1rem, 1.25vw, 1.2rem);
     line-height: 1.6;
 }
