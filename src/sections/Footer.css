@@ -1,23 +1,16 @@
-
 .footer {
-    background: #0E0E0E;
-
-    scroll-snap-align: start;
-}
-
-.footerContent {
-
     display: flex;
-    align-items: center;
-    flex-direction: column;
-    padding-top: 100px;
-    padding-bottom: 50px;
-      
-    color: white;
-}
-
-@media only screen and (max-width: 600px){
-    .footerContent {
-        padding-bottom: 150px;
-    }
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 32px;
+    padding: 22px var(--section-pad-x);
+    background: var(--bg);
+    color: var(--fg-soft);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    /* The footer is shorter than the screen, so it snaps into view at the bottom. */
+    scroll-snap-align: end;
 }

@@ -1,164 +1,39 @@
-
-import React from 'react';
-import './SidebarNav.css';
-
+import EmailIcon from '@mui/icons-material/Email';
 import GitHubIcon from '@mui/icons-material/GitHub';
 import LinkedInIcon from '@mui/icons-material/LinkedIn';
-// import InstagramIcon from '@mui/icons-material/Instagram';
-import EmailIcon from '@mui/icons-material/Email';
 import TelegramIcon from '@mui/icons-material/Telegram';
 import { Reveal } from "react-awesome-reveal";
 
-//close snackbar stuff
-import Snackbar from '@mui/material/Snackbar';
-import IconButton from '@mui/material/IconButton';
-import CloseIcon from '@mui/icons-material/Close';
-import MuiAlert from '@mui/material/Alert';
+import './Sidebars.css';
 
-//dialogue
-import Dialog from '@mui/material/Dialog';
+// Left rail: monogram at the top, social links at the bottom.
+export const SidebarNav = ({ onCopyEmail }) => {
 
-const Alert = React.forwardRef(function Alert(props, ref) {
-    return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
-});
+    return (
+        <aside className='rail'>
+            <a className='railMonogram' href='#intro' aria-label='Back to top'>OG</a>
 
-const isMobile = window.innerWidth < 600;
-
-export const SidebarNav = () => {
-
-
-    //snackbar stuff
-    const [open, setOpen] = React.useState(false);
-
-    const handleClick = () => {
-        navigator.clipboard.writeText("oleg@glotov.com");
-        setOpen(true);
-    };
-
-    const handleClose = (event, reason) => {
-        if (reason === 'clickaway') {
-            return;
-        }
-
-        setOpen(false);
-    };
-
-    const action = (
-        <React.Fragment>
-            {/* <Button color="secondary" size="small" onClick={handleClose}>
-                UNDO
-            </Button> */}
-            <IconButton
-                size="small"
-                aria-label="close"
-                color="inherit"
-                onClick={handleClose}
-                // handle close
-            >
-                <CloseIcon fontSize="small" />
-            </IconButton>
-        </React.Fragment>
-    );
-
-    if (isMobile) { //mobile
-        return (
-            <div className='navAreaNav'>
-                <div className='navElements'>
-
-                    <div className='linkSocial'>
-                        {/* below href="mailto:oleg@glotov.com" */}
-                        <div className='linkIcon email' onClick={handleClick}>
-                            <EmailIcon sx={{ fontSize: 35 }} />
-                        </div>
-                        {/* used to be <a> */}
-                    </div>
-
-                    {/* <Fade delay={800} direction='left'> */}
-                    <div className='linkSocial'>
-                        <a className='linkIcon linkedin' href="https://www.linkedin.com/in/olegglotov/">
-                            {/* <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} /> */}
-                            <LinkedInIcon sx={{ fontSize: 35 }} />
-                        </a>
-                    </div>
-                    {/* </Fade> */}
-                    {/* <Fade delay={1200} direction='left'> */}
-                    <div className='linkSocial'>
-                        <a className='linkIcon github' href="https://github.com/OlegGlo">
-                            <GitHubIcon sx={{ fontSize: 32 }} />
-                        </a>
-                    </div>
-                    {/* </Fade> */}
-
-                    <div className='linkSocial'>
-                        <a className='linkIcon telegram' href="https://t.me/oleg_glo">
-                            <TelegramIcon sx={{ fontSize: 35 }} />
-                        </a>
-                    </div>
-
-
-                    <Dialog
-                        open={open}
-                        keepMounted
-                        onClose={handleClose}
-                    >
-
-                        <Snackbar
-                            className='snackbar'
-                            open={open}
-                            autoHideDuration={3000}
-                            onClose={handleClose}
-                            message="Email saved to clipboard"
-                            action={action}
-                            anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-                            severity="warning"
-                        >
-                            {/* <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "yellowgreen", backgroundColor: "black" }}> */}
-                            <Alert onClose={handleClose} severity="info" sx={{ width: '100%', color: "black", backgroundColor: "white" }}>
-                                Email copied to clipboard!
-                            </Alert>
-                        </Snackbar>
-                    </Dialog>
-
-                </div>
+            <div className='railBottom'>
+                {/* The right rail with the email is hidden on phones, so the email lives here instead. */}
+                <button className='railIcon railEmailIcon' type='button' onClick={onCopyEmail} aria-label='Copy email address'>
+                    <EmailIcon sx={{ fontSize: 26 }} />
+                </button>
+                <Reveal from='left' duration={1000} delay={800}>
+                    <a className='railIcon' href="https://www.linkedin.com/in/olegglotov/" target='_blank' rel='noreferrer' aria-label='LinkedIn'>
+                        <LinkedInIcon sx={{ fontSize: 28 }} />
+                    </a>
+                </Reveal>
+                <Reveal from='left' duration={1000} delay={1200}>
+                    <a className='railIcon' href="https://github.com/OlegGlo" target='_blank' rel='noreferrer' aria-label='GitHub'>
+                        <GitHubIcon sx={{ fontSize: 26 }} />
+                    </a>
+                </Reveal>
+                <Reveal from='left' duration={1000} delay={1600}>
+                    <a className='railIcon' href="https://t.me/oleg_glo" target='_blank' rel='noreferrer' aria-label='Telegram'>
+                        <TelegramIcon sx={{ fontSize: 28 }} />
+                    </a>
+                </Reveal>
             </div>
-        )
-    } else { //Desktop
-        return (
-            <div className='navAreaNav'>
-                <div className='navElements'>
-                    {/* <Slide delay={400}> */}
-                    {/* <div className='email linkSocial'>
-                        <a href="mailto:olegglotov99@gmail.com">
-                            <EmailIcon sx={{ fontSize: 32, color: 'white' }} />
-                        </a>
-                    </div> */}
-                    {/* </Slide> */}
-                    <Reveal from='left' duration={1000} delay={800}>
-                        <div className='linkSocial'>
-                            <a className='linkIcon linkedin' href="https://www.linkedin.com/in/olegglotov/">
-                                {/* <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} /> */}
-                                <LinkedInIcon sx={{ fontSize: 35 }} />
-                            </a>
-                        </div>
-                    </Reveal>
-                    <Reveal from='left' duration={1000} delay={1200}>
-                        <div className='linkSocial'>
-                            <a className='linkIcon github' href="https://github.com/OlegGlo">
-                                <GitHubIcon sx={{ fontSize: 32 }} />
-                            </a>
-                        </div>
-                    </Reveal>
-                    <Reveal from='left' duration={1000} delay={1600}>
-                        <div className='linkSocial'>
-                            <a className='linkIcon telegram' href="https://t.me/oleg_glo">
-                                <TelegramIcon sx={{ fontSize: 35 }} />
-                            </a>
-                        </div>
-                    </Reveal>
-                </div>
-            </div>
-        )
-    }
-
-
+        </aside>
+    )
 }

@@ -8,27 +8,35 @@ vi.mock('@splinetool/react-spline', () => ({
   default: () => <div data-testid="spline-scene" />,
 }));
 
-test('renders the intro and every numbered section', () => {
+test('renders the intro, the numbered sections and the footer', () => {
   render(<App />);
 
   expect(screen.getByRole('heading', { name: 'Oleg Glotov' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'About me' })).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'Work Experience' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Projects' })).toBeInTheDocument();
-  expect(screen.getByRole('heading', { name: 'Other projects' })).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /resume/i })).toHaveAttribute('href', expect.stringContaining('Oleg_Glotov_resume'));
+  expect(screen.getByText(`© ${new Date().getFullYear()} All rights reserved.`)).toBeInTheDocument();
+});
+
+test('the rails link to every social profile', () => {
+  render(<App />);
+
+  expect(screen.getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/olegglotov/');
+  expect(screen.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/OlegGlo');
+  expect(screen.getByRole('link', { name: 'Telegram' })).toHaveAttribute('href', 'https://t.me/oleg_glo');
 });
 
 test('selecting a work experience tab shows that job', async () => {
   const user = userEvent.setup();
   render(<App />);
 
-  expect(screen.getByText('Quantitative Analyst - Cross Asset Derivatives @ BMO Capital Markets')).toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Quantitative Analyst - Cross Asset Derivatives' })).toBeInTheDocument();
 
   await user.click(screen.getByRole('tab', { name: 'TMK Group' }));
 
-  expect(screen.getByText('Summer Intern - Software and Testing Team @ TMK Group')).toBeInTheDocument();
-  expect(screen.queryByText('Quantitative Analyst - Cross Asset Derivatives @ BMO Capital Markets')).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'Summer Intern - Software and Testing Team' })).toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Quantitative Analyst - Cross Asset Derivatives' })).not.toBeInTheDocument();
+  expect(screen.getByRole('tabpanel')).toHaveAccessibleName('TMK Group');
 });
 
 test('clicking the email copies it to the clipboard and confirms', async () => {

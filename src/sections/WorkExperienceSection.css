@@ -1,149 +1,71 @@
-* {
-    /* border: 1px red solid; */
+.workLayout {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(32px, 6vw, 96px);
+    width: 100%;
+    max-width: 1120px;
+    /* Tall enough for the longest job, so the layout does not jump when switching tabs. */
+    min-height: min(30rem, 62vh);
 }
 
-.workBackground {
-
-    background: yellowgreen;
-    
-    height: 100vh;
-    
-    scroll-snap-align: start;
-
-
+.workPanel {
+    max-width: 64ch;
 }
 
-.workSectionTitle {
-    /* width: auto; */
-
-    position: absolute;
-    left: 7vh;
-    top: 7vh;
-
-    /* margin-left: 8%; */
-    /* margin-top: 3%; */
-    text-align: left;
-}
-.workSectionTitle .sectionNumber {
-    color: black;
-}
-.workSectionTitle .sectionTitle {
-    color: black;
+.workRole {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.75rem, 2.7vw, 2.6rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
 }
 
-.workSectionJobTitle {
-    /* padding-top: 5px; */
-    font-size: 1.4rem;
-}
-.workSectionJobTime {
-    font-size: 1.2rem;
-    padding-top: 10px;
-}
-
-.workSectionJobBlock {
-    display: flex !important;
-    flex-direction: column-reverse !important;
-
-    text-align: left;
-    /* margin-bottom: 50px; */
-
-    /* background: yellow; */
-    /* align-items: flex-start; */
-    /* justify-content: flex-start; */
-    /* justify-items: flex-start; */
-
-    overflow: hidden;
-
-}
-
-.workSectionJobBlock ul {
-    list-style-type: "▹ ";
-    /* list-style: none; */
-    text-align: left;
-    padding: 0;
-    
-    margin-left: 10px;
-}
-.workSectionJobBlock li {
-    font-size: 1.15rem;
-    margin-top: 2.5vh;
-    /* color: white; */
-
-    /* border: solid red 1px; */
-
-}
-
-.workSectionJobBlock li::before {
-    /* content: "▹    "; */
-    color: black;
-    position: relative;
-
-}
-
-.workSectionJobTitle {
-    background: black;
-    color:yellowgreen;
-
-    padding:6px;
-    display: inline;
-    /* text-align: left; */
-    /* align-self: flex-start; */
-}
-
-
-.workContent {
-    color: black;
-
+.workMeta {
     display: flex;
-    flex-direction: column;
-    /* justify-content: space-evenly; */
-
-    /* align-items: center; */
-    justify-content: center;
-    /* justify-items: center; */
-
-
-    height: 100%;
-
-    position: relative;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin: 1rem 0 1.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-soft);
 }
 
-.workSelector {
-    /* background: white; */
-
-    align-self: center;
-    width: 80%;
-    height: 400px;
-
-    margin-top: 30px;
+/* Numbered rows separated by hairlines. Clipped so rows can slide in from the left. */
+.workList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    counter-reset: achievement;
 }
 
-@media only screen and (max-width: 600px) {
-    
-    .workSectionJobTitle {
-        /* padding-top: 5px; */
-        font-size: 1.2rem;
-    }
-    .workSectionJobTime {
-        font-size: 1.0rem;
-        padding-top: 10px;
-    }
-    .workSectionJobBlock ul {
-        padding: 0;
-    }
-    .workSectionJobBlock li {
+.workList li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    padding: 0.95rem 0;
+    border-top: 1px solid var(--rule);
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    line-height: 1.55;
+    counter-increment: achievement;
+}
 
-        /* might need adjustment */
-        font-size: 3.8vw;
+.workList li::before {
+    content: counter(achievement, decimal-leading-zero);
+    padding-top: 0.28em;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--fg-soft);
+}
 
+@media only screen and (max-width: 900px) {
+    .workLayout {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 28px;
+        min-height: 0;
     }
-    .workSelector {
-        /* background: white; */
-    
-        align-self: center;
-        width: 95%;
-        height: 80%;
-        /* margin: auto; */
-    }
-    
 }

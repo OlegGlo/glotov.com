@@ -1,0 +1,97 @@
+/* The two rails either side of the content. They are grid columns of .App, so they never scroll. */
+.rail {
+    box-sizing: border-box;
+    height: 100dvh;
+    padding-top: var(--section-pad-y);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+.railMonogram {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-decoration: none;
+}
+
+/* Links and the email sit at the bottom, above a line that runs off the edge of the screen. */
+.railBottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+}
+
+.railBottom::after {
+    content: '';
+    width: 1px;
+    height: clamp(64px, 13vh, 130px);
+    margin-top: 6px;
+    background: currentColor;
+}
+
+.railIcon,
+.railEmail {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.railIcon:hover,
+.railEmail:hover {
+    transform: translateY(-5px);
+    opacity: 0.7;
+}
+
+.railEmail {
+    writing-mode: vertical-rl;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+}
+
+/* Shown only on phones, see below. */
+.railEmailIcon {
+    display: none;
+}
+
+.railIndex {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    /* Line the numerals up with the monogram's cap height on the left rail. */
+    padding-top: 0.35rem;
+}
+
+.railIndex a {
+    text-decoration: none;
+    color: var(--fg-soft);
+    transition: color 0.3s;
+}
+
+.railIndex a:hover {
+    color: var(--fg);
+}
+
+@media only screen and (max-width: 600px) {
+    .railRight {
+        display: none;
+    }
+
+    .railEmailIcon {
+        display: flex;
+    }
+}

@@ -1,7 +1,6 @@
-import me from '../content/me.png';
+import me from '../content/me-portrait.jpg';
 import './AboutSection.css';
 
-// animation package
 import { Reveal } from "react-awesome-reveal";
 
 export const AboutSection = () => {
@@ -20,39 +19,39 @@ export const AboutSection = () => {
     }
 
     return (
-        <section className='aboutBackground'>
-            <div className='aboutSectionText'>
-                <div className='aboutSectionTitle'>
-                    <h1 className='sectionNumber'> 01.</h1>
-                    <h2 className='sectionTitle'> About me</h2>
-                </div>
+        <section className='section about' id='about'>
+            <header className='sectionHeader'>
+                <span className='sectionNumber'>01</span>
+                <h2 className='sectionTitle'>About me</h2>
+            </header>
 
-                <div className='aboutSectionMainText'>
-                    <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} >
-                        <div>
-                            <p>{writeup["first"]}</p>
-                            <p>{writeup["second"]}</p>
-                        </div>
+            <div className='sectionBody aboutBody'>
+                <div className='aboutText'>
+                    <Reveal duration={1500} from={{ opacity: 0, y: "100%" }}>
+                        <p className='aboutLead'>{writeup["first"]}</p>
                     </Reveal>
-                    <div className='aboutSectionSkills'>
-                        <ul className="tech-stack">
-                            {writeup["stack"].map(function (tech, i) {
-                                return (
-                                    <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} delay={500+i*250} key={i}>
-                                        <li>{tech}</li>
-                                    </Reveal>
-                                );
-                            })}
-                        </ul>
-                    </div>
+
+                    <p className='aboutStackLabel'>{writeup["second"]}</p>
+                    <ul className="aboutStack">
+                        {writeup["stack"].map(function (tech, i) {
+                            return (
+                                <Reveal as="li" duration={1500} from={{ opacity: 0, y: "100%" }} delay={500+i*250} key={tech}>
+                                    {tech}
+                                </Reveal>
+                            );
+                        })}
+                    </ul>
+
                     <Reveal duration={1500} from={{ opacity: 0, y: "100%" }}>
                         <p>{writeup["third"]}</p>
                     </Reveal>
                 </div>
 
-            </div>
-            <div className='aboutSectionImage'>
-                <img src={me} alt='myself' />
+                <div className='aboutPortraitFrame'>
+                    <figure className='aboutPortrait'>
+                        <img src={me} alt='Portrait of Oleg Glotov' />
+                    </figure>
+                </div>
             </div>
         </section>
     )

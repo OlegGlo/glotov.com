@@ -1,0 +1,59 @@
+/*
+ * Design tokens.
+ * The palette block below is the only place colours are defined.
+ * Everything else in the site derives from these values.
+ */
+
+:root {
+  /* Palette: cream paper with indigo ink. */
+  --paper: #eee8d5;
+  --ink: #24348f;
+
+  /* The inverted section (Work Experience) swaps the two. */
+  --panel: var(--ink);
+  --on-panel: var(--paper);
+
+  /*
+   * Duotone treatment shared by the portrait and the 3D scene:
+   * a greyscale source has its lights mapped to --duo-light and its darks to --duo-dark.
+   */
+  --duo-light: var(--paper);
+  --duo-dark: var(--ink);
+
+  /*
+   * The 3D scene renders a near-black object on white.
+   * The filter spreads its shading across the full tonal range, then on light paper it is
+   * multiplied in and its blacks lifted to ink.
+   */
+  --scene-filter: grayscale(1) brightness(7) contrast(1.2);
+  --scene-blend: multiply;
+  --scene-lift: var(--ink);
+
+  /* Typography. */
+  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --font-text: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Layout. */
+  /* An odd whole number of pixels, so the 1px line centred in each rail lands on the pixel grid. */
+  --rail-width: calc(round(down, clamp(52px, 6vw, 88px), 2px) + 1px);
+  --section-pad-x: clamp(20px, 4vw, 64px);
+  --section-pad-y: clamp(28px, 6vh, 56px);
+
+  /* Surface in use: sections on paper by default. */
+  --bg: var(--paper);
+  --fg: var(--ink);
+}
+
+/* A section that sits on the inverted panel colour. */
+.inverted {
+  --bg: var(--panel);
+  --fg: var(--on-panel);
+}
+
+/* Derived tones, recomputed wherever the surface changes. */
+:root,
+.inverted {
+  --fg-soft: color-mix(in srgb, var(--fg) 72%, var(--bg));
+  --rule: color-mix(in srgb, var(--fg) 26%, var(--bg));
+}
