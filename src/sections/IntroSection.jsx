@@ -21,7 +21,7 @@ export const IntroSection = () => {
             <div className='introText'>
                 <p className='introEyebrow'>Hi, my name is</p>
                 <h1 className='introName'>Oleg Glotov</h1>
-                <p className='introStatus'>Currently a masters student in <span className="introHighlight">financial mathematics</span> with a concentration in <span className="introHighlight">machine learning</span> at University of Chicago.</p>
+                <p className='introStatus'>Currently a master's student in <span className="introHighlight">financial mathematics</span> with a concentration in <span className="introHighlight">machine learning</span> at the University of Chicago.</p>
                 <Reveal from={{ opacity: 0 }} duration={3000} delay={400}>
                     <Button
                         href={resume}

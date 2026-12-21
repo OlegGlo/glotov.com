@@ -20,7 +20,7 @@ export const AboutSection = () => {
             "R",
             "Julia",
             "GO",],
-        third: "Outside of work, I build side projects like the ones below and am always up for a conversation about markets, data, and technology.",
+        third: "Outside of markets, you'll usually find me on a tennis court, working on side projects, or trying to find an edge in sports betting.",
     }
 
     return (
