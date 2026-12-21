@@ -8,6 +8,12 @@ import { Reveal } from "react-awesome-reveal";
 // One card per project, in the order shown. `repo` and `site` are optional links.
 const projects = [
     {
+        name: "UChicago coursework",
+        description: "A collection of work done as part of the MSc Financial Mathematics program at the University of Chicago.",
+        tech: ["Python", "C++", "Julia"],
+        repo: "https://github.com/UChicago-FinMath-collection",
+    },
+    {
         name: "DFIC Quant Team",
         description: "Led a 15-person group of developers and traders, focused on statistical arbitrage and high-frequency crypto strategies.",
         tech: ["Python", "GO", "pandas_ta"],
@@ -18,6 +24,12 @@ const projects = [
         description: "Capstone platform that combines crowdsourcing and machine learning to label commercial satellite images.",
         tech: ["Python", "PostgreSQL", "AWS"],
         site: "https://orbitwatch.xyz/",
+    },
+    {
+        name: "Polymarket market making",
+        description: "Built out infrastructure to support real time data processing and trading on live Polymarket data.",
+        tech: ["GO", "AWS"],
+        repo: "https://github.com/OlegGlo/poly",
     },
     {
         name: "Years.Today",
@@ -33,19 +45,19 @@ const projects = [
         repo: "https://github.com/OlegGlo/TextToSign",
         site: "https://sign.mt/",
     },
-    {
-        name: "TeachAI",
-        description: "An AI driven lesson planner framework created at DeltaHacks 9.",
-        tech: ["React", "node.js", "Python"],
-        repo: "https://github.com/OlegGlo/teachAI",
-        site: "https://teach-ai.netlify.app/",
-    },
-    {
-        name: "Web Scraper Tool",
-        description: "An application created for personal use to check an online store for product restocks.",
-        tech: ["Python", "Selenium", "Bash/UNIX"],
-        repo: "https://github.com/OlegGlo/ikea-web-scraper",
-    },
+    // {
+    //     name: "TeachAI",
+    //     description: "An AI driven lesson planner framework created at DeltaHacks 9.",
+    //     tech: ["React", "node.js", "Python"],
+    //     repo: "https://github.com/OlegGlo/teachAI",
+    //     site: "https://teach-ai.netlify.app/",
+    // },
+    // {
+    //     name: "Web Scraper Tool",
+    //     description: "An application created for personal use to check an online store for product restocks.",
+    //     tech: ["Python", "Selenium", "Bash/UNIX"],
+    //     repo: "https://github.com/OlegGlo/ikea-web-scraper",
+    // },
 ];
 
 export const ProjectsSection = () => {
