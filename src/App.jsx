@@ -4,9 +4,9 @@ import Snackbar from '@mui/material/Snackbar';
 
 import './App.css';
 import { AboutSection } from './sections/AboutSection';
-import { BlankSection } from './sections/BlankSection';
 import { Footer } from './sections/Footer';
 import { IntroSection } from './sections/IntroSection';
+import { ProjectsSection } from './sections/ProjectsSection';
 import { WorkExperienceSection } from './sections/WorkExperienceSection';
 import { SidebarMail } from './sections/sidebars/SidebarMail';
 import { SidebarNav } from './sections/sidebars/SidebarNav';
@@ -35,7 +35,7 @@ function App() {
         <IntroSection />
         <AboutSection />
         <WorkExperienceSection />
-        <BlankSection />
+        <ProjectsSection />
         <Footer />
       </main>
       <SidebarMail email={EMAIL} onCopyEmail={copyEmail} />

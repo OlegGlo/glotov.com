@@ -10,6 +10,7 @@ export const SidebarMail = ({ email, onCopyEmail }) => {
             <nav className='railIndex' aria-label='Sections'>
                 <a href='#about' aria-label='About me'>01</a>
                 <a href='#experience' aria-label='Work Experience'>02</a>
+                <a href='#projects' aria-label='Projects'>03</a>
             </nav>
 
             <div className='railBottom'>
