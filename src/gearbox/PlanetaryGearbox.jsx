@@ -8,6 +8,7 @@ import { GEARBOX } from './gearboxConfig';
 import { circleProfile, externalGearProfile, ringGearOpeningProfile } from './gearProfile';
 import { describeParts } from './partDescriptions';
 import { checkToothCounts, gearboxPose, planetOrbitRadius } from './planetaryKinematics';
+import { useGuideTour } from './useGuideTour';
 
 checkToothCounts(GEARBOX);
 
@@ -63,8 +64,9 @@ const AXIS_ARROW = {
 const setCentre = () => [0, 0];
 
 // The assembled set: a turning sun, planets rolling around it, and a fixed ring.
-// Hovering a part shows a guide describing it.
-export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth, spinning, verticalMargin }) => {
+// Hovering a part shows a guide describing it. With `guideTour` on, the guides also
+// show themselves one after another whenever no part is being hovered.
+export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth, spinning, guideTour, verticalMargin }) => {
 
     const sunAngle = useRef(0);
     const sun = useRef(null);
@@ -78,6 +80,10 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth,
         onHoverStart: () => setHovered(part),
         onHoverEnd: () => setHovered((current) => (current === part ? null : current)),
     });
+
+    // The part whose guide is up: the one under the pointer, or failing that the tour's current stop.
+    const toured = useGuideTour(guideTour && hovered === null, GEARBOX.planetCount);
+    const shown = hovered ?? toured;
 
     // The camera maps one unit to one pixel, so this scales the set to fit the room it has.
     // The canvas is taller than that room by `verticalMargin` at top and bottom, for the guides' text.
@@ -104,8 +110,8 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth,
     });
 
     const look = { thickness: GEARBOX.thickness, faceColor, lineColor };
-    // The hovered part is drawn with a heavier line.
-    const lineWidthFor = (part) => (hovered === part ? lineWidth * 1.3 : lineWidth);
+    // The part whose guide is up is drawn with a heavier line.
+    const lineWidthFor = (part) => (shown === part ? lineWidth * 1.3 : lineWidth);
 
     // On a narrow canvas the text starts further left, so it is never cut off at the right edge.
     const labelAnchor = useMemo(() => {
@@ -137,7 +143,7 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth,
             ))}
 
             <group position={[0, 0, GUIDE_DEPTH]}>
-                {hovered === 'sun' && (
+                {shown === 'sun' && (
                     <GearGuide
                         getCentre={setCentre}
                         pitchRadius={sunPitchRadius}
@@ -147,7 +153,7 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth,
                         {...guideLook}
                     />
                 )}
-                {hovered === 'ring' && (
+                {shown === 'ring' && (
                     <GearGuide
                         getCentre={setCentre}
                         pitchRadius={ringPitchRadius}
@@ -156,10 +162,10 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth,
                         {...guideLook}
                     />
                 )}
-                {typeof hovered === 'number' && (
+                {typeof shown === 'number' && (
                     <GearGuide
-                        key={hovered}
-                        getCentre={() => [planetPositions.current[hovered].position.x, planetPositions.current[hovered].position.y]}
+                        key={shown}
+                        getCentre={() => [planetPositions.current[shown].position.x, planetPositions.current[shown].position.y]}
                         pitchRadius={planetPitchRadius}
                         edgeRadius={planetPitchRadius + GEARBOX.module}
                         spinRadius={planetBoreRadius * 0.62}

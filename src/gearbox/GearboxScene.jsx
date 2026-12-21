@@ -46,8 +46,25 @@ export default function GearboxScene({ onReady, interactive = true }) {
         return () => observer.disconnect();
     }, []);
 
+    // Whether a mouse button or finger is down on the gearbox, which is how it is dragged.
+    const [pressed, setPressed] = useState(false);
+    const release = () => setPressed(false);
+
+    // The guides show themselves while the gearbox is on screen and left alone (see useGuideTour.js).
+    // A still drawing and a backdrop that cannot be touched do not get the tour.
+    const guideTour = interactive && !reducedMotion && inView && !pressed;
+
     return (
-        <div ref={container} style={{ position: 'relative', width: '100%', height: '100%' }} role='img' aria-label='A planetary gearbox with turning gears'>
+        <div
+            ref={container}
+            style={{ position: 'relative', width: '100%', height: '100%' }}
+            role='img'
+            aria-label='A planetary gearbox with turning gears'
+            onPointerDown={() => setPressed(true)}
+            onPointerUp={release}
+            onPointerCancel={release}
+            onLostPointerCapture={release}
+        >
             <div style={{ position: 'absolute', left: 0, right: 0, top: -VERTICAL_MARGIN, bottom: -VERTICAL_MARGIN }}>
                 <Canvas
                     orthographic
@@ -66,6 +83,7 @@ export default function GearboxScene({ onReady, interactive = true }) {
                             accentColor={colors.accent}
                             lineWidth={1.4}
                             spinning={!reducedMotion}
+                            guideTour={guideTour}
                             verticalMargin={VERTICAL_MARGIN}
                         />
                     </PresentationControls>
