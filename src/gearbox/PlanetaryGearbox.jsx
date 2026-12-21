@@ -3,6 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 
 import { ExtrudedPart } from './ExtrudedPart';
 import { GearGuide } from './GearGuide';
+import { HoverDisc } from './HoverDisc';
 import { GEARBOX } from './gearboxConfig';
 import { circleProfile, externalGearProfile, ringGearOpeningProfile } from './gearProfile';
 import { describeParts } from './partDescriptions';
@@ -119,6 +120,7 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth,
 
             <group ref={sun}>
                 <ExtrudedPart outline={sunOutline} holes={sunHoles} lineWidth={lineWidthFor('sun')} {...look} {...hoverHandlers('sun')} />
+                <HoverDisc radius={sunBoreRadius} {...hoverHandlers('sun')} />
             </group>
 
             {startPose.planets.map((planet, index) => (
@@ -129,6 +131,7 @@ export const PlanetaryGearbox = ({ faceColor, lineColor, accentColor, lineWidth,
                 >
                     <group ref={(object) => { planetSpins.current[index] = object; }} rotation={[0, 0, planet.rotation]}>
                         <ExtrudedPart outline={planetOutline} holes={planetHoles} lineWidth={lineWidthFor(index)} {...look} {...hoverHandlers(index)} />
+                        <HoverDisc radius={planetBoreRadius} {...hoverHandlers(index)} />
                     </group>
                 </group>
             ))}
