@@ -1,6 +1,3 @@
-
-import React from 'react';
-
 import './ProjectsSection.css'
 
 export const ProjectsSection = () => {

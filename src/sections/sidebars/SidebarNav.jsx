@@ -7,7 +7,7 @@ import LinkedInIcon from '@mui/icons-material/LinkedIn';
 // import InstagramIcon from '@mui/icons-material/Instagram';
 import EmailIcon from '@mui/icons-material/Email';
 import TelegramIcon from '@mui/icons-material/Telegram';
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 //close snackbar stuff
 import Snackbar from '@mui/material/Snackbar';
@@ -133,28 +133,28 @@ export const SidebarNav = () => {
                         </a>
                     </div> */}
                     {/* </Slide> */}
-                    <Fade delay={800} direction='left'>
+                    <Reveal from='left' duration={1000} delay={800}>
                         <div className='linkSocial'>
                             <a className='linkIcon linkedin' href="https://www.linkedin.com/in/olegglotov/">
                                 {/* <LinkedInIcon sx={{ fontSize: 35, color: 'white' }} /> */}
                                 <LinkedInIcon sx={{ fontSize: 35 }} />
                             </a>
                         </div>
-                    </Fade>
-                    <Fade delay={1200} direction='left'>
+                    </Reveal>
+                    <Reveal from='left' duration={1000} delay={1200}>
                         <div className='linkSocial'>
                             <a className='linkIcon github' href="https://github.com/OlegGlo">
                                 <GitHubIcon sx={{ fontSize: 32 }} />
                             </a>
                         </div>
-                    </Fade>
-                    <Fade delay={1600} direction='left'>
+                    </Reveal>
+                    <Reveal from='left' duration={1000} delay={1600}>
                         <div className='linkSocial'>
                             <a className='linkIcon telegram' href="https://t.me/oleg_glo">
                                 <TelegramIcon sx={{ fontSize: 35 }} />
                             </a>
                         </div>
-                    </Fade>
+                    </Reveal>
                 </div>
             </div>
         )

@@ -74,6 +74,12 @@
   }
 }
 
+/* Hide the scrollbar: the standard property covers Firefox and current Chrome and Safari,
+   the ::-webkit-scrollbar rule covers older Chrome and Safari. */
+.Content {
+  scrollbar-width: none;
+}
+
 .Content::-webkit-scrollbar {
   display: none;
 }
@@ -120,6 +126,6 @@
   font-style: normal;
   font-weight: 400;
   src: local(''),
-       url('../public/fonts/space-mono-v12-latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
-       url('../public/fonts/space-mono-v12-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
+       url('/fonts/space-mono-v12-latin-regular.woff2') format('woff2'), /* Chrome 26+, Opera 23+, Firefox 39+ */
+       url('/fonts/space-mono-v12-latin-regular.woff') format('woff'); /* Chrome 6+, Firefox 3.6+, IE 9+, Safari 5.1+ */
 }

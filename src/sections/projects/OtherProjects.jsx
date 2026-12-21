@@ -1,6 +1,3 @@
-
-import React from 'react';
-
 import FolderOpenRoundedIcon from "@mui/icons-material/FolderOpenRounded";
 
 import GitHubIcon from '@mui/icons-material/GitHub';
@@ -8,7 +5,7 @@ import LinkIcon from '@mui/icons-material/Link';
 
 import './OtherProjects.css'
 
-import { Fade } from "react-awesome-reveal";
+import { Reveal } from "react-awesome-reveal";
 
 const isMobile = window.innerWidth < 600;
 
@@ -143,8 +140,8 @@ export const OtherProjects = () => {
                         <ul className="projects-grid">
                             {Object.keys(projects).map((key, i) => (
 
-                                <Fade direction='up' triggerOnce={(isMobile) ? true : false} delay={(isMobile) ? 250 : 150 + i * 100} >
-                                    <li className="projects-card" key={i}>
+                                <Reveal duration={1500} from={{ opacity: 0, y: "100%" }} delay={150 + i * 100} key={i}>
+                                    <li className="projects-card">
                                         <div className="card-header">
                                             <div className="folder-icon">
                                                 <FolderOpenRoundedIcon
@@ -175,7 +172,7 @@ export const OtherProjects = () => {
                                         <div className="card-desc">{projects[key]["desc"]}</div>
                                         <div className="card-tech">{projects[key]["techStack"]}</div>
                                     </li>
-                                </Fade>
+                                </Reveal>
                             ))}
                         </ul>
                     </div>
